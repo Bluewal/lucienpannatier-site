@@ -256,7 +256,22 @@
   .wstat.warn .k{color:var(--warn)}
   .wstat .v{font-family:var(--display);font-size:1.9rem;font-weight:700;color:var(--fg-strong);line-height:1.15;margin:6px 0 2px}
   .wstat .s{color:var(--fg-dim);font-size:11px;line-height:1.35}
-  @media(max-width:520px){.watch-stats{grid-template-columns:1fr 1fr}.wstat.warn{grid-column:span 2}}
+  /* phone: the three figures stay on one compact row */
+  @media(max-width:520px){
+    .watch-stats{gap:8px}
+    .wstat{padding:10px 10px 9px}
+    .wstat .k{font-size:11.5px}
+    .wstat .v{font-size:1.45rem;margin:4px 0 2px}
+    .wstat .s{font-size:10.5px}
+  }
+  /* main call to action of the section: the live dashboard */
+  .watch-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--border-bright);border-radius:10px;padding:12px 16px;background:rgba(90,162,255,.06);color:var(--fg-strong);font-weight:500;transition:border-color .2s,background .2s,transform .2s}
+  .watch-cta:hover{color:var(--fg-strong);border-color:var(--blue);background:rgba(90,162,255,.12);transform:translateY(-2px)}
+  .watch-cta .arrow{color:var(--blue);transition:transform .2s}
+  /* the button replaces the plain link while the live part is shown; without it (no JS, fetch failed) the link stays */
+  .watch-grid:not([hidden]) ~ .watch-links .dash-link{display:none}
+  .watch-cta:hover .arrow{transform:translateX(4px)}
+  @media (prefers-reduced-motion:reduce){.watch-cta,.watch-cta .arrow{transition:none}.watch-cta:hover,.watch-cta:hover .arrow{transform:none}}
   .watch-list{list-style:none;border:1px solid var(--border);border-radius:10px;background:var(--bg-elevated);overflow:hidden}
   .watch-list li{display:flex;gap:12px;align-items:flex-start;padding:10px 14px;border-top:1px solid var(--border)}
   .watch-list li:first-child{border-top:0}
