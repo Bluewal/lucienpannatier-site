@@ -240,6 +240,9 @@
   .watch-map .ring{fill:none;stroke:var(--crit);stroke-width:1.2;transform-box:fill-box;transform-origin:center;animation:wring 2.2s ease-out infinite}
   @keyframes wring{from{opacity:.9;transform:scale(.6)}to{opacity:0;transform:scale(2.4)}}
   .watch-map text{fill:var(--fg-dim);font:11px var(--mono)}
+  .watch-map .city-a{cursor:pointer}
+  .watch-map .city-a:hover text,.watch-map .city-a:focus-visible text{fill:var(--fg-strong)}
+  .watch-map .city-a:hover .city,.watch-map .city-a:focus-visible .city{stroke:var(--fg-strong);stroke-width:2}
   .watch-caption{color:var(--fg-dim);font-size:11.5px;margin-top:8px}
   .lamp-i{display:inline-block;width:7px;height:7px;border-radius:50%;margin:0 4px 0 6px}
   .lamp-i.crit{background:var(--crit);box-shadow:0 0 6px var(--crit)}

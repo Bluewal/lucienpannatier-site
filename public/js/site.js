@@ -91,7 +91,10 @@
         (m.places || []).forEach(function(pl){
           if (typeof pl.name !== 'string') return;
           var x = +pl.x, y = +pl.y, size = 3 + Math.min(6, Math.sqrt(+pl.stories || 1) * 2), inc = (+pl.incidents || 0) > 0;
-          var g = svgEl('g', {});
+          // each place opens the dashboard filtered on it
+          var slug = pl.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+          var g = svgEl('a', { href: 'https://watch.lucienpannatier.ch/#place-' + slug, target: '_blank', rel: 'noopener', 'class': 'city-a' });
+          g.setAttribute('aria-label', pl.name + ': see its stories on Swiss Cyber Watch');
           if (inc) g.appendChild(svgEl('circle', { cx: x, cy: y, r: size + 2, 'class': 'ring' }));
           g.appendChild(svgEl('circle', { cx: x, cy: y, r: size, 'class': 'city' + (inc ? ' inc' : '') }));
           var t = svgEl('text', { x: x + size + 4, y: y + 4 }); t.textContent = pl.name; g.appendChild(t);
@@ -120,7 +123,7 @@
 
         // latest stories
         var list = document.getElementById('watchList');
-        items.slice(0, 5).forEach(function(it){
+        items.slice(0, 3).forEach(function(it){
           if (!it || typeof it.title !== 'string' || !/^https?:\/\//i.test(it.link || '')) return;
           var li = document.createElement('li');
           var tag = document.createElement('span');
