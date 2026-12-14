@@ -57,43 +57,85 @@
     tick(); setInterval(tick, 1000);
   }
 
-  // Latest Swiss cyber stories from watch.lucienpannatier.ch. Text only (textContent), http(s) links only;
-  // on any failure the block simply stays hidden.
-  var watch = document.getElementById('watch');
-  var watchList = document.getElementById('watchList');
-  if (watch && watchList && window.fetch){
+  // Swiss Cyber Watch section, fed by watch.lucienpannatier.ch/data/latest.json.
+  // Text only (textContent), http(s) links only; if anything fails, the live part stays hidden
+  // and the section keeps its static text and links.
+  var live = document.getElementById('watchLive');
+  if (live && window.fetch){
+    var NS = 'http://www.w3.org/2000/svg';
     var LABEL = { incident: 'incident', law: 'law', advisory: 'advisory', policy: 'policy' };
     var CLS = { incident: 'crit', law: 'info', advisory: 'warn', policy: 'info' };
-    var when = function(iso){
+    var ago = function(iso){
       var t = Date.parse(iso); if (isNaN(t)) return '';
       var h = Math.max(0, (Date.now() - t) / 3600000);
       if (h < 1) return 'just now';
       if (h < 24) return Math.round(h) + ' h ago';
       var d = Math.round(h / 24); return d === 1 ? 'yesterday' : d + ' days ago';
     };
+    var num = function(v){ return (typeof v === 'number' && isFinite(v)) ? String(v) : '–'; };
+    var svgEl = function(tag, attrs){ var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; };
     fetch('https://watch.lucienpannatier.ch/data/latest.json', { cache: 'no-cache', credentials: 'omit', referrerPolicy: 'no-referrer' })
       .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function(data){
-        var items = (data && Array.isArray(data.items)) ? data.items.slice(0, 5) : [];
-        items.forEach(function(it){
+        var sum = data && data.summary, items = (data && Array.isArray(data.items)) ? data.items : [];
+        if (!sum || !sum.map || !Array.isArray(sum.map.dots)) throw new Error('no summary');
+
+        // map
+        var m = sum.map, box = document.getElementById('watchMap');
+        var svg = svgEl('svg', { viewBox: '0 0 ' + (+m.w || 640) + ' ' + (+m.h || 400) });
+        m.dots.forEach(function(p, ix){
+          var c = svgEl('circle', { cx: +p[0], cy: +p[1], r: 2.6, 'class': 'px' });
+          c.style.animationDelay = Math.round(+p[0] * 1.2) + 'ms';
+          svg.appendChild(c);
+        });
+        (m.places || []).forEach(function(pl){
+          if (typeof pl.name !== 'string') return;
+          var x = +pl.x, y = +pl.y, size = 3 + Math.min(6, Math.sqrt(+pl.stories || 1) * 2), inc = (+pl.incidents || 0) > 0;
+          // each place opens the dashboard filtered on it
+          var slug = pl.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+          var g = svgEl('a', { href: 'https://watch.lucienpannatier.ch/#place-' + slug, target: '_blank', rel: 'noopener', 'class': 'city-a' });
+          g.setAttribute('aria-label', pl.name + ': see its stories on Swiss Cyber Watch');
+          if (inc) g.appendChild(svgEl('circle', { cx: x, cy: y, r: size + 2, 'class': 'ring' }));
+          g.appendChild(svgEl('circle', { cx: x, cy: y, r: size, 'class': 'city' + (inc ? ' inc' : '') }));
+          var t = svgEl('text', { x: x + size + 4, y: y + 4 }); t.textContent = pl.name; g.appendChild(t);
+          var tip = svgEl('title', {}); tip.textContent = pl.name + ': ' + (+pl.stories) + ' stories, ' + (+pl.incidents || 0) + ' with incidents'; g.appendChild(tip);
+          svg.appendChild(g);
+        });
+        box.appendChild(svg);
+
+        // figures
+        var counts = sum.counts || {};
+        document.getElementById('wStories').textContent = num(counts.stories);
+        document.getElementById('wIncidents').textContent = num(counts.incidents);
+        document.getElementById('wRansom').textContent = num(sum.ransomware_30d);
+        var top = sum.ransomware_top_group_30d;
+        if (top && typeof top.name === 'string' && +sum.ransomware_30d >= 6 && (+top.count) * 3 >= +sum.ransomware_30d)
+          document.getElementById('wRansomSub').textContent = (+top.count) + ' of them by ' + top.name;
+
+        // honest coverage: collection younger than the window
+        var start = Date.parse(sum.collection_start || '');
+        if (!isNaN(start) && start > Date.now() - (+sum.window_days || 30) * 86400000){
+          [].forEach.call(live.querySelectorAll('.star'), function(s){ s.hidden = false; });
+          var note = document.getElementById('watchNote');
+          note.textContent = '* collecting since ' + new Date(start).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) + ': earlier days are incomplete';
+          note.hidden = false;
+        }
+
+        // latest stories
+        var list = document.getElementById('watchList');
+        items.slice(0, 3).forEach(function(it){
           if (!it || typeof it.title !== 'string' || !/^https?:\/\//i.test(it.link || '')) return;
           var li = document.createElement('li');
           var tag = document.createElement('span');
           tag.className = 'tag ' + (CLS[it.category] || 'info');
           tag.textContent = (LABEL[it.category] || 'news').toUpperCase();
-          var body = document.createElement('span');
-          body.className = 'watch-body';
-          var a = document.createElement('a');
-          a.href = it.link; a.target = '_blank'; a.rel = 'noopener noreferrer';
-          a.textContent = it.title;
-          var meta = document.createElement('span');
-          meta.className = 'watch-meta';
-          meta.textContent = [String(it.source_name || ''), String(it.lang || '').toUpperCase(), when(it.published)].filter(Boolean).join(' · ');
-          body.appendChild(a); body.appendChild(meta);
-          li.appendChild(tag); li.appendChild(body);
-          watchList.appendChild(li);
+          var body = document.createElement('span'); body.className = 'watch-body';
+          var a = document.createElement('a'); a.href = it.link; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = it.title;
+          var meta = document.createElement('span'); meta.className = 'watch-meta';
+          meta.textContent = [String(it.source_name || ''), String(it.lang || '').toUpperCase(), ago(it.published)].filter(Boolean).join(' · ');
+          body.appendChild(a); body.appendChild(meta); li.appendChild(tag); li.appendChild(body); list.appendChild(li);
         });
-        if (watchList.children.length) watch.hidden = false;
+        live.hidden = false;
       })
       .catch(function(){});
   }

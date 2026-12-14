@@ -225,20 +225,52 @@
   .chan .v{overflow-wrap:break-word}
   .chan .arrow{margin-left:12px;color:var(--blue);flex:none}
 
-  /* latest from swiss cyber watch (filled by site.js) */
-  .watch{margin-top:22px}
-  .watch[hidden]{display:none}
+  /* Swiss Cyber Watch section (live part filled by site.js) */
+  .watch-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;margin-top:8px}
+  .watch-grid[hidden]{display:none}
+  @media(max-width:860px){.watch-grid{grid-template-columns:1fr}}
+  .watch-mapbox{border:1px solid var(--border);border-radius:10px;background:var(--bg-elevated);padding:16px 16px 12px;display:flex;flex-direction:column;justify-content:space-between;transition:border-color .2s}
+  .watch-mapbox:hover{border-color:var(--border-bright)}
+  .watch-map{flex:1;display:flex;align-items:center}
+  .watch-map svg{width:100%;height:auto;display:block}
+  .watch-map .px{fill:#1a2640;transform-box:fill-box;transform-origin:center;animation:wpop .5s ease-out both}
+  @keyframes wpop{from{opacity:0;transform:scale(.2)}}
+  .watch-map .city{fill:var(--blue);filter:drop-shadow(0 0 4px rgba(90,162,255,.8))}
+  .watch-map .city.inc{fill:var(--crit);filter:drop-shadow(0 0 5px rgba(240,86,58,.8))}
+  .watch-map .ring{fill:none;stroke:var(--crit);stroke-width:1.2;transform-box:fill-box;transform-origin:center;animation:wring 2.2s ease-out infinite}
+  @keyframes wring{from{opacity:.9;transform:scale(.6)}to{opacity:0;transform:scale(2.4)}}
+  .watch-map text{fill:var(--fg-dim);font:11px var(--mono)}
+  .watch-map .city-a{cursor:pointer}
+  .watch-map .city-a:hover text,.watch-map .city-a:focus-visible text{fill:var(--fg-strong)}
+  .watch-map .city-a:hover .city,.watch-map .city-a:focus-visible .city{stroke:var(--fg-strong);stroke-width:2}
+  .watch-caption{color:var(--fg-dim);font-size:11.5px;margin-top:8px}
+  .lamp-i{display:inline-block;width:7px;height:7px;border-radius:50%;margin:0 4px 0 6px}
+  .lamp-i.crit{background:var(--crit);box-shadow:0 0 6px var(--crit)}
+  .lamp-i.on{background:var(--blue);box-shadow:0 0 6px var(--blue)}
+  .watch-side{display:flex;flex-direction:column;gap:14px;min-width:0}
+  .watch-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .wstat{border:1px solid var(--border);border-radius:10px;background:var(--bg-elevated);padding:12px 14px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+  .wstat:hover{border-color:var(--border-bright);transform:translateY(-2px)}
+  .wstat .k{color:var(--blue);font-weight:700;font-size:12.5px;letter-spacing:.03em}
+  .wstat.crit .k{color:var(--crit)}
+  .wstat.warn .k{color:var(--warn)}
+  .wstat .v{font-family:var(--display);font-size:1.9rem;font-weight:700;color:var(--fg-strong);line-height:1.15;margin:6px 0 2px}
+  .wstat .s{color:var(--fg-dim);font-size:11px;line-height:1.35}
+  @media(max-width:520px){.watch-stats{grid-template-columns:1fr 1fr}.wstat.warn{grid-column:span 2}}
   .watch-list{list-style:none;border:1px solid var(--border);border-radius:10px;background:var(--bg-elevated);overflow:hidden}
-  .watch-list li{display:flex;gap:12px;align-items:flex-start;padding:11px 16px;border-top:1px solid var(--border)}
+  .watch-list li{display:flex;gap:12px;align-items:flex-start;padding:10px 14px;border-top:1px solid var(--border)}
   .watch-list li:first-child{border-top:0}
   .watch-list .tag{flex:none;margin-top:3px;min-width:82px;text-align:center}
   .tag.crit{color:var(--crit)}
   .watch-body{display:flex;flex-direction:column;min-width:0}
-  .watch-body a{color:var(--fg-strong);font-size:13.5px;line-height:1.45;overflow-wrap:anywhere}
+  .watch-body a{color:var(--fg-strong);font-size:13px;line-height:1.45;overflow-wrap:anywhere}
   .watch-body a:hover{color:var(--blue)}
-  .watch-meta{color:var(--fg-dim);font-size:12px;margin-top:2px}
-  .watch-more{margin-top:10px;font-size:12.5px}
-  .watch-more a::before{content:"\2197  "}
+  .watch-meta{color:var(--fg-dim);font-size:11.5px;margin-top:2px}
+  .watch-note{color:var(--fg-dim);font-size:11.5px;margin-top:-4px}
+  .watch-note[hidden]{display:none}
+  .watch-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-size:13px}
+  .watch-links a::before{content:"\2197  "}
+  @media (prefers-reduced-motion:reduce){.watch-map .px,.watch-map .ring{animation:none}}
 
   footer{border-top:1px solid var(--border);padding:26px 0 40px;margin-top:40px}
   .foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--fg-dim)}
