@@ -249,7 +249,13 @@ const wide = [0, 4, 2][gallery.length % 3];
     <div class="eyebrow"><span class="tag info">INFO</span><span class="prompt"><span class="u">$</span> systemctl status lab</span></div>
     <h2>Projects &amp; lab</h2>
     <p class="lede">A few things I build and run in the open.</p>
-    <div class="grid cards">
+    <div class="grid cards cols-2">
+      <div class="card proj">
+        <div class="yr">threat watch</div>
+        <div class="ttl">Swiss Cyber Watch</div>
+        <div class="meta"><span>Swiss cyber news, reported incidents and official publications in one place, grouped across outlets and languages. Original titles, linked to the source.</span></div>
+        <div class="repo"><a href="https://watch.lucienpannatier.ch" target="_blank" rel="noopener">watch.lucienpannatier.ch</a></div>
+      </div>
       <div class="card proj">
         <div class="yr">blue team</div>
         <div class="ttl">m365-intune-scripts</div>
@@ -268,6 +274,12 @@ const wide = [0, 4, 2][gallery.length % 3];
         <div class="meta"><span>Homelab bits, one-off tools, and experiments.</span></div>
         <div class="repo"><a href="https://github.com/Bluewal" target="_blank" rel="noopener">github.com/Bluewal</a></div>
       </div>
+    </div>
+    <!-- Filled by site.js from watch.lucienpannatier.ch/data/latest.json; stays hidden if that fails. -->
+    <div class="watch" id="watch" hidden>
+      <div class="subhead">latest from swiss cyber watch</div>
+      <ol class="watch-list" id="watchList"></ol>
+      <div class="watch-more"><a href="https://watch.lucienpannatier.ch" target="_blank" rel="noopener">open the dashboard</a></div>
     </div>
   </div>
 </section>

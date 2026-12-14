@@ -57,6 +57,47 @@
     tick(); setInterval(tick, 1000);
   }
 
+  // Latest Swiss cyber stories from watch.lucienpannatier.ch. Text only (textContent), http(s) links only;
+  // on any failure the block simply stays hidden.
+  var watch = document.getElementById('watch');
+  var watchList = document.getElementById('watchList');
+  if (watch && watchList && window.fetch){
+    var LABEL = { incident: 'incident', law: 'law', advisory: 'advisory', policy: 'policy' };
+    var CLS = { incident: 'crit', law: 'info', advisory: 'warn', policy: 'info' };
+    var when = function(iso){
+      var t = Date.parse(iso); if (isNaN(t)) return '';
+      var h = Math.max(0, (Date.now() - t) / 3600000);
+      if (h < 1) return 'just now';
+      if (h < 24) return Math.round(h) + ' h ago';
+      var d = Math.round(h / 24); return d === 1 ? 'yesterday' : d + ' days ago';
+    };
+    fetch('https://watch.lucienpannatier.ch/data/latest.json', { cache: 'no-cache', credentials: 'omit', referrerPolicy: 'no-referrer' })
+      .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(data){
+        var items = (data && Array.isArray(data.items)) ? data.items.slice(0, 5) : [];
+        items.forEach(function(it){
+          if (!it || typeof it.title !== 'string' || !/^https?:\/\//i.test(it.link || '')) return;
+          var li = document.createElement('li');
+          var tag = document.createElement('span');
+          tag.className = 'tag ' + (CLS[it.category] || 'info');
+          tag.textContent = (LABEL[it.category] || 'news').toUpperCase();
+          var body = document.createElement('span');
+          body.className = 'watch-body';
+          var a = document.createElement('a');
+          a.href = it.link; a.target = '_blank'; a.rel = 'noopener noreferrer';
+          a.textContent = it.title;
+          var meta = document.createElement('span');
+          meta.className = 'watch-meta';
+          meta.textContent = [String(it.source_name || ''), String(it.lang || '').toUpperCase(), when(it.published)].filter(Boolean).join(' · ');
+          body.appendChild(a); body.appendChild(meta);
+          li.appendChild(tag); li.appendChild(body);
+          watchList.appendChild(li);
+        });
+        if (watchList.children.length) watch.hidden = false;
+      })
+      .catch(function(){});
+  }
+
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
