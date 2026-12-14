@@ -254,7 +254,7 @@ const wide = [0, 4, 2][gallery.length % 3];
         <div class="yr">threat watch</div>
         <div class="ttl">Swiss Cyber Watch</div>
         <div class="meta"><span>Swiss cyber news, reported incidents and official publications in one place, grouped across outlets and languages. Original titles, linked to the source.</span></div>
-        <div class="repo"><a href="https://watch.lucienpannatier.ch" target="_blank" rel="noopener">watch.lucienpannatier.ch</a></div>
+        <div class="repo"><a href="#watch">see it live below</a> · <a href="https://watch.lucienpannatier.ch" target="_blank" rel="noopener">watch.lucienpannatier.ch</a></div>
       </div>
       <div class="card proj">
         <div class="yr">blue team</div>
@@ -275,11 +275,35 @@ const wide = [0, 4, 2][gallery.length % 3];
         <div class="repo"><a href="https://github.com/Bluewal" target="_blank" rel="noopener">github.com/Bluewal</a></div>
       </div>
     </div>
-    <!-- Filled by site.js from watch.lucienpannatier.ch/data/latest.json; stays hidden if that fails. -->
-    <div class="watch" id="watch" hidden>
-      <div class="subhead">latest from swiss cyber watch</div>
-      <ol class="watch-list" id="watchList"></ol>
-      <div class="watch-more"><a href="https://watch.lucienpannatier.ch" target="_blank" rel="noopener">open the dashboard</a></div>
+  </div>
+</section>
+
+<!-- SWISS CYBER WATCH: static text always; live parts filled by site.js from watch.lucienpannatier.ch/data/latest.json -->
+<section class="section" id="watch">
+  <div class="wrap reveal">
+    <div class="eyebrow"><span class="tag ok">LIVE</span><span class="prompt"><span class="u">$</span> watch --country CH --topic cyber</span></div>
+    <h2>Swiss Cyber Watch</h2>
+    <p class="lede">A side project: Swiss cyber news in one place. Swiss press in French, German and English, federal publications and the Swiss security community, grouped across outlets and languages. Original titles, every item linked to its source. No tracking, no victim names from leak sites.</p>
+    <div class="watch-grid" id="watchLive" hidden>
+      <div class="watch-mapbox">
+        <div class="watch-map" id="watchMap" role="img" aria-label="Map of Switzerland with places named in cyber stories over the last 30 days"></div>
+        <div class="watch-caption">places named in stories, last 30 days · <span class="lamp-i crit"></span>with incidents <span class="lamp-i on"></span>mentioned · organisations at their head office</div>
+      </div>
+      <div class="watch-side">
+        <div class="watch-stats">
+          <div class="wstat"><span class="k">stories</span><span class="v" id="wStories">–</span><span class="s">swiss-related · 30d<span class="star" hidden>*</span></span></div>
+          <div class="wstat crit"><span class="k">incidents</span><span class="v" id="wIncidents">–</span><span class="s">reported in the press · 30d<span class="star" hidden>*</span></span></div>
+          <div class="wstat warn"><span class="k">ransomware</span><span class="v" id="wRansom">–</span><span class="s" id="wRansomSub">leak-site claims · 30d</span></div>
+        </div>
+        <ol class="watch-list" id="watchList"></ol>
+        <div class="watch-note" id="watchNote" hidden></div>
+      </div>
+    </div>
+    <div class="watch-links">
+      <a href="https://watch.lucienpannatier.ch" target="_blank" rel="noopener">open the dashboard</a>
+      <a href="https://watch.lucienpannatier.ch/feed.xml" target="_blank" rel="noopener">rss</a>
+      <a href="https://watch.lucienpannatier.ch/about.html" target="_blank" rel="noopener">how it works</a>
+      <a href="https://github.com/Bluewal/swiss-cyber-watch" target="_blank" rel="noopener">source code</a>
     </div>
   </div>
 </section>
