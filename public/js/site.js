@@ -57,7 +57,7 @@
     tick(); setInterval(tick, 1000);
   }
 
-  // Swiss Cyber Watch section, fed by watch.lucienpannatier.ch/data/latest.json.
+  // Swiss Cyber Watch section, fed by swisscyberwat.ch/data/latest.json.
   // Text only (textContent), http(s) links only; if anything fails, the live part stays hidden
   // and the section keeps its static text and links.
   var live = document.getElementById('watchLive');
@@ -74,7 +74,7 @@
     };
     var num = function(v){ return (typeof v === 'number' && isFinite(v)) ? String(v) : '–'; };
     var svgEl = function(tag, attrs){ var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; };
-    fetch('https://watch.lucienpannatier.ch/data/latest.json', { cache: 'no-cache', credentials: 'omit', referrerPolicy: 'no-referrer' })
+    fetch('https://swisscyberwat.ch/data/latest.json', { cache: 'no-cache', credentials: 'omit', referrerPolicy: 'no-referrer' })
       .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function(data){
         var sum = data && data.summary, items = (data && Array.isArray(data.items)) ? data.items : [];
@@ -93,7 +93,7 @@
           var x = +pl.x, y = +pl.y, size = 3 + Math.min(6, Math.sqrt(+pl.stories || 1) * 2), inc = (+pl.incidents || 0) > 0;
           // each place opens the dashboard filtered on it
           var slug = pl.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-          var g = svgEl('a', { href: 'https://watch.lucienpannatier.ch/#place-' + slug, target: '_blank', rel: 'noopener', 'class': 'city-a' });
+          var g = svgEl('a', { href: 'https://swisscyberwat.ch/#place-' + slug, target: '_blank', rel: 'noopener', 'class': 'city-a' });
           g.setAttribute('aria-label', pl.name + ': see its stories on Swiss Cyber Watch');
           if (inc) g.appendChild(svgEl('circle', { cx: x, cy: y, r: size + 2, 'class': 'ring' }));
           g.appendChild(svgEl('circle', { cx: x, cy: y, r: size, 'class': 'city' + (inc ? ' inc' : '') }));
