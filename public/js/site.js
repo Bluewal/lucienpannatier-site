@@ -94,11 +94,11 @@
           // each place opens the dashboard filtered on it
           var slug = pl.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
           var g = svgEl('a', { href: 'https://swisscyberwat.ch/#place-' + slug, target: '_blank', rel: 'noopener', 'class': 'city-a' });
-          g.setAttribute('aria-label', pl.name + ': see its stories on Swiss Cyber Watch');
+          g.setAttribute('aria-label', pl.name + ': see its incidents on Swiss Cyber Watch');
           if (inc) g.appendChild(svgEl('circle', { cx: x, cy: y, r: size + 2, 'class': 'ring' }));
           g.appendChild(svgEl('circle', { cx: x, cy: y, r: size, 'class': 'city' + (inc ? ' inc' : '') }));
           var t = svgEl('text', { x: x + size + 4, y: y + 4 }); t.textContent = pl.name; g.appendChild(t);
-          var tip = svgEl('title', {}); tip.textContent = pl.name + ': ' + (+pl.stories) + ' stories, ' + (+pl.incidents || 0) + ' with incidents'; g.appendChild(tip);
+          var tip = svgEl('title', {}); var n = +pl.incidents || 0; tip.textContent = pl.name + ': ' + n + (n === 1 ? ' incident' : ' incidents'); g.appendChild(tip);
           svg.appendChild(g);
         });
         box.appendChild(svg);
