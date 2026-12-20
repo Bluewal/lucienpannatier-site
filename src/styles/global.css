@@ -22,6 +22,9 @@
     --glow:rgba(46,107,212,0.20);
     --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
     --display:'Space Mono',var(--mono);
+    /* Running text (paragraphs, descriptions, headlines): the reader's own font, nothing downloaded. The terminal
+       dressing (prompts, tags, dates, labels) stays mono. */
+    --read:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
     --maxw:1080px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -71,7 +74,7 @@
   .prompt{color:var(--fg-dim)}
   .prompt .u{color:var(--ok)}
   h2{font-family:var(--display);font-size:clamp(1.6rem,4vw,2.4rem);color:var(--fg-strong);font-weight:700;letter-spacing:-.01em;line-height:1.1;margin-bottom:8px}
-  .section > .wrap > p.lede{color:var(--fg-dim);max-width:64ch;margin-bottom:32px}
+  .section > .wrap > p.lede{color:var(--fg-dim);max-width:64ch;margin-bottom:32px;font-family:var(--read);font-size:16px;line-height:1.6}
   .comment{color:var(--fg-dim)}
   .comment::before{content:"# ";color:var(--fg-faint)}
 
@@ -122,7 +125,7 @@
   .js .reveal.show{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
 
-  .prose p{max-width:68ch;margin-bottom:16px;color:var(--fg)}
+  .prose p{max-width:68ch;margin-bottom:16px;color:var(--fg);font-family:var(--read);font-size:16.5px;line-height:1.7}
   .prose p strong{color:var(--fg-strong);font-weight:500}
 
   /* axis at x=6.5px: 1px line at left:6px, 13px dots at left:0. The line runs dot centre to dot centre
@@ -146,7 +149,7 @@
   .entry .when{font-size:12px;color:var(--fg-dim);letter-spacing:.03em}
   .entry .role{color:var(--fg-strong);font-weight:500;margin-top:2px}
   .entry .org{color:var(--blue)}
-  .entry .desc{color:var(--fg-dim);font-size:13.5px;margin-top:4px;max-width:64ch}
+  .entry .desc{color:var(--fg-dim);font-size:14.5px;line-height:1.6;margin-top:4px;max-width:64ch;font-family:var(--read)}
   .badge{font-size:10px;letter-spacing:.06em;color:var(--warn);border:1px solid var(--warn);border-radius:4px;padding:0 5px;margin-left:8px;vertical-align:middle}
 
   .subhead{font-family:var(--mono);font-size:12.5px;color:var(--fg-dim);letter-spacing:.05em;margin:30px 0 14px;display:flex;align-items:center;gap:8px}
@@ -226,23 +229,49 @@
   .chan .arrow{margin-left:12px;color:var(--blue);flex:none}
 
   /* Swiss Cyber Watch section (live part filled by site.js) */
-  .watch-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;margin-top:8px}
-  .watch-grid[hidden]{display:none}
+  .watch-live{margin-top:8px}
+  .watch-live[hidden]{display:none}
+  .watch-live > .watch-stats{margin-bottom:14px}
+  .watch-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;align-items:start}
   @media(max-width:860px){.watch-grid{grid-template-columns:1fr}}
   .watch-mapbox{border:1px solid var(--border);border-radius:10px;background:var(--bg-elevated);padding:16px 16px 12px;display:flex;flex-direction:column;justify-content:space-between;transition:border-color .2s}
   .watch-mapbox:hover{border-color:var(--border-bright)}
   .watch-map{flex:1;display:flex;align-items:center}
   .watch-map svg{width:100%;height:auto;display:block}
-  .watch-map .px{fill:#1a2640;transform-box:fill-box;transform-origin:center;animation:wpop .5s ease-out both}
+  /* The map as on the dashboard: dots pop in behind a radar needle, the grid warms around the places hit
+     (by the age of their latest incident), a sonar ping on those of the last 24 hours. */
+  .watch-map{position:relative;--map-px:#1a2640;--lit-max:85%}
+  .watch-map .px{fill:var(--map-px);transform-box:fill-box;transform-origin:center;animation:wpop .5s ease-out both}
   @keyframes wpop{from{opacity:0;transform:scale(.2)}}
-  .watch-map .city{fill:var(--blue);filter:drop-shadow(0 0 4px rgba(90,162,255,.8))}
-  .watch-map .city.inc{fill:var(--crit);filter:drop-shadow(0 0 5px rgba(240,86,58,.8))}
-  .watch-map .ring{fill:none;stroke:var(--crit);stroke-width:1.2;transform-box:fill-box;transform-origin:center;animation:wring 2.2s ease-out infinite}
-  @keyframes wring{from{opacity:.9;transform:scale(.6)}to{opacity:0;transform:scale(2.4)}}
-  .watch-map text{fill:var(--fg-dim);font:11px var(--mono)}
-  .watch-map .city-a{cursor:pointer}
+  .watch-map .px.lit{fill:color-mix(in srgb,var(--crit) calc(var(--lit) * var(--lit-max)),var(--map-px))}
+  .watch-map.sweep-wait .px{animation-play-state:paused}
+  .watch-map .sweep{display:none;pointer-events:none}
+  .watch-map.sweeping .sweep{display:inline;transform-box:view-box;transform-origin:320px 200px;animation:wradar var(--turn,1.4s) linear both}
+  .watch-map .sweep-trail{fill:var(--blue);opacity:.07}
+  .watch-map .sweep-needle{stroke:var(--blue);stroke-width:1.5;opacity:.8;filter:drop-shadow(0 0 4px var(--blue))}
+  @keyframes wradar{from{transform:rotate(0deg);opacity:0}6%{opacity:1}82%{opacity:1}to{transform:rotate(360deg);opacity:0}}
+  .watch-map.sweeping .sweep-rings{animation:wrings calc(var(--turn,1.4s) + .45s) ease-out both}
+  .watch-map .sweep-rings circle{fill:none;stroke:var(--blue);stroke-width:1;opacity:.16}
+  @keyframes wrings{from{opacity:0;transform:scale(.96)}12%{opacity:1}70%{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.06)}}
+  .watch-map.sweeping .px.lit{fill:var(--map-px);transition:fill .9s ease-out}
+  .watch-map.sweeping.settling .px.lit{fill:color-mix(in srgb,var(--crit) calc(var(--lit) * var(--lit-max)),var(--map-px))}
+  .watch-map .blip{display:none}
+  .watch-map.sweeping .blip{display:block;fill:none;stroke:var(--crit);stroke-width:1.6;opacity:0;pointer-events:none;transform-box:fill-box;transform-origin:center;animation:wblip .9s ease-out both}
+  @keyframes wblip{0%{opacity:.95;transform:scale(.7)}100%{opacity:0;transform:scale(3.4)}}
+  .watch-map .city{fill:color-mix(in srgb,var(--crit) var(--fade,100%),var(--bg-elevated));stroke:var(--bg-elevated);stroke-width:1.6px;paint-order:stroke;filter:drop-shadow(0 0 5px rgba(240,86,58,.7));transform-box:fill-box;transform-origin:center;transition:transform .2s ease-out}
+  .watch-map .ring{fill:none;stroke:var(--crit);stroke-width:1.2;opacity:.7}
+  .watch-map .ping{fill:none;stroke:var(--crit);stroke-width:1.4;opacity:0;transform-box:fill-box;transform-origin:center;animation:wsonar 3.5s ease-out infinite}
+  @keyframes wsonar{0%{opacity:.9;transform:scale(.8)}70%,100%{opacity:0;transform:scale(3.2)}}
+  .watch-map text{fill:color-mix(in srgb,var(--fg-dim) var(--fade,100%),var(--bg-elevated));font:var(--label,11px) var(--mono);paint-order:stroke;stroke:var(--bg-elevated);stroke-width:4px;stroke-linejoin:round}
+  .watch-map .city-a{cursor:pointer;outline:none}
+  .watch-map .city-a:hover,.watch-map .city-a:focus-visible{--fade:100%}
   .watch-map .city-a:hover text,.watch-map .city-a:focus-visible text{fill:var(--fg-strong)}
-  .watch-map .city-a:hover .city,.watch-map .city-a:focus-visible .city{stroke:var(--fg-strong);stroke-width:2}
+  .watch-map .city-a:hover .city,.watch-map .city-a:focus-visible .city{transform:scale(1.5)}
+  .watch-legend{color:var(--fg-dim);font-size:11.5px;margin-top:8px;line-height:1.6}
+  .watch-legend .heat{display:inline-block;width:48px;height:5px;border-radius:3px;vertical-align:middle;margin:0 4px;background:linear-gradient(90deg,var(--crit),color-mix(in srgb,var(--crit) 35%,var(--map-px,#1a2640)) 70%,#1a2640)}
+  .ping-dot{display:inline-block;position:relative;width:8px;height:8px;border-radius:50%;background:var(--crit);margin-right:6px}
+  .ping-dot::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.4px solid var(--crit);animation:wlegend 3.5s ease-out infinite}
+  @keyframes wlegend{0%{opacity:.9;transform:scale(1)}70%,100%{opacity:0;transform:scale(2.4)}}
   .watch-caption{color:var(--fg-dim);font-size:11.5px;margin-top:8px}
   .lamp-i{display:inline-block;width:7px;height:7px;border-radius:50%;margin:0 4px 0 6px}
   .lamp-i.crit{background:var(--crit);box-shadow:0 0 6px var(--crit)}
@@ -256,6 +285,14 @@
   .wstat.warn .k{color:var(--warn)}
   .wstat .v{font-family:var(--display);font-size:1.9rem;font-weight:700;color:var(--fg-strong);line-height:1.15;margin:6px 0 2px}
   .wstat .s{color:var(--fg-dim);font-size:11px;line-height:1.35}
+  .wstat .spark{display:block;height:18px;margin:2px 0 6px}
+  .wstat .spark svg{width:100%;height:18px;display:block}
+  .wstat .spark rect{transform-box:fill-box;transform-origin:bottom;animation:wbar .6s ease-out both}
+  .wstat .spark rect.off{fill:var(--fg-faint);opacity:.5}
+  .wstat.crit .spark rect.on{fill:var(--crit)}
+  .wstat.warn .spark rect.on{fill:var(--warn)}
+  @keyframes wbar{from{transform:scaleY(0)}}
+  .watch-head{display:flex;justify-content:space-between;color:var(--fg-dim);font-size:11.5px;text-transform:lowercase;margin-bottom:-6px}
   /* phone: the three figures stay on one compact row */
   @media(max-width:520px){
     .watch-stats{gap:8px}
@@ -269,7 +306,7 @@
   .watch-cta:hover{color:var(--fg-strong);border-color:var(--blue);background:rgba(90,162,255,.12);transform:translateY(-2px)}
   .watch-cta .arrow{color:var(--blue);transition:transform .2s}
   /* the button replaces the plain link while the live part is shown; without it (no JS, fetch failed) the link stays */
-  .watch-grid:not([hidden]) ~ .watch-links .dash-link{display:none}
+  .watch-live:not([hidden]) ~ .watch-links .dash-link{display:none}
   .watch-cta:hover .arrow{transform:translateX(4px)}
   @media (prefers-reduced-motion:reduce){.watch-cta,.watch-cta .arrow{transition:none}.watch-cta:hover,.watch-cta:hover .arrow{transform:none}}
   .watch-list{list-style:none;border:1px solid var(--border);border-radius:10px;background:var(--bg-elevated);overflow:hidden}
@@ -278,14 +315,19 @@
   .watch-list .tag{flex:none;margin-top:3px;min-width:82px;text-align:center}
   .tag.crit{color:var(--crit)}
   .watch-body{display:flex;flex-direction:column;min-width:0}
-  .watch-body a{color:var(--fg-strong);font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+  .watch-body a{color:var(--fg-strong);font-family:var(--read);font-size:14.5px;font-weight:500;line-height:1.4;overflow-wrap:anywhere}
+  .watch-list li.inc{gap:10px}
+  .watch-list .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--fg-faint);margin-top:7px}
+  .watch-list li.fresh .dot{background:var(--crit);box-shadow:0 0 8px var(--crit)}
+  .watch-title .since{display:inline-block;font:11px var(--mono);color:var(--warn);border:1px solid rgba(217,164,65,.5);border-radius:4px;padding:0 5px;margin-right:6px;vertical-align:1px}
+  .watch-meta .org{display:inline-block;color:var(--crit);border:1px solid rgba(240,86,58,.45);background:rgba(240,86,58,.08);border-radius:4px;padding:0 6px;margin-right:8px;font-size:11px}
   .watch-body a:hover{color:var(--blue)}
   .watch-meta{color:var(--fg-dim);font-size:11.5px;margin-top:2px}
   .watch-note{color:var(--fg-dim);font-size:11.5px;margin-top:-4px}
   .watch-note[hidden]{display:none}
   .watch-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-size:13px}
   .watch-links a::before{content:"\2197  "}
-  @media (prefers-reduced-motion:reduce){.watch-map .px,.watch-map .ring{animation:none}}
+  @media (prefers-reduced-motion:reduce){.watch-map .px,.watch-map .ping,.ping-dot::after,.wstat .spark rect{animation:none}}
 
   footer{border-top:1px solid var(--border);padding:26px 0 40px;margin-top:40px}
   .foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--fg-dim)}
@@ -345,3 +387,6 @@ nav a:hover::after,nav a[aria-current]::after{right:0}
 /* album cover (named on click, see site.js) morphs into the album's first photo, which is the same image */
 .masonry .ph:first-child{view-transition-name:album-cover}
 ::view-transition-old(album-cover),::view-transition-new(album-cover){height:100%;object-fit:cover}
+
+  /* Project descriptions: running text too. */
+  .card.proj .meta span{font-family:var(--read);font-size:14px;line-height:1.55}

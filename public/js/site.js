@@ -57,12 +57,16 @@
     tick(); setInterval(tick, 1000);
   }
 
-  // Swiss Cyber Watch section, fed by swisscyberwat.ch/data/latest.json.
-  // Text only (textContent), http(s) links only; if anything fails, the live part stays hidden
-  // and the section keeps its static text and links.
+  // Swiss Cyber Watch section, fed by swisscyberwat.ch/data/latest.json: the last 7 days, as the dashboard
+  // shows them by default (summary.week; the 30-day summary if an older file has none). The map is drawn as
+  // on the dashboard: a radar sweep when it first comes into view, the grid warmed around the places hit
+  // (by the age of their latest incident), a sonar ping on those of the last 24 hours.
+  // Text only (textContent), http(s) links only; if anything fails, the live part stays hidden and the
+  // section keeps its static text and links.
   var live = document.getElementById('watchLive');
   if (live && window.fetch){
-    var NS = 'http://www.w3.org/2000/svg';
+    var NS = 'http://www.w3.org/2000/svg', DAY = 86400000;
+    var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var LABEL = { incident: 'incident', law: 'law', advisory: 'advisory', policy: 'policy' };
     var CLS = { incident: 'crit', law: 'info', advisory: 'warn', policy: 'info' };
     var ago = function(iso){
@@ -72,69 +76,206 @@
       if (h < 24) return Math.round(h) + ' h ago';
       var d = Math.round(h / 24); return d === 1 ? 'yesterday' : d + ' days ago';
     };
+    var day = function(iso){ var t = Date.parse(iso); return isNaN(t) ? '' : new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); };
     var num = function(v){ return (typeof v === 'number' && isFinite(v)) ? String(v) : '–'; };
     var svgEl = function(tag, attrs){ var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; };
+    var el = function(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+    var slug = function(name){ return name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
+
+    // Seven bars for a tile, scaled to the week's highest day.
+    var spark = function(box, values, title){
+      if (!box || !values.length) return;
+      var max = Math.max.apply(null, values.concat([1])), w = 70, h = 18, bw = w / values.length;
+      var s = svgEl('svg', { viewBox: '0 0 ' + w + ' ' + h, preserveAspectRatio: 'none' });
+      values.forEach(function(v, i){
+        var bh = v ? Math.max(2, (v / max) * h) : 1;
+        var r = svgEl('rect', { x: (i * bw + 1).toFixed(1), y: (h - bh).toFixed(1), width: (bw - 2).toFixed(1), height: bh.toFixed(1), 'class': v ? 'on' : 'off' });
+        r.style.animationDelay = (i * 60) + 'ms';
+        s.appendChild(r);
+      });
+      var t = svgEl('title', {}); t.textContent = title; s.appendChild(t);
+      box.appendChild(s);
+    };
+
+    // Names placed where they fit: right of the point, else left, above, below; recent places first.
+    var placeLabels = function(entries, W, H, font){
+      var f = font / 11, CHAR = 6.7 * f, placed = [];
+      var points = entries.map(function(e){ return { x0: e.cx - e.size - 2, y0: e.cy - e.size - 2, x1: e.cx + e.size + 2, y1: e.cy + e.size + 2 }; });
+      var free = function(b){
+        if (b.x0 < 0 || b.y0 < 0 || b.x1 > W || b.y1 > H) return false;
+        return !points.concat(placed).some(function(o){ return b.x0 < o.x1 && b.x1 > o.x0 && b.y0 < o.y1 && b.y1 > o.y0; });
+      };
+      entries.slice().sort(function(a, b){ return (b.newest - a.newest) || (b.n - a.n); }).forEach(function(e){
+        var w = e.name.length * CHAR, d = e.size + 4, cx = e.cx, cy = e.cy;
+        var spots = [
+          { x: cx + d, y: cy + 4 * f, anchor: 'start', box: { x0: cx + d, y0: cy - 8 * f, x1: cx + d + w, y1: cy + 6 * f } },
+          { x: cx - d, y: cy + 4 * f, anchor: 'end', box: { x0: cx - d - w, y0: cy - 8 * f, x1: cx - d, y1: cy + 6 * f } },
+          { x: cx, y: cy - d - 1, anchor: 'middle', box: { x0: cx - w / 2, y0: cy - d - 12 * f, x1: cx + w / 2, y1: cy - d + 1 } },
+          { x: cx, y: cy + d + 10 * f, anchor: 'middle', box: { x0: cx - w / 2, y0: cy + d - 2, x1: cx + w / 2, y1: cy + d + 11 * f } }
+        ];
+        for (var i = 0; i < spots.length; i++){
+          if (!free(spots[i].box)) continue;
+          placed.push(spots[i].box);
+          var t = svgEl('text', { x: spots[i].x.toFixed(1), y: spots[i].y.toFixed(1), 'text-anchor': spots[i].anchor });
+          t.textContent = e.name; e.g.appendChild(t);
+          break;
+        }
+      });
+    };
+
+    var drawMap = function(m, places, recent){
+      var box = document.getElementById('watchMap');
+      var W = +m.w || 640, H = +m.h || 400, SX = W / 2, SY = H / 2, TURN = 1400, now = Date.now();
+      var sweep = !REDUCED && 'IntersectionObserver' in window;
+      var root = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H });
+      var grid = m.dots.map(function(p){
+        var x = +p[0], y = +p[1], c = svgEl('circle', { cx: x, cy: y, r: 2.6, 'class': 'px' });
+        var turn = ((Math.atan2(x - SX, SY - y) / (2 * Math.PI)) + 1) % 1;
+        c.style.animationDelay = Math.round(sweep ? turn * TURN : x * 1.2) + 'ms';
+        root.appendChild(c);
+        return { c: c, x: x, y: y };
+      });
+      if (sweep){
+        var R = Math.hypot(W, H) / 2 + 10;
+        var wedge = function(deg){ var a = deg * Math.PI / 180; return 'M' + SX + ',' + SY + ' L' + SX + ',' + (SY - R) + ' A' + R + ',' + R + ' 0 0 0 ' + (SX - R * Math.sin(a)).toFixed(1) + ',' + (SY - R * Math.cos(a)).toFixed(1) + ' Z'; };
+        var rings = svgEl('g', { 'class': 'sweep sweep-rings' });
+        [0.3, 0.6, 0.9].forEach(function(k){ rings.appendChild(svgEl('circle', { cx: SX, cy: SY, r: (R * k).toFixed(1) })); });
+        var g = svgEl('g', { 'class': 'sweep' });
+        g.appendChild(svgEl('path', { d: wedge(50), 'class': 'sweep-trail' }));
+        g.appendChild(svgEl('path', { d: wedge(12), 'class': 'sweep-trail' }));
+        g.appendChild(svgEl('line', { x1: SX, y1: SY, x2: SX, y2: SY - R, 'class': 'sweep-needle' }));
+        g.style.setProperty('--turn', TURN + 'ms');
+        rings.style.setProperty('--turn', TURN + 'ms');
+        root.appendChild(rings); root.appendChild(g);
+        box.classList.add('sweep-wait');
+      }
+      var hits = [], labels = [], pings = 0;
+      places.forEach(function(pl){
+        if (typeof pl.name !== 'string') return;
+        var x = +pl.x, y = +pl.y, n = +pl.incidents || 0;
+        if (!n || !isFinite(x) || !isFinite(y)) return;
+        var size = 3 + Math.min(6, Math.sqrt(n) * 2), t = Date.parse(pl.newest || '');
+        var fresh = !isNaN(t) && now - t < DAY;
+        // Fades with the age of its latest incident, over the week: full in the last 24 hours, 35 % at seven days.
+        var age = isNaN(t) ? 0 : Math.max(0, (now - t) / DAY - 1) / 6;
+        var fade = recent ? 1 - 0.65 * Math.min(1, age) : 1;
+        var a = svgEl('a', { href: 'https://swisscyberwat.ch/#place-' + slug(pl.name), target: '_blank', rel: 'noopener', 'class': 'city-a' });
+        a.setAttribute('aria-label', pl.name + ': ' + n + (n === 1 ? ' incident' : ' incidents') + ', open on Swiss Cyber Watch');
+        a.style.setProperty('--fade', Math.round(fade * 100) + '%');
+        if (sweep){
+          var blip = svgEl('circle', { cx: x, cy: y, r: size + 2, 'class': 'blip' });
+          blip.style.animationDelay = Math.round((((Math.atan2(x - SX, SY - y) / (2 * Math.PI)) + 1) % 1) * TURN) + 'ms';
+          a.appendChild(blip);
+        }
+        if (fresh){
+          var ping = svgEl('circle', { cx: x, cy: y, r: size + 2, 'class': 'ping' });
+          ping.style.animationDelay = ((pings++ % 5) * 0.7) + 's';
+          a.appendChild(ping);
+        }
+        a.appendChild(svgEl('circle', { cx: x, cy: y, r: size + 2, 'class': 'ring' }));
+        a.appendChild(svgEl('circle', { cx: x, cy: y, r: size, 'class': 'city' }));
+        var tip = svgEl('title', {}); tip.textContent = pl.name + ': ' + n + (n === 1 ? ' incident' : ' incidents') + (isNaN(t) ? '' : ' · latest ' + ago(pl.newest)); a.appendChild(tip);
+        root.appendChild(a);
+        hits.push({ x: x, y: y, reach: 16 + size * 4, heat: Math.pow((fade - 0.35) / 0.65, 1.5) * 0.85 + 0.15 });
+        labels.push({ g: a, name: pl.name, cx: x, cy: y, size: size, n: n, newest: isNaN(t) ? 0 : t });
+      });
+      // Names about 10.5 px on screen whatever the map's width (11 map units on a wide screen, more on a phone).
+      var font = Math.min(26, Math.max(11, Math.round(10.5 / Math.max(0.1, (box.clientWidth || W) / W))));
+      root.style.setProperty('--label', font + 'px');
+      placeLabels(labels, W, H, font);
+      // The grid lights up around each place hit, like an LED panel: strongest at the place, fading with the
+      // distance and with the age of its latest incident.
+      grid.forEach(function(d){
+        var lit = 0;
+        hits.forEach(function(p){ var dist = Math.hypot(d.x - p.x, d.y - p.y); if (dist < p.reach) lit = Math.max(lit, Math.pow(1 - dist / p.reach, 1.6) * p.heat); });
+        if (lit > 0.03){ d.c.classList.add('lit'); d.c.style.setProperty('--lit', lit.toFixed(2)); }
+      });
+      box.appendChild(root);
+      if (sweep){
+        var io = new IntersectionObserver(function(entries){
+          if (!entries.some(function(e){ return e.isIntersecting; })) return;
+          io.disconnect();
+          box.classList.remove('sweep-wait');
+          box.classList.add('sweeping');
+          setTimeout(function(){ box.classList.add('settling'); }, TURN * 0.85);
+          setTimeout(function(){
+            box.classList.remove('sweeping', 'settling');
+            [].forEach.call(box.querySelectorAll('.sweep, .blip'), function(n){ n.parentNode.removeChild(n); });
+          }, TURN + 1000);
+        }, { threshold: 0.35 });
+        io.observe(box);
+      }
+    };
+
     fetch('https://swisscyberwat.ch/data/latest.json', { cache: 'no-cache', credentials: 'omit', referrerPolicy: 'no-referrer' })
       .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function(data){
         var sum = data && data.summary, items = (data && Array.isArray(data.items)) ? data.items : [];
         if (!sum || !sum.map || !Array.isArray(sum.map.dots)) throw new Error('no summary');
+        var week = sum.week && sum.week.counts ? sum.week : null;
+        var span = week ? '7 days' : '30 days';
+        live.hidden = false;  // shown first: the map's labels are sized to its width on screen
 
-        // map
-        var m = sum.map, box = document.getElementById('watchMap');
-        var svg = svgEl('svg', { viewBox: '0 0 ' + (+m.w || 640) + ' ' + (+m.h || 400) });
-        m.dots.forEach(function(p, ix){
-          var c = svgEl('circle', { cx: +p[0], cy: +p[1], r: 2.6, 'class': 'px' });
-          c.style.animationDelay = Math.round(+p[0] * 1.2) + 'ms';
-          svg.appendChild(c);
-        });
-        (m.places || []).forEach(function(pl){
-          if (typeof pl.name !== 'string') return;
-          var x = +pl.x, y = +pl.y, size = 3 + Math.min(6, Math.sqrt(+pl.stories || 1) * 2), inc = (+pl.incidents || 0) > 0;
-          // each place opens the dashboard filtered on it
-          var slug = pl.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-          var g = svgEl('a', { href: 'https://swisscyberwat.ch/#place-' + slug, target: '_blank', rel: 'noopener', 'class': 'city-a' });
-          g.setAttribute('aria-label', pl.name + ': see its incidents on Swiss Cyber Watch');
-          if (inc) g.appendChild(svgEl('circle', { cx: x, cy: y, r: size + 2, 'class': 'ring' }));
-          g.appendChild(svgEl('circle', { cx: x, cy: y, r: size, 'class': 'city' + (inc ? ' inc' : '') }));
-          var t = svgEl('text', { x: x + size + 4, y: y + 4 }); t.textContent = pl.name; g.appendChild(t);
-          var tip = svgEl('title', {}); var n = +pl.incidents || 0; tip.textContent = pl.name + ': ' + n + (n === 1 ? ' incident' : ' incidents'); g.appendChild(tip);
-          svg.appendChild(g);
-        });
-        box.appendChild(svg);
+        drawMap(sum.map, week ? (week.places || []) : (sum.map.places || []), !!week);
+        if (!week){
+          document.getElementById('wHeatEnd').textContent = '30 days';
+          document.getElementById('watchMap').setAttribute('aria-label', 'Map of Switzerland: where organisations were hit by reported cyber incidents over the last 30 days');
+        }
 
         // figures
-        var counts = sum.counts || {};
-        document.getElementById('wStories').textContent = num(counts.stories);
+        var counts = week ? week.counts : (sum.counts || {});
         document.getElementById('wIncidents').textContent = num(counts.incidents);
-        document.getElementById('wRansom').textContent = num(sum.ransomware_30d);
-        var top = sum.ransomware_top_group_30d;
-        if (top && typeof top.name === 'string' && +sum.ransomware_30d >= 6 && (+top.count) * 3 >= +sum.ransomware_30d)
-          document.getElementById('wRansomSub').textContent = (+top.count) + ' of them by ' + top.name;
+        document.getElementById('wStories').textContent = num(counts.stories);
+        document.getElementById('wRansom').textContent = num(week ? week.ransomware : sum.ransomware_30d);
+        document.getElementById('wIncSub').textContent = 'reported · ' + span;
+        document.getElementById('wStoriesSub').textContent = 'swiss-related · ' + span;
+        document.getElementById('wRansomSub').textContent = 'leak-site claims · ' + span;
+        if (week && Array.isArray(week.daily)){
+          spark(document.getElementById('wIncSpark'), week.daily.map(function(d){ return +d.incidents || 0; }), 'incidents first reported, per day');
+          spark(document.getElementById('wRwSpark'), week.daily.map(function(d){ return +d.ransomware || 0; }), 'ransomware claims, per day');
+        }
 
         // honest coverage: collection younger than the window
         var start = Date.parse(sum.collection_start || '');
-        if (!isNaN(start) && start > Date.now() - (+sum.window_days || 30) * 86400000){
-          [].forEach.call(live.querySelectorAll('.star'), function(s){ s.hidden = false; });
+        if (!isNaN(start) && start > Date.now() - (week ? 7 : (+sum.window_days || 30)) * DAY){
           var note = document.getElementById('watchNote');
           note.textContent = '* collecting since ' + new Date(start).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) + ': earlier days are incomplete';
           note.hidden = false;
         }
 
-        // latest stories
+        // latest incidents (the week's incident stories), or the latest stories from an older file
         var list = document.getElementById('watchList');
-        items.slice(0, 3).forEach(function(it){
-          if (!it || typeof it.title !== 'string' || !/^https?:\/\//i.test(it.link || '')) return;
-          var li = document.createElement('li');
-          var tag = document.createElement('span');
-          tag.className = 'tag ' + (CLS[it.category] || 'info');
-          tag.textContent = (LABEL[it.category] || 'news').toUpperCase();
-          var body = document.createElement('span'); body.className = 'watch-body';
-          var a = document.createElement('a'); a.href = it.link; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = it.title;
-          var meta = document.createElement('span'); meta.className = 'watch-meta';
-          meta.textContent = [String(it.source_name || ''), String(it.lang || '').toUpperCase(), ago(it.published)].filter(Boolean).join(' · ');
-          body.appendChild(a); body.appendChild(meta); li.appendChild(tag); li.appendChild(body); list.appendChild(li);
-        });
+        var rows = week && Array.isArray(week.incidents) && week.incidents.length ? week.incidents : null;
+        if (rows){
+          rows.slice(0, 3).forEach(function(it){
+            if (!it || typeof it.title !== 'string' || !/^https?:\/\//i.test(it.link || '')) return;
+            var li = el('li', 'inc');
+            if (Date.now() - Date.parse(it.newest) < DAY) li.classList.add('fresh');
+            li.appendChild(el('span', 'dot'));
+            var body = el('span', 'watch-body');
+            var head = el('span', 'watch-title');
+            if (it.since) head.appendChild(el('span', 'since', 'since ' + day(it.since)));
+            var a = el('a', null, it.title); a.href = it.link; a.target = '_blank'; a.rel = 'noopener noreferrer';
+            head.appendChild(a);
+            var meta = el('span', 'watch-meta');
+            if (typeof it.org === 'string' && it.org) meta.appendChild(el('span', 'org', it.org));
+            var bits = [it.place || '', (+it.sources > 1) ? it.sources + ' sources' : String(it.source_name || ''), ago(it.newest)].filter(Boolean);
+            meta.appendChild(document.createTextNode(bits.join(' · ')));
+            body.appendChild(head); body.appendChild(meta); li.appendChild(body); list.appendChild(li);
+          });
+        } else {
+          document.querySelector('.watch-head span').textContent = 'latest stories';
+          items.slice(0, 3).forEach(function(it){
+            if (!it || typeof it.title !== 'string' || !/^https?:\/\//i.test(it.link || '')) return;
+            var li = el('li');
+            li.appendChild(el('span', 'tag ' + (CLS[it.category] || 'info'), (LABEL[it.category] || 'news').toUpperCase()));
+            var body = el('span', 'watch-body');
+            var a = el('a', null, it.title); a.href = it.link; a.target = '_blank'; a.rel = 'noopener noreferrer';
+            body.appendChild(a);
+            body.appendChild(el('span', 'watch-meta', [String(it.source_name || ''), String(it.lang || '').toUpperCase(), ago(it.published)].filter(Boolean).join(' · ')));
+            li.appendChild(body); list.appendChild(li);
+          });
+        }
         live.hidden = false;
       })
       .catch(function(){});
