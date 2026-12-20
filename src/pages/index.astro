@@ -284,21 +284,24 @@ const wide = [0, 4, 2][gallery.length % 3];
     <div class="eyebrow"><span class="tag ok">LIVE</span><span class="prompt"><span class="u">$</span> watch --country CH --topic cyber</span></div>
     <h2>Swiss Cyber Watch</h2>
     <p class="lede">A side project: Swiss cyber news, collected every 30 minutes from the Swiss press, federal publications and the security community. Original titles, no tracking, no ransomware victim names.</p>
-    <div class="watch-grid" id="watchLive" hidden>
-      <div class="watch-mapbox">
-        <div class="watch-map" id="watchMap" role="img" aria-label="Map of Switzerland: where Swiss organisations were hit by reported cyber incidents over the last 30 days"></div>
-        <div class="watch-caption">incidents only: the place reported, or the head office of the organisation hit · last 30 days · click a place to see its incidents</div>
+    <div class="watch-live" id="watchLive" hidden>
+      <div class="watch-stats">
+        <div class="wstat crit"><span class="k">incidents</span><span class="v" id="wIncidents">–</span><span class="spark" id="wIncSpark" aria-hidden="true"></span><span class="s" id="wIncSub">reported · 7 days</span></div>
+        <div class="wstat"><span class="k">stories</span><span class="v" id="wStories">–</span><span class="s" id="wStoriesSub">swiss-related · 7 days</span></div>
+        <div class="wstat warn"><span class="k">ransomware</span><span class="v" id="wRansom">–</span><span class="spark" id="wRwSpark" aria-hidden="true"></span><span class="s" id="wRansomSub">leak-site claims · 7 days</span></div>
       </div>
-      <div class="watch-side">
-        <div class="watch-stats">
-          <div class="wstat"><span class="k">stories</span><span class="v" id="wStories">–</span><span class="s">swiss-related · 30d<span class="star" hidden>*</span></span></div>
-          <div class="wstat crit"><span class="k">incidents</span><span class="v" id="wIncidents">–</span><span class="s">reported in the press · 30d<span class="star" hidden>*</span></span></div>
-          <div class="wstat warn"><span class="k">ransomware</span><span class="v" id="wRansom">–</span><span class="s" id="wRansomSub">leak-site claims · 30d</span></div>
+      <div class="watch-grid">
+        <div class="watch-mapbox">
+          <div class="watch-map" id="watchMap" role="group" aria-label="Map of Switzerland: where organisations were hit by reported cyber incidents over the last 7 days"></div>
+          <div class="watch-legend"><span class="ping-dot"></span>last 24 h · today <i class="heat"></i> <span id="wHeatEnd">7 days</span> · incidents only: the place reported, or the head office of the organisation hit</div>
         </div>
-        <div class="watch-caption">ransomware figures — Source: <a href="https://ransomware.live/" target="_blank" rel="noopener">Ransomware.live</a></div>
-        <ol class="watch-list" id="watchList"></ol>
-        <div class="watch-note" id="watchNote" hidden></div>
-        <a class="watch-cta" href="https://swisscyberwat.ch" target="_blank" rel="noopener"><span>open the live dashboard</span><span class="arrow">→</span></a>
+        <div class="watch-side">
+          <div class="watch-head"><span>latest incidents</span><span class="dim" id="wListNote"></span></div>
+          <ol class="watch-list" id="watchList"></ol>
+          <div class="watch-note" id="watchNote" hidden></div>
+          <a class="watch-cta" href="https://swisscyberwat.ch" target="_blank" rel="noopener"><span>open the live dashboard</span><span class="arrow">→</span></a>
+          <div class="watch-caption">As reported in the press, not verified by this site · ransomware claims: <a href="https://ransomware.live/" target="_blank" rel="noopener">Ransomware.live</a></div>
+        </div>
       </div>
     </div>
     <div class="watch-links">
