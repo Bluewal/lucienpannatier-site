@@ -154,7 +154,9 @@
         if (typeof pl.name !== 'string') return;
         var x = +pl.x, y = +pl.y, n = +pl.incidents || 0;
         if (!n || !isFinite(x) || !isFinite(y)) return;
-        var size = 3 + Math.min(6, Math.sqrt(n) * 2), t = Date.parse(pl.newest || '');
+        // From the start of its latest incident (first article), not its latest article: a late repeat by
+        // another outlet is not a new attack (as on swisscyberwat.ch). Older data has no 'started'.
+        var size = 3 + Math.min(6, Math.sqrt(n) * 2), t = Date.parse(pl.started || pl.newest || '');
         var fresh = !isNaN(t) && now - t < DAY;
         // Fades with the age of its latest incident, over the week: full in the last 24 hours, 35 % at seven days.
         var age = isNaN(t) ? 0 : Math.max(0, (now - t) / DAY - 1) / 6;
