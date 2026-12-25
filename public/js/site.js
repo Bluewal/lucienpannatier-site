@@ -379,6 +379,74 @@
     });
   })();
 
+  // What I do: a panel of dots draws the sign of the field being read, and passes from one to the next. On a small
+  // screen each field has its own small panel, lit when it comes into view.
+  var led = document.getElementById('led'), does = document.getElementById('does');
+  if (led && does) (function(){
+    var N = 26, G = JSON.parse(led.dataset.glyphs), rows = [].slice.call(does.querySelectorAll('.do')), panels = [];
+    var panel = function(cv, first){
+      var p = { cv: cv, cx: cv.getContext('2d'), v: [], to: first, from: 0, run: false, px: 0, P: null };
+      for (var i = 0; i < N * N; i++) p.v.push(0);
+      p.draw = function(now){
+        var c = p.cx, side = cv.clientWidth, r = Math.min(2, window.devicePixelRatio || 1), moving = false, i;
+        if (!side){ p.run = false; return; }
+        if (p.px !== side * r){ p.px = cv.width = cv.height = side * r; }
+        var u = side / N; c.setTransform(r, 0, 0, r, 0, 0); c.clearRect(0, 0, side, side);
+        c.fillStyle = 'rgb(38,54,94)'; c.beginPath();
+        var hot = [];
+        for (i = 0; i < N * N; i++){
+          var x = i % N, y = (i / N) | 0, goal = p.to < 0 ? 0 : +G[p.to][i] / 9;
+          // The change crosses the panel from the top left, with a flash as it passes.
+          var t = now - p.t0 - (x + y) * 11, v = p.v[i];
+          if (reduce) v = goal;
+          else if (t < 0) moving = true;
+          else if (Math.abs(goal - v) > .01){ v += (goal - v) * .16; moving = true; } else v = goal;
+          p.v[i] = v;
+          var flash = !reduce && t > 0 && t < 260 && p.to >= 0 ? (1 - t / 260) * .5 : 0;
+          if (flash) moving = true;
+          var X = (x + .5) * u, Y = (y + .5) * u, e = Math.min(1, v + flash);
+          if (e < .03){ c.moveTo(X + u * .2, Y); c.arc(X, Y, u * .2, 0, 6.284); } else hot.push([X, Y, e, flash, y / N]);
+        }
+        c.fill();
+        hot.forEach(function(d){
+          var e = d[2], g = 214 - 74 * d[4], b = 150 - 64 * d[4];
+          c.fillStyle = 'rgb(' + Math.round(38 + 217 * e) + ',' + Math.round(54 + (g - 54) * e) + ',' + Math.round(94 + (b - 94) * e + 60 * d[3]) + ')';
+          c.beginPath(); c.arc(d[0], d[1], u * (.2 + .2 * e), 0, 6.284); c.fill();
+        });
+        if (moving) requestAnimationFrame(p.draw); else p.run = false;
+      };
+      p.show = function(k){ if (p.to === k && p.t0) return; p.to = k; p.t0 = performance.now(); if (!p.run){ p.run = true; requestAnimationFrame(p.draw); } };
+      p.again = function(){ p.px = 0; if (!p.run){ p.run = true; requestAnimationFrame(p.draw); } };
+      return p;
+    };
+    var big = panel(led, -1), small = rows.map(function(r){ return panel(r.querySelector('.led-s'), -1); });
+    var now = -1, held = -1, seen = false;
+    var pick = function(k){
+      if (k === now) return; now = k;
+      rows.forEach(function(r, i){ r.classList.toggle('on', i === k); });
+      does.classList.add('lit');
+      big.show(k);
+    };
+    var read = function(){
+      if (!seen || held >= 0) return;
+      var line = innerHeight * .42, best = 0, dist = 1e9;
+      rows.forEach(function(r, i){ var b = r.getBoundingClientRect(), d = Math.abs((b.top + b.bottom) / 2 - line); if (d < dist){ dist = d; best = i; } });
+      pick(best);
+    };
+    var wait = false, soon = function(){ if (wait) return; wait = true; requestAnimationFrame(function(){ wait = false; read(); }); };
+    rows.forEach(function(r, i){
+      r.addEventListener('pointerenter', function(e){ if (e.pointerType === 'touch') return; held = i; pick(i); });
+      r.addEventListener('pointerleave', function(){ held = -1; });
+    });
+    if ('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){ seen = es[es.length - 1].isIntersecting; if (seen){ addEventListener('scroll', soon, { passive: true }); soon(); } else removeEventListener('scroll', soon); }).observe(does);
+      var come = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ var i = rows.indexOf(e.target.parentNode); small[i].show(i); come.unobserve(e.target); } }); }, { rootMargin: '0px 0px -12% 0px' });
+      small.forEach(function(s){ come.observe(s.cv); });
+    } else { pick(0); small.forEach(function(s, i){ s.show(i); }); }
+    addEventListener('resize', function(){ big.again(); small.forEach(function(s){ s.again(); }); });
+    [big].concat(small).forEach(function(p){ p.t0 = p.t0 || 0; p.again(); });
+  })();
+
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 

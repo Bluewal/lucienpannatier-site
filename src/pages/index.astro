@@ -14,6 +14,8 @@ const gallery = albums.map(a => ({ ...a, cover: byAlbum[a.slug][0].img, count: b
 // The hero's ridge: the real skyline seen from the Gornergrat above Zermatt, bearings 243 to 280 degrees: the Matterhorn.
 // Computed from NASA's SRTM elevation model (public domain), 80 columns, heights a little stretched. site.js draws it.
 const crest = [150, 148, 148, 148, 153, 157, 160, 161, 165, 170, 169, 164, 162, 152, 151, 153, 155, 156, 160, 159, 154, 151, 152, 145, 144, 148, 141, 142, 149, 149, 147, 140, 137, 138, 140, 142, 142, 140, 137, 138, 136, 125, 121, 100, 87, 68, 60, 37, 19, 16, 27, 41, 66, 97, 109, 111, 120, 129, 136, 144, 155, 159, 156, 160, 163, 164, 165, 169, 170, 171, 174, 175, 175, 176, 171, 169, 166, 165, 167, 172];
+// What I do: one sign a field, 26 by 26 dots, brightness 0 to 9 (a key, a laptop, a shield, scales, servers, a prompt). site.js lights them.
+import glyphs from '../data/glyphs.json';
 // 6-column grid, rows of 3: when the count isn't a multiple of 3, the first albums go 2 per row so no row is left short.
 const wide = [0, 4, 2][gallery.length % 3];
 ---
@@ -65,45 +67,53 @@ const wide = [0, 4, 2][gallery.length % 3];
 
 <!-- SKILLS -->
 <section class="section" id="skills">
-  <div class="wrap reveal">
-    <div class="eyebrow"><span class="prompt"><span class="u">$</span> cat skills.yaml</span></div>
-    <h2>What I do now</h2>
-    <p class="lede">One role, end to end: I run the systems, secure them, hold the budget, and advise management on the risk.</p>
-    <div class="fields">
-      <div class="field" style="--c:var(--blue);--i:0">
-        <h3>Identity &amp; access</h3>
-        <p class="say">Sign-ins that resist phishing, and no more access than needed.</p>
-        <p class="with">Microsoft Entra ID&nbsp;· Conditional Access&nbsp;· FIDO2 / passkeys&nbsp;· phishing-resistant MFA&nbsp;· least privilege / RBAC&nbsp;· OAuth app governance</p>
-      </div>
-      <div class="field" style="--c:var(--ok);--i:1">
-        <h3>Endpoint &amp; device</h3>
-        <p class="say">A whole fleet deployed, hardened and kept in line from one place.</p>
-        <p class="with">Microsoft Intune&nbsp;· endpoint fleet management&nbsp;· Attack Surface Reduction&nbsp;· BitLocker / LAPS&nbsp;· Windows, macOS, Linux</p>
-      </div>
-      <div class="field" style="--c:var(--crit);--i:2">
-        <h3>Threat protection &amp; response</h3>
-        <p class="say">See it early, contain it, and close the door behind it.</p>
-        <p class="with">Defender for Business&nbsp;· Defender for Office 365&nbsp;· incident response&nbsp;· alerting pipelines&nbsp;· email security (SPF, DMARC)&nbsp;· phishing simulation&nbsp;· security awareness training</p>
-      </div>
-      <div class="field" style="--c:var(--warn);--i:3">
-        <h3>Governance, risk &amp; compliance</h3>
-        <p class="say">Risk explained to management, and policies people can follow.</p>
-        <p class="with">IT risk management&nbsp;· IT budget&nbsp;· security advisory&nbsp;· security policies&nbsp;· Swiss data protection law (LPD, LIPDA)&nbsp;· data protection coordination&nbsp;· DPA review&nbsp;· Microsoft Purview DLP&nbsp;· sensitivity labeling&nbsp;· data classification&nbsp;· data lifecycle &amp; retention&nbsp;· vendor management</p>
-      </div>
-      <div class="field" style="--c:var(--violet);--i:4">
-        <h3>Systems &amp; infrastructure</h3>
-        <p class="say">Microsoft 365 run end to end, and everything it leans on.</p>
-        <p class="with">Microsoft 365 administration&nbsp;· SharePoint / OneDrive&nbsp;· migrations&nbsp;· DNS, networking&nbsp;· backup &amp; recovery&nbsp;· Cloudflare&nbsp;· self-hosting: Proxmox, Docker, Caddy</p>
-      </div>
-      <div class="field" style="--c:var(--teal);--i:5">
-        <h3>Automation &amp; AI</h3>
-        <p class="say">Repetitive work handed to scripts, AI only where it proves itself.</p>
-        <p class="with">PowerShell&nbsp;· Power Automate&nbsp;· GitHub Actions&nbsp;· AI pipelines tested before they go live, as in Swiss Cyber Watch</p>
-      </div>
+  <div class="wrap split reveal">
+    <div class="side">
+      <div class="eyebrow"><span class="prompt"><span class="u">$</span> cat skills.yaml</span></div>
+      <h2>What I do now</h2>
+      <p class="lede">One role, end to end: I run the systems, secure them, hold the budget, and advise management on the risk.</p>
+      <canvas class="led" id="led" aria-hidden="true" data-glyphs={JSON.stringify(glyphs)}></canvas>
     </div>
-    <div class="creed">
-      <p class="say">Report-only first. Read the logs. Then enforce.</p>
-      <p class="with">How I work: defense in depth, least privilege, logs verified before anything is blocked, open-source by preference.</p>
+    <div class="main">
+      <div class="does" id="does">
+        <article class="do">
+          <canvas class="led-s" aria-hidden="true"></canvas>
+          <h3>Identity &amp; access</h3>
+          <p class="say">Sign-ins that resist phishing, and no more access than needed.</p>
+          <p class="with">Microsoft Entra ID&nbsp;· Conditional Access&nbsp;· FIDO2 / passkeys&nbsp;· phishing-resistant MFA&nbsp;· least privilege / RBAC&nbsp;· OAuth app governance</p>
+        </article>
+        <article class="do">
+          <canvas class="led-s" aria-hidden="true"></canvas>
+          <h3>Endpoint &amp; device</h3>
+          <p class="say">A whole fleet deployed, hardened and kept in line from one place.</p>
+          <p class="with">Microsoft Intune&nbsp;· endpoint fleet management&nbsp;· Attack Surface Reduction&nbsp;· BitLocker / LAPS&nbsp;· Windows, macOS, Linux</p>
+        </article>
+        <article class="do">
+          <canvas class="led-s" aria-hidden="true"></canvas>
+          <h3>Threat protection &amp; response</h3>
+          <p class="say">See it early, contain it, and close the door behind it.</p>
+          <p class="with">Defender for Business&nbsp;· Defender for Office 365&nbsp;· incident response&nbsp;· alerting pipelines&nbsp;· email security (SPF, DMARC)&nbsp;· phishing simulation&nbsp;· security awareness training</p>
+        </article>
+        <article class="do">
+          <canvas class="led-s" aria-hidden="true"></canvas>
+          <h3>Governance, risk &amp; compliance</h3>
+          <p class="say">Risk explained to management, and policies people can follow.</p>
+          <p class="with">IT risk management&nbsp;· IT budget&nbsp;· security advisory&nbsp;· security policies&nbsp;· Swiss data protection law (LPD, LIPDA)&nbsp;· data protection coordination&nbsp;· DPA review&nbsp;· Microsoft Purview DLP&nbsp;· sensitivity labeling&nbsp;· data classification&nbsp;· data lifecycle &amp; retention&nbsp;· vendor management</p>
+        </article>
+        <article class="do">
+          <canvas class="led-s" aria-hidden="true"></canvas>
+          <h3>Systems &amp; infrastructure</h3>
+          <p class="say">Microsoft 365 run end to end, and everything it leans on.</p>
+          <p class="with">Microsoft 365 administration&nbsp;· SharePoint / OneDrive&nbsp;· migrations&nbsp;· DNS, networking&nbsp;· backup &amp; recovery&nbsp;· Cloudflare&nbsp;· self-hosting: Proxmox, Docker, Caddy</p>
+        </article>
+        <article class="do">
+          <canvas class="led-s" aria-hidden="true"></canvas>
+          <h3>Automation &amp; AI</h3>
+          <p class="say">Repetitive work handed to scripts, AI only where it proves itself.</p>
+          <p class="with">PowerShell&nbsp;· Power Automate&nbsp;· GitHub Actions&nbsp;· AI pipelines tested before they go live, as in Swiss Cyber Watch</p>
+        </article>
+      </div>
+      <p class="creed"><b>Report-only first. Read the logs. Then enforce.</b> Defense in depth, least privilege, open-source by preference.</p>
     </div>
   </div>
 </section>
