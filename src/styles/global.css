@@ -121,12 +121,13 @@
   @media (prefers-reduced-motion:reduce){.day i{transition:none}}
   .console-body{position:relative;padding:22px 26px 24px}
   /* The Alps in dots, the language of the Watch's map: blue rock, summits in the evening light. */
-  .ridge{position:absolute;right:0;bottom:0;width:53%;height:calc(100% - 41px);border-radius:0 0 9px 0;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 4%,#000 46%);mask-image:linear-gradient(90deg,transparent 4%,#000 46%)}
-  .ridge circle{opacity:var(--a);transform-box:fill-box;transform-origin:center}
+  .ridge{position:absolute;right:0;bottom:0;width:51%;height:calc(100% - 41px);border-radius:0 0 9px 0;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 4%,#000 46%);mask-image:linear-gradient(90deg,transparent 4%,#000 46%)}
   .ridge .rock{fill:#3a5a9c}
-  .ridge .glow{fill:color-mix(in srgb,#FF9A5A calc(var(--a)*100%),#7a5cb0)}
-  @media (prefers-reduced-motion:no-preference){.js .ridge circle{animation:ridge .6s ease-out var(--d) both}}
-  @keyframes ridge{from{opacity:0;transform:scale(.2)}}
+  .ridge .glow{fill:#FF9A5A}
+  .ridge .glow:is([opacity="0.4"],[opacity="0.5"]){fill:#c98593}
+  .ridge .glow[opacity="0.6"]{fill:#e58d74}
+  @media (prefers-reduced-motion:no-preference){.js .ridge g{animation:ridge .7s ease-out var(--d) both}}
+  @keyframes ridge{from{opacity:0;transform:translateY(10px)}}
   .console{background:radial-gradient(260px 170px at 77% 26%,rgba(255,138,76,.10),transparent),radial-gradient(620px 320px at 78% 100%,color-mix(in srgb,var(--blue-deep) 26%,transparent),transparent),var(--panel)}
   .console-top{z-index:1}
   @media(max-width:760px){

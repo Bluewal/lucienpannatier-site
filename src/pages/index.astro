@@ -14,13 +14,15 @@ const gallery = albums.map(a => ({ ...a, cover: byAlbum[a.slug][0].img, count: b
 // The hero's ridge: the Alps in dots, as the map of Swiss Cyber Watch, the summits still in the evening light.
 const line = [[0, 236], [60, 214], [110, 222], [168, 184], [204, 196], [262, 142], [292, 156], [344, 96], [368, 40], [380, 14], [394, 34], [424, 92], [462, 138], [486, 120], [512, 74], [526, 60], [546, 92], [588, 134], [612, 122], [640, 142]];
 const crest = x => { const k = Math.max(1, line.findIndex(p => p[0] >= x)), [a, b] = [line[k - 1], line[k]]; return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]); };
-const ridge = [];
+// Few elements for the browser: one path for the dots of a same shade, in 14 vertical bands that appear in turn.
+const bands = Array.from({ length: 14 }, () => new Map());
 for (let x = 4; x < 640; x += 8) for (let y = 4; y < 260; y += 8) {
   const top = crest(x), deep = y - top;
   if (deep < 0) continue;
   // Warm on the high parts near the crest, blue below, fading to the foot.
   const high = Math.min(1, Math.max(0, (178 - top) / 120)), warm = high * Math.max(0, 1 - deep / (20 + 60 * high)), glow = warm > .1;
-  ridge.push({ x, y, k: glow ? 'glow' : 'rock', a: (glow ? Math.min(1, .4 + .75 * warm) : Math.max(.14, .62 - deep / 240)).toFixed(2), d: Math.round(x * 1.4 + deep * 2) });
+  const a = (Math.round((glow ? Math.min(1, .4 + .75 * warm) : Math.max(.14, .62 - deep / 240)) * 10) / 10 || .1).toFixed(1), key = (glow ? 'glow' : 'rock') + a, band = bands[Math.floor(x / 46)];
+  band.set(key, [glow ? 'glow' : 'rock', a, (band.get(key)?.[2] ?? '') + `M${x - 2.2} ${y}a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0-4.4 0`]);
 }
 // 6-column grid, rows of 3: when the count isn't a multiple of 3, the first albums go 2 per row so no row is left short.
 const wide = [0, 4, 2][gallery.length % 3];
@@ -37,7 +39,7 @@ const wide = [0, 4, 2][gallery.length % 3];
         <span class="day" id="day" aria-hidden="true"><i></i></span>
       </div>
       <svg class="ridge" viewBox="0 0 640 260" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-        {ridge.map(d => <circle cx={d.x} cy={d.y} r="2.2" class={d.k} style={`--a:${d.a};--d:${d.d}ms`} />)}
+        {bands.map((b, i) => <g style={`--d:${i * 70}ms`}>{[...b.values()].map(([k, a, d]) => <path class={k} opacity={a} d={d} />)}</g>)}
       </svg>
       <div class="console-body">
         <div class="cmdline"><span class="u">lucien</span>@<span class="p">blueteam</span>:~$ <span id="typed">whoami</span><span class="cursor" id="cursor"></span></div>
