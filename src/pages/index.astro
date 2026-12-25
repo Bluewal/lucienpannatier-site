@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import { Picture } from 'astro:assets';
 import { albums } from '../data/albums.js';
-import night from '../albums/valais-by-night/03.jpg';
 
 const files = import.meta.glob('../albums/**/*.{jpg,jpeg,png}', { eager: true });
 const byAlbum = {};
@@ -12,6 +11,17 @@ for (const [p, m] of Object.entries(files)) {
 }
 for (const s in byAlbum) byAlbum[s].sort((a, b) => a.p.localeCompare(b.p));
 const gallery = albums.map(a => ({ ...a, cover: byAlbum[a.slug][0].img, count: byAlbum[a.slug].length }));
+// The hero's ridge: the Alps in dots, as the map of Swiss Cyber Watch, the summits still in the evening light.
+const line = [[0, 236], [60, 214], [110, 222], [168, 184], [204, 196], [262, 142], [292, 156], [344, 96], [368, 40], [380, 14], [394, 34], [424, 92], [462, 138], [486, 120], [512, 74], [526, 60], [546, 92], [588, 134], [612, 122], [640, 142]];
+const crest = x => { const k = Math.max(1, line.findIndex(p => p[0] >= x)), [a, b] = [line[k - 1], line[k]]; return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]); };
+const ridge = [];
+for (let x = 4; x < 640; x += 8) for (let y = 4; y < 260; y += 8) {
+  const top = crest(x), deep = y - top;
+  if (deep < 0) continue;
+  // Warm on the high parts near the crest, blue below, fading to the foot.
+  const high = Math.min(1, Math.max(0, (178 - top) / 120)), warm = high * Math.max(0, 1 - deep / (20 + 60 * high)), glow = warm > .1;
+  ridge.push({ x, y, k: glow ? 'glow' : 'rock', a: (glow ? Math.min(1, .4 + .75 * warm) : Math.max(.14, .62 - deep / 240)).toFixed(2), d: Math.round(x * 1.4 + deep * 2) });
+}
 // 6-column grid, rows of 3: when the count isn't a multiple of 3, the first albums go 2 per row so no row is left short.
 const wide = [0, 4, 2][gallery.length % 3];
 ---
@@ -26,7 +36,9 @@ const wide = [0, 4, 2][gallery.length % 3];
         <span class="clock" title="The time in Valais; the line below is the day going by"><span class="vh">Local time in </span>Valais <span id="clock">--:--</span></span>
         <span class="day" id="day" aria-hidden="true"><i></i></span>
       </div>
-      <div class="night" aria-hidden="true"><Picture src={night} formats={['avif','webp']} widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 640px" alt="" loading="eager" fetchpriority="high" /></div>
+      <svg class="ridge" viewBox="0 0 640 260" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+        {ridge.map(d => <circle cx={d.x} cy={d.y} r="2.2" class={d.k} style={`--a:${d.a};--d:${d.d}ms`} />)}
+      </svg>
       <div class="console-body">
         <div class="cmdline"><span class="u">lucien</span>@<span class="p">blueteam</span>:~$ <span id="typed">whoami</span><span class="cursor" id="cursor"></span></div>
         <div class="idblock" id="idblock">
@@ -66,40 +78,34 @@ const wide = [0, 4, 2][gallery.length % 3];
     <p class="lede">Running and securing a Microsoft 365 environment end to end: systems administration, security engineering and data governance.</p>
     <div class="fields">
       <div class="field" style="--c:var(--blue);--i:0">
-        <span class="run" aria-hidden="true"><i></i></span>
         <h3>Identity &amp; access</h3>
         <p class="say">Sign-ins that resist phishing, and no more access than needed.</p>
-        <p class="with">Entra ID · Conditional Access · FIDO2 / passkeys · phishing-resistant MFA · RBAC · OAuth app governance</p>
+        <p class="with">Microsoft Entra ID&nbsp;· Conditional Access&nbsp;· FIDO2 / passkeys&nbsp;· phishing-resistant MFA&nbsp;· least privilege / RBAC&nbsp;· OAuth app governance</p>
       </div>
       <div class="field" style="--c:var(--ok);--i:1">
-        <span class="run" aria-hidden="true"><i></i></span>
         <h3>Endpoint &amp; device</h3>
         <p class="say">A whole fleet deployed, hardened and kept in line from one place.</p>
-        <p class="with">Intune · Win32 app deployment · Attack Surface Reduction · compliance policies · BitLocker / LAPS · Windows, macOS, Linux</p>
+        <p class="with">Microsoft Intune&nbsp;· Win32 app deployment&nbsp;· Attack Surface Reduction&nbsp;· compliance policies&nbsp;· BitLocker / LAPS&nbsp;· Windows, macOS, Linux</p>
       </div>
       <div class="field" style="--c:var(--crit);--i:2">
-        <span class="run" aria-hidden="true"><i></i></span>
         <h3>Threat protection &amp; response</h3>
-        <p class="say">See it early, contain it, and leave a few traps on the way.</p>
-        <p class="with">Defender for Business · Defender for Office 365 · incident response · honeypots · phishing simulation · alerting pipelines</p>
+        <p class="say">See it early, contain it, and learn from it.</p>
+        <p class="with">Defender for Business&nbsp;· Defender for Office 365&nbsp;· incident response&nbsp;· alerting pipelines&nbsp;· phishing simulation</p>
       </div>
       <div class="field" style="--c:var(--warn);--i:3">
-        <span class="run" aria-hidden="true"><i></i></span>
         <h3>Governance, risk &amp; compliance</h3>
         <p class="say">Policies people can follow, and data that stays where it belongs.</p>
-        <p class="with">Purview DLP · sensitivity labels · classification · retention · Swiss nLPD, cantonal LIPDA · DPA review · DPO coordination · IT risk · vendors</p>
+        <p class="with">Microsoft Purview DLP&nbsp;· sensitivity labeling&nbsp;· data classification&nbsp;· data lifecycle &amp; retention&nbsp;· Swiss nLPD / LPD&nbsp;· cantonal LIPDA&nbsp;· DPA review&nbsp;· DPO coordination&nbsp;· IT risk management&nbsp;· security advisory&nbsp;· vendor management</p>
       </div>
       <div class="field" style="--c:var(--violet);--i:4">
-        <span class="run" aria-hidden="true"><i></i></span>
         <h3>Systems &amp; infrastructure</h3>
         <p class="say">Microsoft 365 run end to end, migrations included.</p>
-        <p class="with">M365 administration · PowerShell · SharePoint / OneDrive · DNS, networking · backup &amp; recovery · Proxmox, Docker, Caddy</p>
+        <p class="with">Microsoft 365 administration&nbsp;· PowerShell&nbsp;· endpoint fleet management&nbsp;· migrations&nbsp;· SharePoint / OneDrive&nbsp;· DNS, networking&nbsp;· backup &amp; recovery&nbsp;· self-hosting: Proxmox, Docker, Caddy</p>
       </div>
       <div class="field" style="--c:var(--teal);--i:5">
-        <span class="run" aria-hidden="true"><i></i></span>
         <h3>How I work</h3>
         <p class="say">Report-only first. Read the logs. Then enforce.</p>
-        <p class="with">defense in depth · least privilege · documented · open-source by preference</p>
+        <p class="with">defense in depth&nbsp;· least privilege&nbsp;· report-only before enforce&nbsp;· verify logs before blocking&nbsp;· open-source by preference</p>
       </div>
     </div>
   </div>
@@ -116,8 +122,8 @@ const wide = [0, 4, 2][gallery.length % 3];
     <div class="main">
     <div class="timeline" id="timeline">
       <span class="tip" aria-hidden="true"></span>
-      <div class="entry">
-        <div class="when">since 2026</div>
+      <div class="entry current">
+        <div class="when">since 2026 · current</div>
         <div class="role">Head of IT &amp; Information Security <span class="org">· Croix-Rouge Valais</span></div>
         <div class="desc">Identity-first, phishing-resistant by design, monitored, documented. I handle incidents when they happen, write the policies that prevent the next ones, and advise management on IT risk. Also DPO Coordinator.</div>
       </div>
@@ -221,18 +227,12 @@ const wide = [0, 4, 2][gallery.length % 3];
     <div class="eyebrow"><span class="prompt"><span class="u">$</span> systemctl status lab</span></div>
     <h2>Projects &amp; lab</h2>
     <p class="lede">Smaller things I build and run in the open.</p>
-    <div class="grid cards cols-3">
+    <div class="grid cards cols-2">
       <div class="card proj">
         <div class="yr" style="--c:var(--blue)">blue team</div>
         <div class="ttl">m365-intune-scripts</div>
         <div class="meta"><span>Scripts for Microsoft 365 &amp; Intune: endpoint deployment, detection, and hardening.</span></div>
         <div class="repo"><a href="https://github.com/Bluewal/m365-intune-scripts" target="_blank" rel="noopener">code on GitHub</a></div>
-      </div>
-      <div class="card proj">
-        <div class="yr" style="--c:var(--warn)">honeypot</div>
-        <div class="ttl">OpenCanary-Dashboard</div>
-        <div class="meta"><span>A dashboard for the OpenCanary honeypot, surfacing alerts from deployed sensors.</span></div>
-        <div class="repo"><a href="https://github.com/Bluewal/OpenCanary-Dashboard" target="_blank" rel="noopener">code on GitHub</a></div>
       </div>
       <div class="card proj">
         <div class="yr">more</div>
