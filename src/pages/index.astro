@@ -78,7 +78,7 @@ const wide = [0, 4, 2][gallery.length % 3];
       <div class="field" style="--c:var(--ok);--i:1">
         <h3>Endpoint &amp; device</h3>
         <p class="say">A whole fleet deployed, hardened and kept in line from one place.</p>
-        <p class="with">Microsoft Intune&nbsp;· Win32 app deployment&nbsp;· endpoint fleet management&nbsp;· Attack Surface Reduction&nbsp;· compliance policies&nbsp;· BitLocker / LAPS&nbsp;· Windows, macOS, Linux</p>
+        <p class="with">Microsoft Intune&nbsp;· endpoint fleet management&nbsp;· Attack Surface Reduction&nbsp;· BitLocker / LAPS&nbsp;· Windows, macOS, Linux</p>
       </div>
       <div class="field" style="--c:var(--crit);--i:2">
         <h3>Threat protection &amp; response</h3>
@@ -88,7 +88,7 @@ const wide = [0, 4, 2][gallery.length % 3];
       <div class="field" style="--c:var(--warn);--i:3">
         <h3>Governance, risk &amp; compliance</h3>
         <p class="say">Risk explained to management, and policies people can follow.</p>
-        <p class="with">IT risk management&nbsp;· IT budget&nbsp;· security advisory&nbsp;· security policies&nbsp;· Swiss data protection law (nLPD, LIPDA)&nbsp;· data protection coordination&nbsp;· DPA review&nbsp;· Microsoft Purview DLP&nbsp;· sensitivity labeling&nbsp;· data classification&nbsp;· data lifecycle &amp; retention&nbsp;· vendor management</p>
+        <p class="with">IT risk management&nbsp;· IT budget&nbsp;· security advisory&nbsp;· security policies&nbsp;· Swiss data protection law (LPD, LIPDA)&nbsp;· data protection coordination&nbsp;· DPA review&nbsp;· Microsoft Purview DLP&nbsp;· sensitivity labeling&nbsp;· data classification&nbsp;· data lifecycle &amp; retention&nbsp;· vendor management</p>
       </div>
       <div class="field" style="--c:var(--violet);--i:4">
         <h3>Systems &amp; infrastructure</h3>
@@ -148,11 +148,6 @@ const wide = [0, 4, 2][gallery.length % 3];
         <div class="when">2011-2016</div>
         <div class="role">Music Journalist <span class="org">· Tink.ch</span><span class="badge">side</span></div>
         <div class="desc">Coverage of music festivals including Caprices Festival (Crans-Montana) and Tohu-Bohu (Veyras).</div>
-      </div>
-      <div class="entry">
-        <div class="when">2008</div>
-        <div class="role">IT Intern <span class="org">· Banque Cantonale du Valais</span></div>
-        <div class="desc">Three-month IT internship.</div>
       </div>
     </div>
     </div>
@@ -220,23 +215,18 @@ const wide = [0, 4, 2][gallery.length % 3];
 
 <!-- PROJECTS -->
 <section class="section" id="projects">
-  <div class="wrap reveal">
-    <div class="eyebrow"><span class="prompt"><span class="u">$</span> systemctl status lab</span></div>
-    <h2>Projects &amp; lab</h2>
-    <p class="lede">Smaller things I build and run in the open.</p>
-    <div class="grid cards cols-2">
-      <div class="card proj">
-        <div class="yr" style="--c:var(--blue)">blue team</div>
-        <div class="ttl">m365-intune-scripts</div>
-        <div class="meta"><span>Scripts for Microsoft 365 &amp; Intune: endpoint deployment, detection, and hardening.</span></div>
-        <div class="repo"><a href="https://github.com/Bluewal/m365-intune-scripts" target="_blank" rel="noopener">code on GitHub</a></div>
-      </div>
-      <div class="card proj">
-        <div class="yr">more</div>
-        <div class="ttl">Everything else</div>
-        <div class="meta"><span>Homelab bits, one-off tools, and experiments.</span></div>
-        <div class="repo"><a href="https://github.com/Bluewal" target="_blank" rel="noopener">all repositories</a></div>
-      </div>
+  <div class="wrap split reveal">
+    <div class="side">
+      <div class="eyebrow"><span class="prompt"><span class="u">$</span> systemctl status lab</span></div>
+      <h2>Projects &amp; lab</h2>
+    </div>
+    <div class="main">
+      <a class="card proj" href="https://github.com/Bluewal/m365-intune-scripts" target="_blank" rel="noopener">
+        <span class="yr" style="--c:var(--blue)">blue team</span>
+        <span class="ttl">m365-intune-scripts</span>
+        <span class="meta"><span>Scripts for Microsoft 365 &amp; Intune: endpoint deployment, detection, and hardening.</span></span>
+      </a>
+      <p class="more"><a href="https://github.com/Bluewal" target="_blank" rel="noopener">everything else on GitHub</a></p>
     </div>
   </div>
 </section>

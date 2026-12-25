@@ -247,6 +247,9 @@
   .card .meta{color:var(--fg-dim);font-size:12px;margin-top:10px;display:flex;justify-content:space-between;gap:10px;align-items:center}
   .card.proj .repo{color:var(--fg-dim);font-size:12.5px;margin-top:auto;padding-top:14px;overflow-wrap:anywhere}
   .card.proj .repo a::before{content:"↗ "}
+  .more{font-size:13px;margin-top:14px}
+  .more a{text-decoration:none}
+  .more a::before{content:"\2197  "}
 
   /* 6 tracks: albums span 2 (3 per row), .wide ones span 3 (2 per row) so rows stay full */
   .gallery{grid-template-columns:repeat(6,1fr)}
