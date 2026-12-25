@@ -227,7 +227,7 @@
     .led{display:none}
     .do{padding-left:92px;min-height:112px}
     .led-s{display:block;z-index:1;position:absolute;left:0;top:22px;width:74px;height:74px}
-    .do::before,.do::after{left:-20px;right:-20px}
+    .do::before,.do::after{left:-16px;right:-16px}
     .do .say{font-size:20px}
   }
   /* Credentials: a list to read, a hairline between two rows. */
