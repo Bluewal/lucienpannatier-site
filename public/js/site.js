@@ -228,10 +228,8 @@
         // figures
         var counts = week ? week.counts : (sum.counts || {});
         document.getElementById('wIncidents').textContent = num(counts.incidents);
-        document.getElementById('wStories').textContent = num(counts.stories);
         document.getElementById('wRansom').textContent = num(week ? week.ransomware : sum.ransomware_30d);
         document.getElementById('wIncSub').textContent = 'new in ' + span;
-        document.getElementById('wStoriesSub').textContent = 'in the press, ' + span;
         document.getElementById('wRansomSub').textContent = 'claims in ' + span;
         if (week && Array.isArray(week.daily)){
           spark(document.getElementById('wIncSpark'), week.daily.map(function(d){ return +d.incidents || 0; }), 'incidents first reported, per day');
@@ -275,7 +273,7 @@
             body.appendChild(head); body.appendChild(meta); li.appendChild(body); list.appendChild(li);
           });
         } else {
-          document.querySelector('.watch-head span').textContent = 'latest stories';
+          list.setAttribute('aria-label', 'Latest stories');
           items.slice(0, 3).forEach(function(it){
             if (!it || typeof it.title !== 'string' || !/^https?:\/\//i.test(it.link || '')) return;
             var li = el('li');
@@ -298,7 +296,7 @@
   var reveals = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window){
     var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('show'); en.target.querySelectorAll('.card, .album').forEach(function(k,ix){ k.style.transitionDelay = Math.min(ix*55,500) + 'ms'; }); io.unobserve(en.target); } });
+      entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('show'); setTimeout(function(){ en.target.classList.add('done'); }, 2200); en.target.querySelectorAll('.card, .album').forEach(function(k,ix){ k.style.transitionDelay = Math.min(ix*55,500) + 'ms'; }); io.unobserve(en.target); } });
     }, { threshold: .12 });
     reveals.forEach(function(el){ io.observe(el); });
   } else {
@@ -318,16 +316,17 @@
   var sections = [].filter.call(document.querySelectorAll('main section[id]'), function(sec){ return links[sec.id]; });
   var entries = [].slice.call(document.querySelectorAll('.timeline .entry'));
   var current = null;
+  var tip = document.querySelector('.timeline .tip'), tline = document.getElementById('timeline');
   var DOT_Y = 12.5; // dot centre, matches --dot-y in global.css
   // every frame: all layout reads first, then all writes (no forced reflow)
   var frame = function(){
-    var id = null, rects = null;
+    var id = null, rects = null, top0 = 0;
     if (sections.length){
       var line = innerHeight * 0.4;
       sections.forEach(function(sec){ if (sec.getBoundingClientRect().top <= line) id = sec.id; });
       if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) id = sections[sections.length - 1].id;
     }
-    if (entries.length) rects = entries.map(function(en){ return en.getBoundingClientRect(); });
+    if (entries.length){ rects = entries.map(function(en){ return en.getBoundingClientRect(); }); top0 = tline.getBoundingClientRect().top; }
 
     if (sections.length && id !== current){
       if (current) links[current].removeAttribute('aria-current');
@@ -336,6 +335,11 @@
     }
     if (rects){
       var reach = innerHeight * 0.6, last = entries.length - 1;
+      if (tip){
+        var from = rects[0].top + DOT_Y, to = rects[last].top + DOT_Y, at = Math.min(to, Math.max(from, reach));
+        tip.style.transform = 'translateY(' + (at - top0).toFixed(1) + 'px)';
+        tip.classList.toggle('on', reach > from + 4 && reach < to - 4);
+      }
       rects.forEach(function(r, i){
         var start = r.top + (i === 0 ? DOT_Y : 0), end = i === last ? r.top + DOT_Y : r.bottom;
         var f = reduce ? 1 : Math.min(1, Math.max(0, (reach - start) / (end - start)));
