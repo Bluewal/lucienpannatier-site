@@ -37,7 +37,7 @@
   html{scroll-behavior:smooth}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   body{background:var(--bg);color:var(--fg);font-family:var(--mono);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:44px 44px;opacity:.22;mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 20%,transparent 75%);pointer-events:none;z-index:0}
+  body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:44px 44px;opacity:.22;mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 20%,transparent 75%);pointer-events:none;z-index:0;will-change:transform}
   a{color:var(--blue);text-decoration:none}
   a:hover{color:var(--fg-strong)}
   :focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
@@ -46,7 +46,7 @@
   ::selection{background:var(--blue-deep);color:var(--fg-strong)}
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;position:relative;z-index:1}
 
-  header{position:sticky;top:0;z-index:50;background:rgba(10,14,23,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+  header{position:sticky;top:0;z-index:50;background:rgba(10,14,23,.955);border-bottom:1px solid var(--border)}
   .bar{display:flex;align-items:center;justify-content:space-between;height:56px}
   .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--fg-strong);letter-spacing:.02em}
   /* The light, one recipe for the whole site: a tight halo and a wide faint one, in the element's colour (--c). Lit
@@ -103,7 +103,7 @@
   .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .hero{padding:44px 0 20px;position:relative;overflow-x:clip}
   .hero-glow{position:absolute;top:-120px;left:50%;transform:translateX(-50%);width:900px;height:520px;background:radial-gradient(ellipse at center,var(--glow),transparent 68%);pointer-events:none;z-index:0}
-  .console{position:relative;z-index:1;border:1px solid var(--border);border-radius:10px;background:var(--panel);box-shadow:var(--lift)}
+  .console{position:relative;touch-action:manipulation;z-index:1;border:1px solid var(--border);border-radius:10px;background:var(--panel);box-shadow:var(--lift)}
   .console-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 16px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.015);border-radius:9px 9px 0 0;font-size:12.5px;color:var(--fg-dim);white-space:nowrap}
   .console-top .win{display:inline-flex;align-items:center;gap:8px}
   .console-top .lamp{width:11px;height:11px;border-radius:50%;background:var(--fg-faint)}
@@ -120,22 +120,15 @@
     background:radial-gradient(4px 1.5px at 48px 50%,var(--fg-strong),transparent),radial-gradient(48px 5px at 100% 50%,var(--g)) 0 0/48px 100% no-repeat,radial-gradient(8px 5px at 0 50%,var(--g)) 100% 0/8px 100% no-repeat}
   @media (prefers-reduced-motion:reduce){.day i{transition:none}}
   .console-body{position:relative;padding:22px 26px 24px}
-  /* The Alps in dots, the language of the Watch's map: blue rock, summits in the evening light. */
-  .ridge{position:absolute;right:0;bottom:0;width:51%;height:calc(100% - 41px);border-radius:0 0 9px 0;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 4%,#000 46%);mask-image:linear-gradient(90deg,transparent 4%,#000 46%)}
-  .ridge svg{position:absolute;inset:0;width:100%;height:100%}
-  /* Under the pointer the dots light up, as a lamp passing over the slope (site.js moves --mx and --my). */
-  .ridge .hot{opacity:0;transition:opacity .45s ease;-webkit-mask-image:radial-gradient(circle 130px at var(--mx,50%) var(--my,50%),#000 18%,rgba(0,0,0,.5) 52%,transparent);mask-image:radial-gradient(circle 130px at var(--mx,50%) var(--my,50%),#000 18%,rgba(0,0,0,.5) 52%,transparent)}
-  .ridge.lamp .hot{opacity:1}
-  .ridge .rock{fill:#3a5a9c}
-  .ridge .glow{fill:#FF9A5A}
-  .ridge .glow:is([opacity="0.4"],[opacity="0.5"]){fill:#c98593}
-  .ridge .glow[opacity="0.6"]{fill:#e58d74}
-  @media (prefers-reduced-motion:no-preference){.js .ridge svg:first-child g{animation:ridge .7s ease-out var(--d) both}}
-  @keyframes ridge{from{opacity:0;transform:translateY(10px)}}
+  /* The Alps in dots, the language of the Watch's map (site.js draws them and lights them under the pointer). */
+  .ridge{position:absolute;right:0;bottom:0;width:58%;height:calc(100% - 41px);border-radius:0 0 9px 0;overflow:hidden;pointer-events:none}
+  .ridge canvas{position:absolute;inset:0;width:100%;height:100%}
+  .peak{position:absolute;color:#FFD9B5;font-size:11.5px;line-height:1;white-space:nowrap;opacity:0;transform:translateY(4px);transition:opacity .3s ease,transform .3s ease}
+  .peak.on{opacity:1;transform:none}
   .console{background:radial-gradient(260px 170px at 77% 26%,rgba(255,138,76,.10),transparent),radial-gradient(620px 320px at 78% 100%,color-mix(in srgb,var(--blue-deep) 26%,transparent),transparent),var(--panel)}
   .console-top{z-index:1}
   @media(max-width:760px){
-    .ridge{width:100%;height:150px;border-radius:0 0 9px 9px;-webkit-mask-image:none;mask-image:none}
+    .ridge{width:100%;height:150px;border-radius:0 0 9px 9px}
     .hero .console-body{padding-bottom:158px}
   }
   .cmdline{color:var(--fg-dim);font-size:14px;margin-bottom:6px}
@@ -323,6 +316,8 @@
   @keyframes wpop{from{opacity:0;transform:scale(.2)}}
   .watch-map .px.lit{fill:color-mix(in srgb,var(--crit) calc(var(--lit) * var(--lit-max)),var(--map-px))}
   .watch-map.sweep-wait .px{animation-play-state:paused}
+  .watch-map.still .px{animation:none}
+  .away *,.away *::after{animation-play-state:paused!important}
   .watch-map .sweep{display:none;pointer-events:none}
   .watch-map.sweeping .sweep{display:inline;transform-box:view-box;transform-origin:320px 200px;animation:wradar var(--turn,1.4s) linear both}
   .watch-map .sweep-trail{fill:var(--blue);opacity:.07}

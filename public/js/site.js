@@ -204,6 +204,11 @@
           setTimeout(function(){
             box.classList.remove('sweeping', 'settling');
             [].forEach.call(box.querySelectorAll('.sweep, .blip'), function(n){ n.parentNode.removeChild(n); });
+            // At rest: the dots without light become one shape, so the pings do not make the browser redraw 1,300 of them.
+            box.classList.add('still');
+            var path = '', plain = box.querySelectorAll('.px:not(.lit)');
+            [].forEach.call(plain, function(n){ path += 'M' + (n.getAttribute('cx') - 2.6) + ' ' + n.getAttribute('cy') + 'a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0-5.2 0'; n.parentNode.removeChild(n); });
+            root.insertBefore(svgEl('path', { d: path, 'class': 'px' }), root.firstChild);
           }, TURN + 1000);
         }, { threshold: 0.35 });
         io.observe(box);
@@ -290,23 +295,86 @@
       .catch(function(){});
   }
 
-  // The hero's ridge lights up under the pointer (a mouse or a pen; nothing on touch, where it would follow a scroll).
+  // The hero's ridge. Each dot keeps some light (heat) that the pointer, a tap or the opening wave gives it and that fades:
+  // the light leaves a trail, the dots swell and step aside. Nothing is drawn while nothing moves.
   var ridge = document.getElementById('ridge');
-  if (ridge && window.matchMedia('(hover: hover) and (pointer: fine)').matches){
-    var hero = ridge.parentNode, asked = false, px = 0, py = 0;
-    hero.addEventListener('pointermove', function(e){
-      px = e.clientX; py = e.clientY;
-      if (asked) return; asked = true;
-      requestAnimationFrame(function(){
-        asked = false;
-        var r = ridge.getBoundingClientRect();
-        ridge.style.setProperty('--mx', (px - r.left).toFixed(0) + 'px');
-        ridge.style.setProperty('--my', (py - r.top).toFixed(0) + 'px');
-        ridge.classList.toggle('lamp', px > r.left && py > r.top);
-      });
-    }, { passive: true });
-    hero.addEventListener('pointerleave', function(){ ridge.classList.remove('lamp'); });
-  }
+  if (ridge) (function(){
+    var W = 640, H = 260, cv = ridge.querySelector('canvas'), cx = cv.getContext('2d'), hero = ridge.parentNode;
+    var crest = JSON.parse(ridge.dataset.crest), names = [].slice.call(ridge.querySelectorAll('.peak')), dots = [], shades = {};
+    crest.forEach(function(top, c){
+      for (var y = 4; y < H; y += 8){
+        var deep = y - top, x = 4 + c * 8;
+        if (deep < 0) continue;
+        // Evening light on the high parts near the crest, blue rock below.
+        var high = Math.min(1, Math.max(0, (178 - top) / 110)), warm = high * Math.max(0, 1 - deep / (20 + 66 * high));
+        var a = (warm > .1 ? Math.min(1, .42 + .75 * warm) : Math.max(.16, .66 - deep / 230));
+        var m = Math.min(1, warm * 1.7), col = [58 + 197 * m, 90 + 64 * m, 156 - 66 * m].map(function(v){ return Math.round(v / 12) * 12; });
+        dots.push({ x: x, y: y, col: col, full: a, a: a, key: '', e: 0, dx: 0, dy: 0, t: x * 1.7 + deep * 1.5 });
+      }
+    });
+    var s = 1, ox = 0, oy = 0, born = 0, running = false, last = 0, P = null, rings = [];
+    var size = function(){
+      var w = ridge.clientWidth, h = ridge.clientHeight, r = Math.min(2, window.devicePixelRatio || 1);
+      if (!w) return;
+      cv.width = w * r; cv.height = h * r; s = Math.max(w / W, h / H); ox = w - W * s; oy = h - H * s;
+      cx.setTransform(r * s, 0, 0, r * s, r * ox, r * oy);
+      // Beside the text the left side fades under it; on a phone the ridge is below the text, whole.
+      var beside = w < hero.clientWidth * .9;
+      dots.forEach(function(d){ var f = beside ? Math.min(1, .07 + Math.pow(Math.max(0, d.x - 130) / 235, 2)) : 1; d.a = d.full * f; d.key = d.col.join() + ',' + Math.max(.03, Math.round(d.a * 14) / 14).toFixed(2); });
+      names.forEach(function(n){ n.style.left = (ox + n.dataset.x * s + 14) + 'px'; n.style.top = Math.max(6, oy + Math.min.apply(null, crest) * s - 2) + 'px'; });
+      wake();
+    };
+    var draw = function(now){
+      var dt = Math.min(50, now - last), keep = Math.exp(-dt / 420), age = now - born, busy = age < 2400, i, d, k;
+      last = now;
+      cx.clearRect(-ox / s, -oy / s, cv.width, cv.height);
+      var calm = {}, hot = [];
+      rings = rings.filter(function(r){ return now - r.t < 1500; });
+      for (i = 0; i < dots.length; i++){
+        d = dots[i];
+        if (!reduce && age < d.t) continue;
+        if (!reduce && !d.up){ d.up = true; d.e = .9; }
+        d.e *= keep; var tx = 0, ty = 0;
+        if (P){
+          var ax = d.x - P.x, ay = d.y - P.y, q = Math.sqrt(ax * ax + ay * ay);
+          if (q < 84){ var f = 1 - q / 84; f *= f * (3 - 2 * f); if (f > d.e) d.e += (f - d.e) * .35; if (q > 1){ tx = ax / q * f * 5; ty = ay / q * f * 5; } }
+        }
+        for (k = 0; k < rings.length; k++){
+          var g = (now - rings[k].t) * .42, bx = d.x - rings[k].x, by = d.y - rings[k].y, o = Math.abs(Math.sqrt(bx * bx + by * by) - g);
+          if (o < 26) d.e = Math.max(d.e, (1 - o / 26) * (1 - (now - rings[k].t) / 1500));
+        }
+        d.dx += (tx - d.dx) * .2; d.dy += (ty - d.dy) * .2;
+        if (d.e > .03 || Math.abs(d.dx) + Math.abs(d.dy) > .15) hot.push(d); else { d.e = d.dx = d.dy = 0; (calm[d.key] || (calm[d.key] = [])).push(d); }
+      }
+      for (k in calm){
+        cx.fillStyle = 'rgba(' + k + ')'; cx.beginPath();
+        for (i = 0; i < calm[k].length; i++){ d = calm[k][i]; cx.moveTo(d.x + 2.2, d.y); cx.arc(d.x, d.y, 2.2, 0, 6.284); }
+        cx.fill();
+      }
+      for (i = 0; i < hot.length; i++){
+        // Towards white gold on the summits, towards ice blue on the rock.
+        d = hot[i]; var e = Math.min(1, d.e), w = d.col[0] > 130, c = d.col, to = w ? [255, 236, 208] : [150, 205, 255];
+        cx.fillStyle = 'rgba(' + Math.round(c[0] + (to[0] - c[0]) * e) + ',' + Math.round(c[1] + (to[1] - c[1]) * e) + ',' + Math.round(c[2] + (to[2] - c[2]) * e) + ',' + (d.a + (d.a / d.full - d.a) * e * .9).toFixed(2) + ')';
+        cx.beginPath(); cx.arc(d.x + d.dx, d.y + d.dy, 2.2 + 1.5 * e, 0, 6.284); cx.fill();
+      }
+      if (hot.length || busy || rings.length) requestAnimationFrame(draw); else running = false;
+    };
+    var wake = function(){ if (running) return; running = true; last = performance.now(); requestAnimationFrame(draw); };
+    var at = function(ev){ var r = ridge.getBoundingClientRect(); return { x: (ev.clientX - r.left - ox) / s, y: (ev.clientY - r.top - oy) / s }; };
+    var name = function(q){ names.forEach(function(n){ n.classList.toggle('on', !!q && Math.abs(q.x - n.dataset.x) < 110 && q.y > -10); }); };
+    born = reduce ? -9999 : performance.now() + 300;
+    size();
+    if (window.ResizeObserver) new ResizeObserver(size).observe(ridge);
+    if (reduce) return;
+    hero.addEventListener('pointermove', function(ev){ if (ev.pointerType === 'touch') return; P = at(ev); if (P.x < -84){ P = null; name(null); return; } name(P); wake(); }, { passive: true });
+    hero.addEventListener('pointerleave', function(){ P = null; name(null); });
+    var tapped;
+    hero.addEventListener('click', function(ev){
+      var q = at(ev); if (q.x < 0 || q.y < 0) return;
+      rings.push({ x: q.x, y: q.y, t: performance.now() }); wake(); name(q);
+      clearTimeout(tapped); tapped = setTimeout(function(){ if (!P) name(null); }, 2200);
+    });
+  })();
 
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
@@ -319,6 +387,12 @@
     reveals.forEach(function(el){ io.observe(el); });
   } else {
     reveals.forEach(function(el){ el.classList.add('show'); });
+  }
+
+  // What moves by itself rests while it is off the screen.
+  if ('IntersectionObserver' in window){
+    var rest = new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle('away', !e.isIntersecting); }); });
+    document.querySelectorAll('.console, .window').forEach(function(n){ rest.observe(n); });
   }
 
   var nav = document.getElementById('nav');
