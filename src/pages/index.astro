@@ -38,9 +38,15 @@ const wide = [0, 4, 2][gallery.length % 3];
         <span class="clock" title="The time in Valais; the line below is the day going by"><span class="vh">Local time in </span>Valais <span id="clock">--:--</span></span>
         <span class="day" id="day" aria-hidden="true"><i></i></span>
       </div>
-      <svg class="ridge" viewBox="0 0 640 260" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-        {bands.map((b, i) => <g style={`--d:${i * 70}ms`}>{[...b.values()].map(([k, a, d]) => <path class={k} opacity={a} d={d} />)}</g>)}
-      </svg>
+      <div class="ridge" id="ridge" aria-hidden="true">
+        <svg viewBox="0 0 640 260" preserveAspectRatio="xMaxYMax slice">
+          {bands.map((b, i) => <g style={`--d:${i * 70}ms`}>{[...b.values()].map(([k, a, d]) => <path class={k} opacity={a} d={d} />)}</g>)}
+        </svg>
+        <svg class="hot" viewBox="0 0 640 260" preserveAspectRatio="xMaxYMax slice">
+          <defs><linearGradient id="hot" x1="0" y1="0" x2="0" y2="260" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFE3BF" /><stop offset=".55" stop-color="#FFB27A" /><stop offset=".72" stop-color="#8FBFFF" /><stop offset="1" stop-color="#5AA2FF" /></linearGradient></defs>
+          <path fill="url(#hot)" d={bands.map(b => [...b.values()].map(v => v[2]).join('')).join('')} />
+        </svg>
+      </div>
       <div class="console-body">
         <div class="cmdline"><span class="u">lucien</span>@<span class="p">blueteam</span>:~$ <span id="typed">whoami</span><span class="cursor" id="cursor"></span></div>
         <div class="idblock" id="idblock">
@@ -77,7 +83,7 @@ const wide = [0, 4, 2][gallery.length % 3];
   <div class="wrap reveal">
     <div class="eyebrow"><span class="prompt"><span class="u">$</span> cat skills.yaml</span></div>
     <h2>What I do now</h2>
-    <p class="lede">Running and securing a Microsoft 365 environment end to end: systems administration, security engineering and data governance.</p>
+    <p class="lede">One role, end to end: I run the systems, secure them, and advise management on the risk.</p>
     <div class="fields">
       <div class="field" style="--c:var(--blue);--i:0">
         <h3>Identity &amp; access</h3>
@@ -87,28 +93,32 @@ const wide = [0, 4, 2][gallery.length % 3];
       <div class="field" style="--c:var(--ok);--i:1">
         <h3>Endpoint &amp; device</h3>
         <p class="say">A whole fleet deployed, hardened and kept in line from one place.</p>
-        <p class="with">Microsoft Intune&nbsp;· Win32 app deployment&nbsp;· Attack Surface Reduction&nbsp;· compliance policies&nbsp;· BitLocker / LAPS&nbsp;· Windows, macOS, Linux</p>
+        <p class="with">Microsoft Intune&nbsp;· Win32 app deployment&nbsp;· endpoint fleet management&nbsp;· Attack Surface Reduction&nbsp;· compliance policies&nbsp;· BitLocker / LAPS&nbsp;· Windows, macOS, Linux</p>
       </div>
       <div class="field" style="--c:var(--crit);--i:2">
         <h3>Threat protection &amp; response</h3>
-        <p class="say">See it early, contain it, and learn from it.</p>
-        <p class="with">Defender for Business&nbsp;· Defender for Office 365&nbsp;· incident response&nbsp;· alerting pipelines&nbsp;· phishing simulation</p>
+        <p class="say">See it early, contain it, and close the door behind it.</p>
+        <p class="with">Defender for Business&nbsp;· Defender for Office 365&nbsp;· incident response&nbsp;· alerting pipelines&nbsp;· email security (SPF, DMARC)&nbsp;· phishing simulation&nbsp;· security awareness training</p>
       </div>
       <div class="field" style="--c:var(--warn);--i:3">
         <h3>Governance, risk &amp; compliance</h3>
-        <p class="say">Policies people can follow, and data that stays where it belongs.</p>
-        <p class="with">Microsoft Purview DLP&nbsp;· sensitivity labeling&nbsp;· data classification&nbsp;· data lifecycle &amp; retention&nbsp;· Swiss nLPD / LPD&nbsp;· cantonal LIPDA&nbsp;· DPA review&nbsp;· DPO coordination&nbsp;· IT risk management&nbsp;· security advisory&nbsp;· vendor management</p>
+        <p class="say">Risk explained to management, and policies people can follow.</p>
+        <p class="with">IT risk management&nbsp;· security advisory&nbsp;· security policies&nbsp;· Swiss nLPD / LPD&nbsp;· cantonal LIPDA&nbsp;· DPO coordination&nbsp;· DPA review&nbsp;· Microsoft Purview DLP&nbsp;· sensitivity labeling&nbsp;· data classification&nbsp;· data lifecycle &amp; retention&nbsp;· vendor management</p>
       </div>
       <div class="field" style="--c:var(--violet);--i:4">
         <h3>Systems &amp; infrastructure</h3>
-        <p class="say">Microsoft 365 run end to end, migrations included.</p>
-        <p class="with">Microsoft 365 administration&nbsp;· PowerShell&nbsp;· endpoint fleet management&nbsp;· migrations&nbsp;· SharePoint / OneDrive&nbsp;· DNS, networking&nbsp;· backup &amp; recovery&nbsp;· self-hosting: Proxmox, Docker, Caddy</p>
+        <p class="say">Microsoft 365 run end to end, and everything it leans on.</p>
+        <p class="with">Microsoft 365 administration&nbsp;· SharePoint / OneDrive&nbsp;· migrations&nbsp;· DNS, networking&nbsp;· backup &amp; recovery&nbsp;· Cloudflare&nbsp;· self-hosting: Proxmox, Docker, Caddy</p>
       </div>
       <div class="field" style="--c:var(--teal);--i:5">
-        <h3>How I work</h3>
-        <p class="say">Report-only first. Read the logs. Then enforce.</p>
-        <p class="with">defense in depth&nbsp;· least privilege&nbsp;· report-only before enforce&nbsp;· verify logs before blocking&nbsp;· open-source by preference</p>
+        <h3>Automation &amp; AI</h3>
+        <p class="say">Repetitive work handed to scripts, AI only where it proves itself.</p>
+        <p class="with">PowerShell&nbsp;· Power Automate&nbsp;· GitHub Actions&nbsp;· AI pipelines tested before they go live, as in Swiss Cyber Watch</p>
       </div>
+    </div>
+    <div class="creed">
+      <p class="say">Report-only first. Read the logs. Then enforce.</p>
+      <p class="with">How I work: defense in depth, least privilege, logs verified before anything is blocked, open-source by preference.</p>
     </div>
   </div>
 </section>

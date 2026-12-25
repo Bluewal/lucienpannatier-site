@@ -290,6 +290,24 @@
       .catch(function(){});
   }
 
+  // The hero's ridge lights up under the pointer (a mouse or a pen; nothing on touch, where it would follow a scroll).
+  var ridge = document.getElementById('ridge');
+  if (ridge && window.matchMedia('(hover: hover) and (pointer: fine)').matches){
+    var hero = ridge.parentNode, asked = false, px = 0, py = 0;
+    hero.addEventListener('pointermove', function(e){
+      px = e.clientX; py = e.clientY;
+      if (asked) return; asked = true;
+      requestAnimationFrame(function(){
+        asked = false;
+        var r = ridge.getBoundingClientRect();
+        ridge.style.setProperty('--mx', (px - r.left).toFixed(0) + 'px');
+        ridge.style.setProperty('--my', (py - r.top).toFixed(0) + 'px');
+        ridge.classList.toggle('lamp', px > r.left && py > r.top);
+      });
+    }, { passive: true });
+    hero.addEventListener('pointerleave', function(){ ridge.classList.remove('lamp'); });
+  }
+
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
