@@ -13,7 +13,7 @@ This is a static personal site: one page with an about section, skills, career, 
 ## Profile
 
 - [About](${site}/#about): background, current role and how I work
-- [Skills](${site}/#skills): identity & access, endpoint, threat protection, governance risk & compliance, systems & infrastructure
+- [Skills](${site}/#skills): identity & access, endpoint, threat protection, governance risk & compliance, systems & infrastructure, automation & AI
 - [Career](${site}/#career): reverse-chronological career path
 - [Credentials](${site}/#credentials): memberships, certifications, education, languages
 
@@ -21,7 +21,6 @@ This is a static personal site: one page with an about section, skills, career, 
 
 - [Swiss Cyber Watch](https://swisscyberwat.ch): Swiss cyber news, reported incidents and official publications, grouped and linked to the source (RSS: https://swisscyberwat.ch/feed.xml)
 - [m365-intune-scripts](https://github.com/Bluewal/m365-intune-scripts): scripts for Microsoft 365 & Intune: endpoint deployment, detection and hardening
-- [OpenCanary-Dashboard](https://github.com/Bluewal/OpenCanary-Dashboard): dashboard for the OpenCanary honeypot
 - [GitHub profile](https://github.com/Bluewal): homelab bits, tools and experiments
 
 ## Photography

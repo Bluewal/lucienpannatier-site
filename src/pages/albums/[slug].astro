@@ -20,8 +20,8 @@ const fulls = await Promise.all(images.map(img => getImage({ src: img, width: 22
 <Base title={`${album.title} · Lucien Pannatier`} description={`Photography · ${album.title}, by Lucien Pannatier.`}>
   <section class="section">
     <div class="wrap">
-      <div class="eyebrow"><span class="tag info">INFO</span><span class="prompt"><span class="u">$</span> ls ~/photography/{album.slug}/</span></div>
-      <h2>{album.title}</h2>
+      <div class="eyebrow"><span class="prompt"><span class="u">$</span> ls ~/photography/{album.slug}/</span></div>
+      <h1 class="page-title">{album.title}</h1>
       <p class="lede back"><a href="/#photography">&larr; back to all albums</a></p>
       <div class="masonry">
         {images.map((img, i) => (

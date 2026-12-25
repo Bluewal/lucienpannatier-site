@@ -5,10 +5,7 @@
   var idblock = document.getElementById('idblock');
   if (typed && idblock){
     var cmd = 'whoami';
-    var statusbar = idblock.querySelector('.statusbar');
-    if (statusbar) [].forEach.call(statusbar.children, function(svc, ix){ svc.style.setProperty('--i', ix); });
-    var boot = function(){ if (statusbar) statusbar.classList.add('boot'); };
-    var show = function(){ idblock.classList.add('show'); if (reduce) boot(); else setTimeout(boot, 450); };
+    var show = function(){ idblock.classList.add('show'); };
     if (reduce){ typed.textContent = cmd; show(); }
     else {
       var i = 0;
@@ -41,20 +38,24 @@
 
   var clock = document.getElementById('clock');
   var now = document.getElementById('now');
+  var line = document.getElementById('day');  // the day going by, under the title bar
   if (clock){
     var fmt = null, slot = null;
-    try { fmt = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',weekday:'short',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}); } catch(e){}
+    try { fmt = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',weekday:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}); } catch(e){}
     var WD = { Sun:0, Mon:1, Tue:2, Wed:3, Thu:4, Fri:5, Sat:6 };
     var tick = function(){
       var d = new Date(), p = {};
       if (fmt) fmt.formatToParts(d).forEach(function(x){ p[x.type] = x.value; });
-      else p = { weekday: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()], day: d.getDate(), hour: ('0'+d.getHours()).slice(-2), minute: ('0'+d.getMinutes()).slice(-2), second: ('0'+d.getSeconds()).slice(-2) };
-      clock.textContent = p.hour + ':' + p.minute + ':' + p.second;
+      else p = { weekday: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()], day: d.getDate(), hour: ('0'+d.getHours()).slice(-2), minute: ('0'+d.getMinutes()).slice(-2) };
+      var m = (+p.hour) * 60 + (+p.minute);
+      clock.textContent = p.hour + ':' + p.minute;
+      if (line) line.style.setProperty('--now', (m / 1440).toFixed(4));
       if (!now) return;
-      var s = slotOf(WD[p.weekday], +p.day, (+p.hour) * 60 + (+p.minute));
+      var s = slotOf(WD[p.weekday], +p.day, m);
       if (s !== slot){ slot = s; now.textContent = NOW[s][Math.floor(Math.random() * NOW[s].length)]; }
     };
-    tick(); setInterval(tick, 1000);
+    if (reduce) tick(); else setTimeout(tick, 250);  // the line runs up to now once the page is drawn
+    setInterval(tick, 5000);
   }
 
   // Swiss Cyber Watch section, fed by swisscyberwat.ch/data/latest.json: the last 7 days, as the dashboard
@@ -66,7 +67,7 @@
   var live = document.getElementById('watchLive');
   if (live && window.fetch){
     var NS = 'http://www.w3.org/2000/svg', DAY = 86400000;
-    var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var REDUCED = reduce;
     var LABEL = { incident: 'incident', law: 'law', advisory: 'advisory', policy: 'policy' };
     var CLS = { incident: 'crit', law: 'info', advisory: 'warn', policy: 'info' };
     var ago = function(iso){
@@ -203,6 +204,11 @@
           setTimeout(function(){
             box.classList.remove('sweeping', 'settling');
             [].forEach.call(box.querySelectorAll('.sweep, .blip'), function(n){ n.parentNode.removeChild(n); });
+            // At rest: the dots without light become one shape, so the pings do not make the browser redraw 1,300 of them.
+            box.classList.add('still');
+            var path = '', plain = box.querySelectorAll('.px:not(.lit)');
+            [].forEach.call(plain, function(n){ path += 'M' + (n.getAttribute('cx') - 2.6) + ' ' + n.getAttribute('cy') + 'a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0-5.2 0'; n.parentNode.removeChild(n); });
+            root.insertBefore(svgEl('path', { d: path, 'class': 'px' }), root.firstChild);
           }, TURN + 1000);
         }, { threshold: 0.35 });
         io.observe(box);
@@ -227,11 +233,9 @@
         // figures
         var counts = week ? week.counts : (sum.counts || {});
         document.getElementById('wIncidents').textContent = num(counts.incidents);
-        document.getElementById('wStories').textContent = num(counts.stories);
         document.getElementById('wRansom').textContent = num(week ? week.ransomware : sum.ransomware_30d);
-        document.getElementById('wIncSub').textContent = 'reported · ' + span;
-        document.getElementById('wStoriesSub').textContent = 'swiss-related · ' + span;
-        document.getElementById('wRansomSub').textContent = 'leak-site claims · ' + span;
+        document.getElementById('wIncSub').textContent = 'new in ' + span;
+        document.getElementById('wRansomSub').textContent = 'claims in ' + span;
         if (week && Array.isArray(week.daily)){
           spark(document.getElementById('wIncSpark'), week.daily.map(function(d){ return +d.incidents || 0; }), 'incidents first reported, per day');
           spark(document.getElementById('wRwSpark'), week.daily.map(function(d){ return +d.ransomware || 0; }), 'ransomware claims, per day');
@@ -249,24 +253,32 @@
         var list = document.getElementById('watchList');
         var rows = week && Array.isArray(week.incidents) && week.incidents.length ? week.incidents : null;
         if (rows){
-          rows.slice(0, 3).forEach(function(it){
+          // By the day first reported ('since' when the press wrote about it again later), not by the latest article.
+          var start = function(it){ return Date.parse(it.since || it.newest) || 0; };
+          rows.filter(Boolean).sort(function(a, b){ return start(b) - start(a); }).slice(0, 3).forEach(function(it){
             if (!it || typeof it.title !== 'string' || !/^https?:\/\//i.test(it.link || '')) return;
-            var li = el('li', 'inc');
-            if (Date.now() - Date.parse(it.newest) < DAY) li.classList.add('fresh');
+            // As on the dashboard: who and where first, then the headline. Lit: first reported in the last 24 hours.
+            var fresh = Date.now() - start(it) < DAY;
+            var li = el('li', fresh ? 'inc fresh' : 'inc');
+            if (fresh) document.querySelector('.wstat.crit').classList.add('lit');
             li.appendChild(el('span', 'dot'));
             var body = el('span', 'watch-body');
+            if (it.org || it.place){
+              var who = el('span', 'watch-who');
+              if (typeof it.org === 'string' && it.org) who.appendChild(el('span', 'org', it.org));
+              who.appendChild(document.createTextNode(String(it.place || '')));
+              body.appendChild(who);
+            }
             var head = el('span', 'watch-title');
-            if (it.since) head.appendChild(el('span', 'since', 'since ' + day(it.since)));
             var a = el('a', null, it.title); a.href = it.link; a.target = '_blank'; a.rel = 'noopener noreferrer';
             head.appendChild(a);
             var meta = el('span', 'watch-meta');
-            if (typeof it.org === 'string' && it.org) meta.appendChild(el('span', 'org', it.org));
-            var bits = [it.place || '', (+it.sources > 1) ? it.sources + ' sources' : String(it.source_name || ''), ago(it.newest)].filter(Boolean);
-            meta.appendChild(document.createTextNode(bits.join(' · ')));
+            var bits = [fresh ? ago(new Date(start(it)).toISOString()) : day(it.since || it.newest), (+it.sources > 1) ? it.sources + ' sources' : String(it.source_name || '')].filter(Boolean);
+            meta.textContent = bits.join(' · ');
             body.appendChild(head); body.appendChild(meta); li.appendChild(body); list.appendChild(li);
           });
         } else {
-          document.querySelector('.watch-head span').textContent = 'latest stories';
+          list.setAttribute('aria-label', 'Latest stories');
           items.slice(0, 3).forEach(function(it){
             if (!it || typeof it.title !== 'string' || !/^https?:\/\//i.test(it.link || '')) return;
             var li = el('li');
@@ -283,17 +295,178 @@
       .catch(function(){});
   }
 
+  // The hero's ridge. Each dot keeps some light (heat) that the pointer, a tap or the opening wave gives it and that fades:
+  // the light leaves a trail, the dots swell and step aside. Nothing is drawn while nothing moves.
+  var ridge = document.getElementById('ridge');
+  if (ridge) (function(){
+    var W = 640, H = 260, cv = ridge.querySelector('canvas'), cx = cv.getContext('2d'), hero = ridge.parentNode;
+    var crest = JSON.parse(ridge.dataset.crest), names = [].slice.call(ridge.querySelectorAll('.peak')), dots = [], shades = {};
+    crest.forEach(function(top, c){
+      for (var y = 4; y < H; y += 8){
+        var deep = y - top, x = 4 + c * 8;
+        if (deep < 0) continue;
+        // Evening light on the high parts near the crest, blue rock below.
+        var high = Math.min(1, Math.max(0, (178 - top) / 110)), warm = high * Math.max(0, 1 - deep / (20 + 66 * high));
+        var a = (warm > .1 ? Math.min(1, .42 + .75 * warm) : Math.max(.16, .66 - deep / 230));
+        var m = Math.min(1, warm * 1.7), col = [58 + 197 * m, 90 + 64 * m, 156 - 66 * m].map(function(v){ return Math.round(v / 12) * 12; });
+        dots.push({ x: x, y: y, col: col, full: a, a: a, key: '', e: 0, dx: 0, dy: 0, t: x * 1.7 + deep * 1.5 });
+      }
+    });
+    var SUMMIT = 4 + 8 * crest.indexOf(Math.min.apply(null, crest));
+    var s = 1, ox = 0, oy = 0, born = 0, running = false, last = 0, P = null, rings = [];
+    var size = function(){
+      var w = ridge.clientWidth, h = ridge.clientHeight, r = Math.min(2, window.devicePixelRatio || 1);
+      if (!w) return;
+      cv.width = w * r; cv.height = h * r; oy = 0; var full = hero.clientWidth, beside = w < full * .9;
+      // Beside the text: the summit at four fifths of the window, clear of the name. Under it (phone): the whole ridge.
+      s = beside ? h / H : Math.max(w / W, h / H);
+      ox = beside ? Math.max(w - W * s, Math.min(0, .8 * full - (full - w) - SUMMIT * s)) : w - W * s; oy = h - H * s;
+      cx.setTransform(r * s, 0, 0, r * s, r * ox, r * oy);
+      // Beside the text the left side fades under it.
+      dots.forEach(function(d){ var f = beside ? Math.min(1, .05 + Math.pow(Math.max(0, ((full - w + ox + d.x * s) / full - .47) / .22), 2)) : 1; d.a = d.full * f; d.key = d.col.join() + ',' + Math.max(.03, Math.round(d.a * 14) / 14).toFixed(2); });
+      names.forEach(function(n){ n.style.left = Math.min(ox + n.dataset.x * s + 14, w - n.offsetWidth - 8) + 'px'; n.style.top = Math.max(6, oy + Math.min.apply(null, crest) * s - 2) + 'px'; });
+      wake();
+    };
+    var draw = function(now){
+      var dt = Math.min(50, now - last), keep = Math.exp(-dt / 420), age = now - born, busy = age < 2400, i, d, k;
+      last = now;
+      cx.clearRect(-ox / s, -oy / s, ridge.clientWidth / s + 1, ridge.clientHeight / s + 1);
+      var calm = {}, hot = [];
+      rings = rings.filter(function(r){ return now - r.t < 1500; });
+      for (i = 0; i < dots.length; i++){
+        d = dots[i];
+        if (!reduce && age < d.t) continue;
+        if (!reduce && !d.up){ d.up = true; d.e = .9; }
+        d.e *= keep; var tx = 0, ty = 0;
+        if (P){
+          var ax = d.x - P.x, ay = d.y - P.y, q = Math.sqrt(ax * ax + ay * ay);
+          if (q < 84){ var f = 1 - q / 84; f *= f * (3 - 2 * f); if (f > d.e) d.e += (f - d.e) * .35; if (q > 1){ tx = ax / q * f * 5; ty = ay / q * f * 5; } }
+        }
+        for (k = 0; k < rings.length; k++){
+          var g = (now - rings[k].t) * .42, bx = d.x - rings[k].x, by = d.y - rings[k].y, o = Math.abs(Math.sqrt(bx * bx + by * by) - g);
+          if (o < 26) d.e = Math.max(d.e, (1 - o / 26) * (1 - (now - rings[k].t) / 1500));
+        }
+        d.dx += (tx - d.dx) * .2; d.dy += (ty - d.dy) * .2;
+        if (d.e > .03 || Math.abs(d.dx) + Math.abs(d.dy) > .15) hot.push(d); else { d.e = d.dx = d.dy = 0; (calm[d.key] || (calm[d.key] = [])).push(d); }
+      }
+      for (k in calm){
+        cx.fillStyle = 'rgba(' + k + ')'; cx.beginPath();
+        for (i = 0; i < calm[k].length; i++){ d = calm[k][i]; cx.moveTo(d.x + 2.2, d.y); cx.arc(d.x, d.y, 2.2, 0, 6.284); }
+        cx.fill();
+      }
+      for (i = 0; i < hot.length; i++){
+        // Towards white gold on the summits, towards ice blue on the rock.
+        d = hot[i]; var e = Math.min(1, d.e), w = d.col[0] > 130, c = d.col, to = w ? [255, 236, 208] : [150, 205, 255];
+        cx.fillStyle = 'rgba(' + Math.round(c[0] + (to[0] - c[0]) * e) + ',' + Math.round(c[1] + (to[1] - c[1]) * e) + ',' + Math.round(c[2] + (to[2] - c[2]) * e) + ',' + (d.a + (d.a / d.full - d.a) * e * .9).toFixed(2) + ')';
+        cx.beginPath(); cx.arc(d.x + d.dx, d.y + d.dy, 2.2 + 1.5 * e, 0, 6.284); cx.fill();
+      }
+      if (hot.length || busy || rings.length) requestAnimationFrame(draw); else running = false;
+    };
+    var wake = function(){ if (running) return; running = true; last = performance.now(); requestAnimationFrame(draw); };
+    var at = function(ev){ var r = ridge.getBoundingClientRect(); return { x: (ev.clientX - r.left - ox) / s, y: (ev.clientY - r.top - oy) / s }; };
+    var name = function(q){ names.forEach(function(n){ n.classList.toggle('on', !!q && Math.abs(q.x - n.dataset.x) < 110 && q.y > -10); }); };
+    born = reduce ? -9999 : performance.now() + 300;
+    size();
+    if (window.ResizeObserver) new ResizeObserver(size).observe(ridge);
+    if (reduce) return;
+    hero.addEventListener('pointermove', function(ev){ if (ev.pointerType === 'touch') return; P = at(ev); if (P.x < -84){ P = null; name(null); return; } name(P); wake(); }, { passive: true });
+    hero.addEventListener('pointerleave', function(){ P = null; name(null); });
+    var tapped;
+    hero.addEventListener('click', function(ev){
+      var q = at(ev); if (q.x < 0 || q.y < 0) return;
+      rings.push({ x: q.x, y: q.y, t: performance.now() }); wake(); name(q);
+      clearTimeout(tapped); tapped = setTimeout(function(){ if (!P) name(null); }, 2200);
+    });
+  })();
+
+  // What I do: a panel of dots draws the sign of the field being read, and passes from one to the next. On a small
+  // screen each field has its own small panel, lit when it comes into view.
+  var led = document.getElementById('led'), does = document.getElementById('does');
+  if (led && does) (function(){
+    var N = 26, G = JSON.parse(led.dataset.glyphs), rows = [].slice.call(does.querySelectorAll('.do')), panels = [];
+    var panel = function(cv, first){
+      var p = { cv: cv, cx: cv.getContext('2d'), v: [], to: first, from: 0, run: false, px: 0, P: null };
+      for (var i = 0; i < N * N; i++) p.v.push(0);
+      p.draw = function(now){
+        var c = p.cx, side = cv.clientWidth, r = Math.min(2, window.devicePixelRatio || 1), moving = false, i;
+        if (!side){ p.run = false; return; }
+        if (p.px !== side * r){ p.px = cv.width = cv.height = side * r; }
+        var u = side / N; c.setTransform(r, 0, 0, r, 0, 0); c.clearRect(0, 0, side, side);
+        c.fillStyle = 'rgb(38,54,94)'; c.beginPath();
+        var hot = [];
+        for (i = 0; i < N * N; i++){
+          var x = i % N, y = (i / N) | 0, goal = p.to < 0 ? 0 : +G[p.to][i] / 9;
+          // The change crosses the panel from the top left, with a flash as it passes.
+          var t = now - p.t0 - (x + y) * 11, v = p.v[i];
+          if (reduce) v = goal;
+          else if (t < 0) moving = true;
+          else if (Math.abs(goal - v) > .01){ v += (goal - v) * .16; moving = true; } else v = goal;
+          p.v[i] = v;
+          var flash = !reduce && t > 0 && t < 260 && p.to >= 0 ? (1 - t / 260) * .5 : 0;
+          if (flash) moving = true;
+          var X = (x + .5) * u, Y = (y + .5) * u, e = Math.min(1, v + flash);
+          if (e < .03){ c.moveTo(X + u * .2, Y); c.arc(X, Y, u * .2, 0, 6.284); } else hot.push([X, Y, e, flash, y / N]);
+        }
+        c.fill();
+        hot.forEach(function(d){
+          var e = d[2], g = 214 - 74 * d[4], b = 150 - 64 * d[4];
+          c.fillStyle = 'rgb(' + Math.round(38 + 217 * e) + ',' + Math.round(54 + (g - 54) * e) + ',' + Math.round(94 + (b - 94) * e + 60 * d[3]) + ')';
+          c.beginPath(); c.arc(d[0], d[1], u * (.2 + .2 * e), 0, 6.284); c.fill();
+        });
+        if (moving) requestAnimationFrame(p.draw); else p.run = false;
+      };
+      p.show = function(k){ if (p.to === k && p.t0) return; p.to = k; p.t0 = performance.now(); if (!p.run){ p.run = true; requestAnimationFrame(p.draw); } };
+      p.again = function(){ p.px = 0; if (!p.run){ p.run = true; requestAnimationFrame(p.draw); } };
+      return p;
+    };
+    var big = panel(led, -1), small = rows.map(function(r){ return panel(r.querySelector('.led-s'), -1); });
+    var now = -1, held = -1, seen = false;
+    var pick = function(k){
+      if (k === now) return; now = k;
+      rows.forEach(function(r, i){ r.classList.toggle('on', i === k); });
+      does.classList.add('lit');
+      big.show(k);
+    };
+    var read = function(){
+      if (!seen || held >= 0) return;
+      // The line being read: high in the window when the list arrives, so the first field keeps its light until it has
+      // been read, then lower as the list goes by, so the last one gets its turn. On a phone the rows are tall: it stays put.
+      var all = does.getBoundingClientRect(), best = 0, line = innerHeight * .42;
+      if (led.clientWidth) { var high = Math.min(180, innerHeight * .2); line = high + (innerHeight * .42 - high) * Math.max(0, Math.min(1, (high - all.top) / all.height)); }
+      rows.forEach(function(r, i){ if (r.getBoundingClientRect().top <= line) best = i; });
+      pick(best);
+    };
+    var wait = false, soon = function(){ if (wait) return; wait = true; requestAnimationFrame(function(){ wait = false; read(); }); };
+    rows.forEach(function(r, i){
+      r.addEventListener('pointerenter', function(e){ if (e.pointerType === 'touch') return; held = i; pick(i); });
+      r.addEventListener('pointerleave', function(){ held = -1; });
+    });
+    if ('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){ seen = es[es.length - 1].isIntersecting; if (seen){ addEventListener('scroll', soon, { passive: true }); soon(); } else removeEventListener('scroll', soon); }).observe(does);
+      var come = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ var i = rows.indexOf(e.target.parentNode); small[i].show(i); come.unobserve(e.target); } }); }, { rootMargin: '0px 0px -12% 0px' });
+      small.forEach(function(s){ come.observe(s.cv); });
+    } else { pick(0); small.forEach(function(s, i){ s.show(i); }); }
+    addEventListener('resize', function(){ big.again(); small.forEach(function(s){ s.again(); }); });
+    [big].concat(small).forEach(function(p){ p.t0 = p.t0 || 0; p.again(); });
+  })();
+
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
   var reveals = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window){
     var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('show'); en.target.querySelectorAll('.chip, .card, .album').forEach(function(k,ix){ k.style.transitionDelay = Math.min(ix*55,500) + 'ms'; }); io.unobserve(en.target); } });
+      entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('show'); en.target.querySelectorAll('.card, .album').forEach(function(k,ix){ k.style.transitionDelay = Math.min(ix*55,500) + 'ms'; }); io.unobserve(en.target); } });
     }, { threshold: .12 });
     reveals.forEach(function(el){ io.observe(el); });
   } else {
     reveals.forEach(function(el){ el.classList.add('show'); });
+  }
+
+  // What moves by itself rests while it is off the screen.
+  if ('IntersectionObserver' in window){
+    var rest = new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle('away', !e.isIntersecting); }); });
+    document.querySelectorAll('.console, .window').forEach(function(n){ rest.observe(n); });
   }
 
   var nav = document.getElementById('nav');
@@ -309,16 +482,17 @@
   var sections = [].filter.call(document.querySelectorAll('main section[id]'), function(sec){ return links[sec.id]; });
   var entries = [].slice.call(document.querySelectorAll('.timeline .entry'));
   var current = null;
+  var tip = document.querySelector('.timeline .tip'), tline = document.getElementById('timeline');
   var DOT_Y = 12.5; // dot centre, matches --dot-y in global.css
   // every frame: all layout reads first, then all writes (no forced reflow)
   var frame = function(){
-    var id = null, rects = null;
+    var id = null, rects = null, top0 = 0;
     if (sections.length){
       var line = innerHeight * 0.4;
       sections.forEach(function(sec){ if (sec.getBoundingClientRect().top <= line) id = sec.id; });
       if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) id = sections[sections.length - 1].id;
     }
-    if (entries.length) rects = entries.map(function(en){ return en.getBoundingClientRect(); });
+    if (entries.length){ rects = entries.map(function(en){ return en.getBoundingClientRect(); }); top0 = tline.getBoundingClientRect().top; }
 
     if (sections.length && id !== current){
       if (current) links[current].removeAttribute('aria-current');
@@ -327,6 +501,11 @@
     }
     if (rects){
       var reach = innerHeight * 0.6, last = entries.length - 1;
+      if (tip){
+        var from = rects[0].top + DOT_Y, to = rects[last].top + DOT_Y, at = Math.min(to, Math.max(from, reach));
+        tip.style.transform = 'translateY(' + (at - top0).toFixed(1) + 'px)';
+        tip.classList.toggle('on', reach > from + 4 && reach < to - 4);
+      }
       rects.forEach(function(r, i){
         var start = r.top + (i === 0 ? DOT_Y : 0), end = i === last ? r.top + DOT_Y : r.bottom;
         var f = reduce ? 1 : Math.min(1, Math.max(0, (reach - start) / (end - start)));
