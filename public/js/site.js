@@ -312,22 +312,25 @@
         dots.push({ x: x, y: y, col: col, full: a, a: a, key: '', e: 0, dx: 0, dy: 0, t: x * 1.7 + deep * 1.5 });
       }
     });
+    var SUMMIT = 4 + 8 * crest.indexOf(Math.min.apply(null, crest));
     var s = 1, ox = 0, oy = 0, born = 0, running = false, last = 0, P = null, rings = [];
     var size = function(){
       var w = ridge.clientWidth, h = ridge.clientHeight, r = Math.min(2, window.devicePixelRatio || 1);
       if (!w) return;
-      cv.width = w * r; cv.height = h * r; s = Math.max(w / W, h / H); ox = w - W * s; oy = h - H * s;
+      cv.width = w * r; cv.height = h * r; oy = 0; var full = hero.clientWidth, beside = w < full * .9;
+      // Beside the text: the summit at four fifths of the window, clear of the name. Under it (phone): the whole ridge.
+      s = beside ? h / H : Math.max(w / W, h / H);
+      ox = beside ? Math.max(w - W * s, Math.min(0, .8 * full - (full - w) - SUMMIT * s)) : w - W * s; oy = h - H * s;
       cx.setTransform(r * s, 0, 0, r * s, r * ox, r * oy);
-      // Beside the text the left side fades under it; on a phone the ridge is below the text, whole.
-      var beside = w < hero.clientWidth * .9;
-      dots.forEach(function(d){ var f = beside ? Math.min(1, .07 + Math.pow(Math.max(0, d.x - 130) / 235, 2)) : 1; d.a = d.full * f; d.key = d.col.join() + ',' + Math.max(.03, Math.round(d.a * 14) / 14).toFixed(2); });
-      names.forEach(function(n){ n.style.left = (ox + n.dataset.x * s + 14) + 'px'; n.style.top = Math.max(6, oy + Math.min.apply(null, crest) * s - 2) + 'px'; });
+      // Beside the text the left side fades under it.
+      dots.forEach(function(d){ var f = beside ? Math.min(1, .05 + Math.pow(Math.max(0, ((full - w + ox + d.x * s) / full - .47) / .22), 2)) : 1; d.a = d.full * f; d.key = d.col.join() + ',' + Math.max(.03, Math.round(d.a * 14) / 14).toFixed(2); });
+      names.forEach(function(n){ n.style.left = Math.min(ox + n.dataset.x * s + 14, w - n.offsetWidth - 8) + 'px'; n.style.top = Math.max(6, oy + Math.min.apply(null, crest) * s - 2) + 'px'; });
       wake();
     };
     var draw = function(now){
       var dt = Math.min(50, now - last), keep = Math.exp(-dt / 420), age = now - born, busy = age < 2400, i, d, k;
       last = now;
-      cx.clearRect(-ox / s, -oy / s, cv.width, cv.height);
+      cx.clearRect(-ox / s, -oy / s, ridge.clientWidth / s + 1, ridge.clientHeight / s + 1);
       var calm = {}, hot = [];
       rings = rings.filter(function(r){ return now - r.t < 1500; });
       for (i = 0; i < dots.length; i++){
