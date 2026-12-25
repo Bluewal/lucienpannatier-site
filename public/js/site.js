@@ -215,7 +215,7 @@
       }
     };
 
-    fetch(/\.pages\.dev$/.test(location.hostname) ? '/test/latest.json' : 'https://swisscyberwat.ch/data/latest.json', { cache: 'no-cache', credentials: 'omit', referrerPolicy: 'no-referrer' })
+    fetch('https://swisscyberwat.ch/data/latest.json', { cache: 'no-cache', credentials: 'omit', referrerPolicy: 'no-referrer' })
       .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function(data){
         var sum = data && data.summary, items = (data && Array.isArray(data.items)) ? data.items : [];
