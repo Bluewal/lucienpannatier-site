@@ -207,13 +207,19 @@
   @media(max-width:620px){.fields{grid-template-columns:1fr}}
   .field{position:relative;border:1px solid var(--border);border-radius:10px;padding:20px 20px 18px;box-shadow:var(--lift);
     background:var(--panel);transition:border-color .25s}
-  .field:hover{border-color:color-mix(in srgb,var(--c) 45%,transparent)}
-  .field h3{color:color-mix(in srgb,var(--c) 80%,var(--fg));font:500 13px/1.5 var(--mono)}
+  /* Its light: a soft glow from the top edge, in its colour; it comes up with the lamp, and grows under the pointer. */
+  .field::before{content:"";position:absolute;inset:0;border-radius:9px;pointer-events:none;background:radial-gradient(75% 90px at 22% 0,color-mix(in srgb,var(--c) 17%,transparent),transparent)}
+  .field::after{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent 2%,var(--c) 22%,transparent 72%);box-shadow:none;opacity:.85}
+  .field>*{position:relative}
+  .field::before,.field::after{transition:opacity .9s ease calc(var(--i)*130ms + 300ms)}
+  .js .reveal:not(.show) .field::before,.js .reveal:not(.show) .field::after{opacity:0}
+  .field:hover{border-color:color-mix(in srgb,var(--c) 50%,transparent)}
+  .field h3{color:var(--c);font:500 13px/1.5 var(--mono)}
   .field .say{color:var(--fg-strong);font:500 18px/1.4 var(--read);letter-spacing:-.01em;margin:8px 0 12px;text-wrap:balance}
-  .field .with{color:var(--fg-dim);font:14px/1.6 var(--read)}
-  .field h3::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);margin-right:9px;vertical-align:1px;box-shadow:0 0 10px color-mix(in srgb,var(--c) 45%,transparent)}
+  .field .with{color:color-mix(in srgb,var(--fg) 72%,var(--fg-dim));font:14px/1.6 var(--read)}
+  .field h3::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);margin-right:9px;vertical-align:1px;box-shadow:0 0 4px color-mix(in srgb,var(--c) 75%,transparent),0 0 15px color-mix(in srgb,var(--c) 50%,transparent)}
   .js .field h3::before{opacity:.2;box-shadow:none;transition:opacity .5s ease,box-shadow .5s ease;transition-delay:calc(var(--i)*130ms + 300ms)}
-  .js .show .field h3::before{opacity:1;box-shadow:0 0 10px color-mix(in srgb,var(--c) 45%,transparent)}
+  .js .show .field h3::before{opacity:1;box-shadow:0 0 4px color-mix(in srgb,var(--c) 75%,transparent),0 0 15px color-mix(in srgb,var(--c) 50%,transparent)}
   /* Credentials: a list to read, a hairline between two rows. */
   .creds{list-style:none}
   .creds li{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:2px 24px;align-items:baseline;padding:13px 0;border-top:1px solid var(--border)}
