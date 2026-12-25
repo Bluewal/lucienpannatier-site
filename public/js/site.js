@@ -5,10 +5,7 @@
   var idblock = document.getElementById('idblock');
   if (typed && idblock){
     var cmd = 'whoami';
-    var statusbar = idblock.querySelector('.statusbar');
-    if (statusbar) [].forEach.call(statusbar.children, function(svc, ix){ svc.style.setProperty('--i', ix); });
-    var boot = function(){ if (statusbar) statusbar.classList.add('boot'); };
-    var show = function(){ idblock.classList.add('show'); if (reduce) boot(); else setTimeout(boot, 450); };
+    var show = function(){ idblock.classList.add('show'); };
     if (reduce){ typed.textContent = cmd; show(); }
     else {
       var i = 0;
@@ -41,20 +38,24 @@
 
   var clock = document.getElementById('clock');
   var now = document.getElementById('now');
+  var line = document.getElementById('day');  // the day going by, under the title bar
   if (clock){
     var fmt = null, slot = null;
-    try { fmt = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',weekday:'short',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}); } catch(e){}
+    try { fmt = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',weekday:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}); } catch(e){}
     var WD = { Sun:0, Mon:1, Tue:2, Wed:3, Thu:4, Fri:5, Sat:6 };
     var tick = function(){
       var d = new Date(), p = {};
       if (fmt) fmt.formatToParts(d).forEach(function(x){ p[x.type] = x.value; });
-      else p = { weekday: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()], day: d.getDate(), hour: ('0'+d.getHours()).slice(-2), minute: ('0'+d.getMinutes()).slice(-2), second: ('0'+d.getSeconds()).slice(-2) };
-      clock.textContent = p.hour + ':' + p.minute + ':' + p.second;
+      else p = { weekday: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()], day: d.getDate(), hour: ('0'+d.getHours()).slice(-2), minute: ('0'+d.getMinutes()).slice(-2) };
+      var m = (+p.hour) * 60 + (+p.minute);
+      clock.textContent = p.hour + ':' + p.minute;
+      if (line) line.style.setProperty('--now', (m / 1440).toFixed(4));
       if (!now) return;
-      var s = slotOf(WD[p.weekday], +p.day, (+p.hour) * 60 + (+p.minute));
+      var s = slotOf(WD[p.weekday], +p.day, m);
       if (s !== slot){ slot = s; now.textContent = NOW[s][Math.floor(Math.random() * NOW[s].length)]; }
     };
-    tick(); setInterval(tick, 1000);
+    if (reduce) tick(); else setTimeout(tick, 250);  // the line runs up to now once the page is drawn
+    setInterval(tick, 5000);
   }
 
   // Swiss Cyber Watch section, fed by swisscyberwat.ch/data/latest.json: the last 7 days, as the dashboard
@@ -66,7 +67,7 @@
   var live = document.getElementById('watchLive');
   if (live && window.fetch){
     var NS = 'http://www.w3.org/2000/svg', DAY = 86400000;
-    var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var REDUCED = reduce;
     var LABEL = { incident: 'incident', law: 'law', advisory: 'advisory', policy: 'policy' };
     var CLS = { incident: 'crit', law: 'info', advisory: 'warn', policy: 'info' };
     var ago = function(iso){
@@ -229,9 +230,9 @@
         document.getElementById('wIncidents').textContent = num(counts.incidents);
         document.getElementById('wStories').textContent = num(counts.stories);
         document.getElementById('wRansom').textContent = num(week ? week.ransomware : sum.ransomware_30d);
-        document.getElementById('wIncSub').textContent = 'reported · ' + span;
-        document.getElementById('wStoriesSub').textContent = 'swiss-related · ' + span;
-        document.getElementById('wRansomSub').textContent = 'leak-site claims · ' + span;
+        document.getElementById('wIncSub').textContent = 'new in ' + span;
+        document.getElementById('wStoriesSub').textContent = 'in the press, ' + span;
+        document.getElementById('wRansomSub').textContent = 'claims in ' + span;
         if (week && Array.isArray(week.daily)){
           spark(document.getElementById('wIncSpark'), week.daily.map(function(d){ return +d.incidents || 0; }), 'incidents first reported, per day');
           spark(document.getElementById('wRwSpark'), week.daily.map(function(d){ return +d.ransomware || 0; }), 'ransomware claims, per day');
@@ -249,20 +250,28 @@
         var list = document.getElementById('watchList');
         var rows = week && Array.isArray(week.incidents) && week.incidents.length ? week.incidents : null;
         if (rows){
-          rows.slice(0, 3).forEach(function(it){
+          // By the day first reported ('since' when the press wrote about it again later), not by the latest article.
+          var start = function(it){ return Date.parse(it.since || it.newest) || 0; };
+          rows.filter(Boolean).sort(function(a, b){ return start(b) - start(a); }).slice(0, 3).forEach(function(it){
             if (!it || typeof it.title !== 'string' || !/^https?:\/\//i.test(it.link || '')) return;
-            var li = el('li', 'inc');
-            if (Date.now() - Date.parse(it.newest) < DAY) li.classList.add('fresh');
+            // As on the dashboard: who and where first, then the headline. Lit: first reported in the last 24 hours.
+            var fresh = Date.now() - start(it) < DAY;
+            var li = el('li', fresh ? 'inc fresh' : 'inc');
+            if (fresh) document.querySelector('.wstat.crit').classList.add('lit');
             li.appendChild(el('span', 'dot'));
             var body = el('span', 'watch-body');
+            if (it.org || it.place){
+              var who = el('span', 'watch-who');
+              if (typeof it.org === 'string' && it.org) who.appendChild(el('span', 'org', it.org));
+              who.appendChild(document.createTextNode(String(it.place || '')));
+              body.appendChild(who);
+            }
             var head = el('span', 'watch-title');
-            if (it.since) head.appendChild(el('span', 'since', 'since ' + day(it.since)));
             var a = el('a', null, it.title); a.href = it.link; a.target = '_blank'; a.rel = 'noopener noreferrer';
             head.appendChild(a);
             var meta = el('span', 'watch-meta');
-            if (typeof it.org === 'string' && it.org) meta.appendChild(el('span', 'org', it.org));
-            var bits = [it.place || '', (+it.sources > 1) ? it.sources + ' sources' : String(it.source_name || ''), ago(it.newest)].filter(Boolean);
-            meta.appendChild(document.createTextNode(bits.join(' · ')));
+            var bits = [fresh ? ago(new Date(start(it)).toISOString()) : day(it.since || it.newest), (+it.sources > 1) ? it.sources + ' sources' : String(it.source_name || '')].filter(Boolean);
+            meta.textContent = bits.join(' · ');
             body.appendChild(head); body.appendChild(meta); li.appendChild(body); list.appendChild(li);
           });
         } else {
@@ -289,7 +298,7 @@
   var reveals = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window){
     var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('show'); en.target.querySelectorAll('.chip, .card, .album').forEach(function(k,ix){ k.style.transitionDelay = Math.min(ix*55,500) + 'ms'; }); io.unobserve(en.target); } });
+      entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('show'); en.target.querySelectorAll('.card, .album').forEach(function(k,ix){ k.style.transitionDelay = Math.min(ix*55,500) + 'ms'; }); io.unobserve(en.target); } });
     }, { threshold: .12 });
     reveals.forEach(function(el){ io.observe(el); });
   } else {

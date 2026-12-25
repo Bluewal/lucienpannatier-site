@@ -13,7 +13,7 @@ const canonical = new URL(Astro.url.pathname, site).href;
 const year = new Date().getFullYear();
 // content hash in the script URL: the CSS is inlined in every page, so a cached older site.js must never pair with newer CSS
 const siteJs = '/js/site.js?v=' + createHash('sha256').update(readFileSync('public/js/site.js')).digest('hex').slice(0, 10);
-const navItems = ['about', 'skills', 'career', 'credentials', 'projects', 'watch', 'photography', 'contact'];
+const navItems = ['about', 'skills', 'career', 'credentials', 'watch', 'projects', 'photography', 'contact'];
 const onAlbum = Astro.url.pathname.startsWith('/albums/');
 const personSchema = {
   "@context": "https://schema.org",
@@ -24,7 +24,7 @@ const personSchema = {
   "url": "https://lucienpannatier.ch",
   "address": { "@type": "PostalAddress", "addressRegion": "Valais", "addressCountry": "CH" },
   "knowsAbout": ["Blue Team", "Information Security", "Microsoft 365", "Systems Administration", "Data Governance"],
-  "sameAs": ["https://infosec.exchange/@Bluewall", "https://github.com/Bluewal", "https://x.com/Bluewall"]
+  "sameAs": ["https://infosec.exchange/@Bluewall", "https://github.com/Bluewal", "https://x.com/Bluewall", "https://www.linkedin.com/in/lucien-pannatier-10887a35/"]
 };
 ---
 <!DOCTYPE html>
