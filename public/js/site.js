@@ -429,8 +429,11 @@
     };
     var read = function(){
       if (!seen || held >= 0) return;
-      var line = innerHeight * .42, best = 0, dist = 1e9;
-      rows.forEach(function(r, i){ var b = r.getBoundingClientRect(), d = Math.abs((b.top + b.bottom) / 2 - line); if (d < dist){ dist = d; best = i; } });
+      // The line being read: high in the window when the list arrives, so the first field keeps its light until it has
+      // been read, then lower as the list goes by, so the last one gets its turn. On a phone the rows are tall: it stays put.
+      var all = does.getBoundingClientRect(), best = 0, line = innerHeight * .42;
+      if (led.clientWidth) { var high = Math.min(180, innerHeight * .2); line = high + (innerHeight * .42 - high) * Math.max(0, Math.min(1, (high - all.top) / all.height)); }
+      rows.forEach(function(r, i){ if (r.getBoundingClientRect().top <= line) best = i; });
       pick(best);
     };
     var wait = false, soon = function(){ if (wait) return; wait = true; requestAnimationFrame(function(){ wait = false; read(); }); };
