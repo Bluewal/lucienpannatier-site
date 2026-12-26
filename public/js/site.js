@@ -452,7 +452,7 @@
     var cutTo = function(img, mask){ img.style.webkitMaskImage = img.style.maskImage = mask; };
     var shapes = function(){
       cutTo(lamps, cutOut(function(d){ return d.lamp ? FORCE * d.f : 0; }));
-      cutTo(wave, 'radial-gradient(closest-side,transparent 72%,#000 86%,transparent),' + cutOut(function(d){ return d.star ? 0 : FORCE * .85 * d.f; }));
+      cutTo(wave, cutOut(function(d){ return d.star ? 0 : FORCE * .85 * d.f; }) + ',radial-gradient(closest-side,transparent 72%,#000 86%,transparent)');  // in this order: Safari leaves what a smaller mask on top does not cover
     };
     var shine = function(){
       if (!HDR.matches || !cv.width) return;
@@ -479,7 +479,7 @@
       if (wave){
         var w0 = rings[rings.length - 1], old = w0 ? now - w0.t : 0;
         wave.style.opacity = w0 ? 1 - old / 1500 : 0;
-        if (w0){ var R = (old * .42 + 30) * s; wave.style.webkitMaskSize = wave.style.maskSize = 2 * R + 'px ' + 2 * R + 'px,100% 100%'; wave.style.webkitMaskPosition = wave.style.maskPosition = (ox + w0.x * s - R) + 'px ' + (oy + w0.y * s - R) + 'px,0 0'; }
+        if (w0){ var R = (old * .42 + 30) * s; wave.style.webkitMaskSize = wave.style.maskSize = '100% 100%,' + 2 * R + 'px ' + 2 * R + 'px'; wave.style.webkitMaskPosition = wave.style.maskPosition = '0 0,' + (ox + w0.x * s - R) + 'px ' + (oy + w0.y * s - R) + 'px'; }
       }
       for (i = 0; i < dots.length; i++){
         d = dots[i];
