@@ -36,11 +36,14 @@
     return (wd === 2 && day >= 8 && day <= 14) ? 'D' : 'B'; // second Tuesday of the month: Patch Tuesday
   };
 
+  // The hour can be played with: the line of the day is a slider, and the ridge's light follows it (relight, set below).
+  var relight = function(){}, lamp = [255, 196, 120], onLamp = function(){}, hour = null;  // minutes since midnight while someone holds it, else null: now
+
   var clock = document.getElementById('clock');
   var now = document.getElementById('now');
   var line = document.getElementById('day');  // the day going by, under the title bar
   if (clock){
-    var fmt = null, slot = null;
+    var fmt = null, slot = null, real = 0, back;
     try { fmt = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',weekday:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}); } catch(e){}
     var WD = { Sun:0, Mon:1, Tue:2, Wed:3, Thu:4, Fri:5, Sat:6 };
     var tick = function(){
@@ -48,14 +51,58 @@
       if (fmt) fmt.formatToParts(d).forEach(function(x){ p[x.type] = x.value; });
       else p = { weekday: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()], day: d.getDate(), hour: ('0'+d.getHours()).slice(-2), minute: ('0'+d.getMinutes()).slice(-2) };
       var m = (+p.hour) * 60 + (+p.minute);
+      real = m; if (hour !== null) return;
       clock.textContent = p.hour + ':' + p.minute;
       if (line) line.style.setProperty('--now', (m / 1440).toFixed(4));
       if (!now) return;
       var s = slotOf(WD[p.weekday], +p.day, m);
       if (s !== slot){ slot = s; now.textContent = NOW[s][Math.floor(Math.random() * NOW[s].length)]; }
     };
-    if (reduce) tick(); else setTimeout(tick, 250);  // the line runs up to now once the page is drawn
     setInterval(tick, 5000);
+
+    if (line) (function(){
+      var grip = document.createElement('input'), glide = 0;
+      grip.type = 'range'; grip.min = 0; grip.max = 1439; grip.className = 'grip';
+      grip.setAttribute('aria-label', 'Hour of the day, to see its light on the mountain');
+      grip.title = 'Slide to see the light of another hour';
+      var at = function(m){ return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + Math.floor(m % 60)).slice(-2); };
+      var put = function(m){
+        hour = m; clock.textContent = at(m); grip.setAttribute('aria-valuetext', at(m));
+        line.style.setProperty('--now', (m / 1440).toFixed(4));
+        relight(Date.now() + (m - real) * 60000);
+      };
+      var home = function(){ hour = null; line.classList.remove('held'); grip.value = real; grip.setAttribute('aria-valuetext', at(real)); tick(); relight(Date.now()); };
+      // Let go, the day comes back to now by itself.
+      var leave = function(){
+        clearTimeout(back); if (hour === null) return;
+        back = setTimeout(function(){
+          var from = hour, t0 = performance.now();
+          if (reduce) return home();
+          glide = requestAnimationFrame(function step(t){
+            var k = Math.min(1, Math.max(0, (t - t0) / 1400)), e = k * k * (3 - 2 * k);
+            if (k === 1) return home();
+            put(from + (real - from) * e); grip.value = hour; glide = requestAnimationFrame(step);
+          });
+        }, 4000);
+      };
+      grip.addEventListener('input', function(){ clearTimeout(back); hint.classList.remove('on'); cancelAnimationFrame(glide); line.classList.add('held'); put(+grip.value); leave(); });
+      grip.addEventListener('change', leave);
+      setInterval(function(){ if (hour === null) grip.value = real; }, 5000);
+      tick(); grip.value = real; grip.setAttribute('aria-valuetext', at(real));
+      line.after(grip);
+      // How one finds out: the page opens on the day going by, from midnight to now, with its light; then a word, until used.
+      var hint = document.createElement('span');
+      hint.className = 'hint'; hint.setAttribute('aria-hidden', 'true'); hint.textContent = 'slide the day';
+      line.parentNode.insertBefore(hint, line.parentNode.querySelector('.clock'));
+      if (reduce){ hint.classList.add('on'); return; }
+      line.classList.add('held'); hour = 0;
+      var t0 = performance.now() + 300;
+      glide = requestAnimationFrame(function run(t){
+        var k = Math.min(1, Math.max(0, (t - t0) / 3200)), e = k * k * (3 - 2 * k);
+        if (k === 1){ home(); hint.classList.add('on'); return; }
+        put(real * e); grip.value = hour; glide = requestAnimationFrame(run);
+      });
+    })();
   }
 
   // Swiss Cyber Watch section, fed by swisscyberwat.ch/data/latest.json: the last 7 days, as the dashboard
@@ -305,15 +352,61 @@
       for (var y = 4; y < H; y += 8){
         var deep = y - top, x = 4 + c * 8;
         if (deep < 0) continue;
-        // Evening light on the high parts near the crest, blue rock below.
-        var high = Math.min(1, Math.max(0, (178 - top) / 110)), warm = high * Math.max(0, 1 - deep / (20 + 66 * high));
-        var a = (warm > .1 ? Math.min(1, .42 + .75 * warm) : Math.max(.16, .66 - deep / 230));
-        var m = Math.min(1, warm * 1.7), col = [58 + 197 * m, 90 + 64 * m, 156 - 66 * m].map(function(v){ return Math.round(v / 12) * 12; });
-        dots.push({ x: x, y: y, col: col, full: a, a: a, key: '', e: 0, dx: 0, dy: 0, t: x * 1.7 + deep * 1.5 });
+        dots.push({ x: x, y: y, deep: deep, high: Math.min(1, Math.max(0, (178 - top) / 110)), key: '', e: 0, dx: 0, dy: 0, t: x * 1.7 + deep * 1.5 });
       }
     });
+    // At night: stars over the ridge, and windows lit at its foot. The same dots, always at the same places.
+    var seed = 4478, dice = function(){ seed = (seed * 48271) % 2147483647; return seed / 2147483647; };
+    crest.forEach(function(top, c){
+      for (var y = 4; y < H; y += 8){
+        var x = 4 + c * 8, luck = dice();
+        if (y < top - 14 && luck < .035) dots.push({ x: x + luck * 90 - 1, y: y, star: .35 + luck * 16, r: 1 + luck * 18, e: 0, dx: 0, dy: 0, t: 1500 + luck * 9000 });
+      }
+    });
+    dots.forEach(function(d){
+      var luck = dice(), off = Math.abs(d.x - 500) / 150;
+      d.lamp = !d.star && d.y > 196 && luck < .24 * (1 - off * off) * (d.y - 180) / 76;
+    });
+    // The light of the hour: how high the sun stands over Zermatt right now, in degrees, the season included.
+    var sunAt = function(ms){
+      var rad = Math.PI / 180, n = ms / 86400000 - 10957.5, g = (357.53 + .9856 * n) * rad;  // days since 1 January 2000, noon
+      var l = (280.46 + .98565 * n + 1.915 * Math.sin(g) + .02 * Math.sin(2 * g)) * rad, tilt = 23.44 * rad;
+      var decl = Math.asin(Math.sin(tilt) * Math.sin(l)), ra = Math.atan2(Math.cos(tilt) * Math.sin(l), Math.cos(l));
+      var turn = (280.46 + 360.98565 * n + 7.66) * rad - ra, lat = 45.98 * rad;
+      return Math.asin(Math.sin(lat) * Math.sin(decl) + Math.cos(lat) * Math.cos(decl) * Math.cos(turn)) / rad;
+    };
+    // Height of the sun; the colour it gives; how far down it reaches; how strong; how much of it shines on an HDR screen.
+    var SKY = [[-10, 172, 200, 250, 1, .62, .4], [-5, 196, 122, 178, .6, .7, .4], [-1, 255, 104, 92, .6, 1, .85], [3, 255, 154, 90, 1, 1, 1], [10, 255, 206, 142, 1.6, 1, .7], [25, 255, 240, 220, 2.2, .95, .45]];
+    var LAMP = [255, 196, 120], sky, light = function(ms){
+      var h = Math.round(Math.max(-10, Math.min(25, sunAt(ms || Date.now()))) * 2) / 2, i = 1;
+      if (sky && sky[0] === h) return false;
+      while (h > SKY[i][0]) i++;
+      var a = SKY[i - 1], b = SKY[i], k = (h - a[0]) / (b[0] - a[0]);
+      sky = a.map(function(v, j){ return v + (b[j] - v) * k; });
+      var night = Math.min(1, Math.max(0, (1 - h) / 7));
+      dots.forEach(function(d){
+        d.glow = d.lamp ? night : 0;
+        if (d.star){ d.sun = d.star * Math.max(0, night * 2 - 1); d.full = Math.min(1, d.sun); d.col = [214, 226, 255]; return; }
+        var warm = d.high * Math.max(0, 1 - d.deep / ((20 + 66 * d.high) * sky[4])) * sky[5], m = Math.min(1, warm * 1.7);
+        d.sun = m; d.full = warm > .1 ? Math.min(1, .42 + .75 * warm) : Math.max(.16, .66 - d.deep / 230);
+        d.col = [58, 90, 156].map(function(v, j){ return Math.round((v + (sky[j + 1] - v) * m) / 12) * 12; });
+        if (d.glow){ d.full += (1 - d.full) * night; d.col = d.col.map(function(v, j){ return Math.round((v + (LAMP[j] - v) * night) / 6) * 6; }); }
+      });
+      hero.style.setProperty('--sun', sky.slice(1, 4).map(Math.round).join());
+      hero.style.setProperty('--night', night.toFixed(2)); dark = night;
+      // The page further down is lit by the sun too, and by the lamps once it has set.
+      // The skills and the credentials are lit by the sun too, and by the lamps once it has set: when the hour rests, not
+      // at each step of a slide.
+      clearTimeout(late); late = setTimeout(function(){
+        lamp = sky.slice(1, 4).map(function(v, j){ return Math.round(v + (LAMP[j] - v) * night); }); onLamp();
+        ['skills', 'credentials'].forEach(function(id){ var e = document.getElementById(id); if (e) e.style.setProperty('--lamp', lamp.join()); });
+        if (sun) shine();
+      }, hour === null ? 0 : 160);
+      return true;
+    };
+    light();
     var SUMMIT = 4 + 8 * crest.indexOf(Math.min.apply(null, crest));
-    var s = 1, ox = 0, oy = 0, born = 0, running = false, last = 0, P = null, rings = [];
+    var wide = 1, tall = 1, dark = 0, late = 0, ask = 0, s = 1, ox = 0, oy = 0, born = 0, running = false, last = 0, P = null, rings = [];
     var size = function(){
       var w = ridge.clientWidth, h = ridge.clientHeight, r = Math.min(2, window.devicePixelRatio || 1);
       if (!w) return;
@@ -323,19 +416,66 @@
       ox = beside ? Math.max(w - W * s, Math.min(0, .8 * full - (full - w) - SUMMIT * s)) : w - W * s; oy = h - H * s;
       cx.setTransform(r * s, 0, 0, r * s, r * ox, r * oy);
       // Beside the text the left side fades under it.
-      dots.forEach(function(d){ var f = beside ? Math.min(1, .05 + Math.pow(Math.max(0, ((full - w + ox + d.x * s) / full - .47) / .22), 2)) : 1; d.a = d.full * f; d.key = d.col.join() + ',' + Math.max(.03, Math.round(d.a * 14) / 14).toFixed(2); });
+      dots.forEach(function(d){ d.f = beside ? Math.min(1, .05 + Math.pow(Math.max(0, ((full - w + ox + d.x * s) / full - .47) / .22), 2)) : 1; });
       names.forEach(function(n){ n.style.left = Math.min(ox + n.dataset.x * s + 14, w - n.offsetWidth - 8) + 'px'; n.style.top = Math.max(6, oy + Math.min.apply(null, crest) * s - 2) + 'px'; });
+      wide = w; tall = h; tint(); if (lamps) shapes(); shine();
+    };
+    // The colours of the hour, on dots that stay where they are: all that is done while the day is slid.
+    var tint = function(){
+      dots.forEach(function(d){ d.a = d.full * d.f; d.key = d.col.join() + ',' + Math.max(.03, Math.round(d.a * 14) / 14).toFixed(2); });
+      if (sun){
+        sun.style.objectPosition = wave.style.objectPosition = ((sky[0] + 10) / 35 * 100).toFixed(1) + '% 0';
+        if (up){ sun.style.opacity = Math.min(1, sky[6] / cutAt).toFixed(2); lamps.style.opacity = dark.toFixed(2); }
+      }
       wake();
+    };
+    // On a screen that shows brighter than white (HDR), the lit dots shine for real, once the ridge is drawn, and a tap sends
+    // that light across the mountain. The page's own colours stop at white, a picture does not: a small one, the colours of
+    // SKY from left to right at 1000 nits, is laid over the dots, cut to their shape and faint enough (FORCE) not to dazzle.
+    // Any other screen downloads nothing and changes nothing.
+    var HDR = window.matchMedia('(dynamic-range: high)'), FORCE = .5, sun = null, wave = null, lamps = null, soon = 0, cutAt = 1, up = false;
+    var cutOut = function(alpha){
+      var c = document.createElement('canvas'), m = c.getContext('2d'), r = cv.width / wide;
+      c.width = cv.width; c.height = cv.height; m.setTransform(r * s, 0, 0, r * s, r * ox, r * oy);
+      dots.forEach(function(d){ var a = d.full ? alpha(d) : 0; if (a < .02) return; m.fillStyle = 'rgba(0,0,0,' + a.toFixed(3) + ')'; m.beginPath(); m.arc(d.x, d.y, d.r || 2.2, 0, 6.284); m.fill(); });
+      return 'url(' + c.toDataURL() + ')';
+    };
+    // The shapes that no hour changes: the windows, and all the dots for a tap.
+    var cutTo = function(img, mask){ img.style.webkitMaskImage = img.style.maskImage = mask; };
+    var shapes = function(){
+      cutTo(lamps, cutOut(function(d){ return d.lamp ? FORCE * d.f : 0; }));
+      cutTo(wave, 'radial-gradient(closest-side,transparent 72%,#000 86%,transparent),' + cutOut(function(d){ return d.star ? 0 : FORCE * .85 * d.f; }));
+    };
+    var shine = function(){
+      if (!HDR.matches || !cv.width) return;
+      var wait = reduce ? 0 : born + 3400 - performance.now();  // not while the day runs past
+      if (wait > 0){ clearTimeout(soon); soon = setTimeout(shine, wait + 20); return; }
+      if (!sun){
+        var layer = function(cls){ var i = new Image(); i.alt = ''; i.className = 'hdr ' + cls; i.src = '/hdr-sky.avif'; cv.after(i); return i; };
+        sun = layer('sun'); lamps = layer('sun'); wave = layer('wave');
+        lamps.style.objectPosition = '46% 0';  // the warm of a lamp, whatever the hour
+        setTimeout(function(){ up = true; tint(); }, 60);
+        setTimeout(function(){ sun.classList.add('set'); lamps.classList.add('set'); }, 2000);
+        shapes();
+      }
+      cutAt = sky[6];
+      cutTo(sun, cutOut(function(d){ return d.glow ? 0 : FORCE * sky[6] * d.sun * d.sun * d.f; }));
+      tint();
     };
     var draw = function(now){
       var dt = Math.min(50, now - last), keep = Math.exp(-dt / 420), age = now - born, busy = age < 2400, i, d, k;
       last = now;
-      cx.clearRect(-ox / s, -oy / s, ridge.clientWidth / s + 1, ridge.clientHeight / s + 1);
+      cx.clearRect(-ox / s, -oy / s, wide / s + 1, tall / s + 1);
       var calm = {}, hot = [];
       rings = rings.filter(function(r){ return now - r.t < 1500; });
+      if (wave){
+        var w0 = rings[rings.length - 1], old = w0 ? now - w0.t : 0;
+        wave.style.opacity = w0 ? 1 - old / 1500 : 0;
+        if (w0){ var R = (old * .42 + 30) * s; wave.style.webkitMaskSize = wave.style.maskSize = 2 * R + 'px ' + 2 * R + 'px,100% 100%'; wave.style.webkitMaskPosition = wave.style.maskPosition = (ox + w0.x * s - R) + 'px ' + (oy + w0.y * s - R) + 'px,0 0'; }
+      }
       for (i = 0; i < dots.length; i++){
         d = dots[i];
-        if (!reduce && age < d.t) continue;
+        if (!d.full || (!reduce && age < d.t)) continue;
         if (!reduce && !d.up){ d.up = true; d.e = .9; }
         d.e *= keep; var tx = 0, ty = 0;
         if (P){
@@ -346,19 +486,20 @@
           var g = (now - rings[k].t) * .42, bx = d.x - rings[k].x, by = d.y - rings[k].y, o = Math.abs(Math.sqrt(bx * bx + by * by) - g);
           if (o < 26) d.e = Math.max(d.e, (1 - o / 26) * (1 - (now - rings[k].t) / 1500));
         }
+        if (sun && (d.sun >= .3 || d.glow)) tx = ty = 0;  // it swells but stays under its light
         d.dx += (tx - d.dx) * .2; d.dy += (ty - d.dy) * .2;
         if (d.e > .03 || Math.abs(d.dx) + Math.abs(d.dy) > .15) hot.push(d); else { d.e = d.dx = d.dy = 0; (calm[d.key] || (calm[d.key] = [])).push(d); }
       }
       for (k in calm){
         cx.fillStyle = 'rgba(' + k + ')'; cx.beginPath();
-        for (i = 0; i < calm[k].length; i++){ d = calm[k][i]; cx.moveTo(d.x + 2.2, d.y); cx.arc(d.x, d.y, 2.2, 0, 6.284); }
+        for (i = 0; i < calm[k].length; i++){ d = calm[k][i]; cx.moveTo(d.x + (d.r || 2.2), d.y); cx.arc(d.x, d.y, d.r || 2.2, 0, 6.284); }
         cx.fill();
       }
       for (i = 0; i < hot.length; i++){
         // Towards white gold on the summits, towards ice blue on the rock.
-        d = hot[i]; var e = Math.min(1, d.e), w = d.col[0] > 130, c = d.col, to = w ? [255, 236, 208] : [150, 205, 255];
+        d = hot[i]; var e = Math.min(1, d.e), w = d.sun > .4 || d.glow, c = d.col, to = w ? [255, 236, 208] : [150, 205, 255];
         cx.fillStyle = 'rgba(' + Math.round(c[0] + (to[0] - c[0]) * e) + ',' + Math.round(c[1] + (to[1] - c[1]) * e) + ',' + Math.round(c[2] + (to[2] - c[2]) * e) + ',' + (d.a + (d.a / d.full - d.a) * e * .9).toFixed(2) + ')';
-        cx.beginPath(); cx.arc(d.x + d.dx, d.y + d.dy, 2.2 + 1.5 * e, 0, 6.284); cx.fill();
+        cx.beginPath(); cx.arc(d.x + d.dx, d.y + d.dy, (d.r || 2.2) + 1.5 * e, 0, 6.284); cx.fill();
       }
       if (hot.length || busy || rings.length) requestAnimationFrame(draw); else running = false;
     };
@@ -367,12 +508,15 @@
     var name = function(q){ names.forEach(function(n){ n.classList.toggle('on', !!q && Math.abs(q.x - n.dataset.x) < 110 && q.y > -10); }); };
     born = reduce ? -9999 : performance.now() + 300;
     size();
+    relight = function(ms){ cancelAnimationFrame(ask); ask = requestAnimationFrame(function(){ if (light(ms)) tint(); }); };
+    setInterval(function(){ if (hour === null) relight(); }, 60000);
     if (window.ResizeObserver) new ResizeObserver(size).observe(ridge);
     if (reduce) return;
     hero.addEventListener('pointermove', function(ev){ if (ev.pointerType === 'touch') return; P = at(ev); if (P.x < -84){ P = null; name(null); return; } name(P); wake(); }, { passive: true });
     hero.addEventListener('pointerleave', function(){ P = null; name(null); });
     var tapped;
     hero.addEventListener('click', function(ev){
+      if (ev.target.className === 'grip') return;
       var q = at(ev); if (q.x < 0 || q.y < 0) return;
       rings.push({ x: q.x, y: q.y, t: performance.now() }); wake(); name(q);
       clearTimeout(tapped); tapped = setTimeout(function(){ if (!P) name(null); }, 2200);
@@ -409,8 +553,9 @@
         }
         c.fill();
         hot.forEach(function(d){
-          var e = d[2], g = 214 - 74 * d[4], b = 150 - 64 * d[4];
-          c.fillStyle = 'rgb(' + Math.round(38 + 217 * e) + ',' + Math.round(54 + (g - 54) * e) + ',' + Math.round(94 + (b - 94) * e + 60 * d[3]) + ')';
+          // The light of the hour, paler at the top of the panel.
+          var e = d[2], pale = .5 * (1 - d[4]), to = lamp.map(function(v){ return v + (255 - v) * pale; });
+          c.fillStyle = 'rgb(' + Math.round(38 + (to[0] - 38) * e) + ',' + Math.round(54 + (to[1] - 54) * e) + ',' + Math.round(94 + (to[2] - 94) * e) + ')';
           c.beginPath(); c.arc(d[0], d[1], u * (.2 + .2 * e), 0, 6.284); c.fill();
         });
         if (moving) requestAnimationFrame(p.draw); else p.run = false;
@@ -420,29 +565,26 @@
       return p;
     };
     var big = panel(led, -1), small = rows.map(function(r){ return panel(r.querySelector('.led-s'), -1); });
-    var now = -1, held = -1, seen = false;
+    onLamp = function(){ big.again(); small.forEach(function(p){ p.again(); }); };
+    var now = -1, seen = false, tools = document.querySelector('.tools');  // the tools have their sign too, the last
     var pick = function(k){
       if (k === now) return; now = k;
       rows.forEach(function(r, i){ r.classList.toggle('on', i === k); });
-      does.classList.add('lit');
       big.show(k);
     };
     var read = function(){
-      if (!seen || held >= 0) return;
+      if (!seen) return;
       // The line being read: high in the window when the list arrives, so the first field keeps its light until it has
       // been read, then lower as the list goes by, so the last one gets its turn. On a phone the rows are tall: it stays put.
       var all = does.getBoundingClientRect(), best = 0, line = innerHeight * .42;
       if (led.clientWidth) { var high = Math.min(180, innerHeight * .2); line = high + (innerHeight * .42 - high) * Math.max(0, Math.min(1, (high - all.top) / all.height)); }
-      rows.forEach(function(r, i){ if (r.getBoundingClientRect().top <= line) best = i; });
+      rows.concat(tools || []).forEach(function(r, i){ if (r.getBoundingClientRect().top <= line) best = i; });
       pick(best);
+      if (rows[best]){ var at = rows[best].getBoundingClientRect(); rows[best].style.setProperty('--seen', Math.max(0, Math.min(1, (line - at.top) / at.height)).toFixed(3)); }
     };
     var wait = false, soon = function(){ if (wait) return; wait = true; requestAnimationFrame(function(){ wait = false; read(); }); };
-    rows.forEach(function(r, i){
-      r.addEventListener('pointerenter', function(e){ if (e.pointerType === 'touch') return; held = i; pick(i); });
-      r.addEventListener('pointerleave', function(){ held = -1; });
-    });
     if ('IntersectionObserver' in window){
-      new IntersectionObserver(function(es){ seen = es[es.length - 1].isIntersecting; if (seen){ addEventListener('scroll', soon, { passive: true }); soon(); } else removeEventListener('scroll', soon); }).observe(does);
+      new IntersectionObserver(function(es){ seen = es[es.length - 1].isIntersecting; if (seen){ addEventListener('scroll', soon, { passive: true }); soon(); } else removeEventListener('scroll', soon); }).observe(does.parentNode);
       var come = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ var i = rows.indexOf(e.target.parentNode); small[i].show(i); come.unobserve(e.target); } }); }, { rootMargin: '0px 0px -12% 0px' });
       small.forEach(function(s){ come.observe(s.cv); });
     } else { pick(0); small.forEach(function(s, i){ s.show(i); }); }
