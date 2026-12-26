@@ -1,0 +1,1393 @@
+{
+ "daily": [
+  {
+   "day": "2026-09-28",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-09-29",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-09-30",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-01",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-02",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-03",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-04",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-05",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-06",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-07",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-08",
+   "incident": 1,
+   "other": 0
+  },
+  {
+   "day": "2026-10-09",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-10",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-11",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-12",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-13",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-14",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-15",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-16",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-17",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-18",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-19",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-20",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-21",
+   "incident": 0,
+   "other": 1
+  },
+  {
+   "day": "2026-10-22",
+   "incident": 0,
+   "other": 1
+  },
+  {
+   "day": "2026-10-23",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-24",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-25",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-26",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-27",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-28",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-29",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-30",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-10-31",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-01",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-02",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-03",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-04",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-05",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-06",
+   "incident": 0,
+   "other": 1
+  },
+  {
+   "day": "2026-11-07",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-08",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-09",
+   "incident": 0,
+   "other": 1
+  },
+  {
+   "day": "2026-11-10",
+   "incident": 0,
+   "other": 2
+  },
+  {
+   "day": "2026-11-11",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-12",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-13",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-14",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-15",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-16",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-17",
+   "incident": 0,
+   "other": 1
+  },
+  {
+   "day": "2026-11-18",
+   "incident": 0,
+   "other": 1
+  },
+  {
+   "day": "2026-11-19",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-20",
+   "incident": 0,
+   "other": 1
+  },
+  {
+   "day": "2026-11-21",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-22",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-23",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-24",
+   "incident": 0,
+   "other": 1
+  },
+  {
+   "day": "2026-11-25",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-26",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-27",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-28",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-29",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-11-30",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-12-01",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-12-02",
+   "incident": 0,
+   "other": 1
+  },
+  {
+   "day": "2026-12-03",
+   "incident": 0,
+   "other": 1
+  },
+  {
+   "day": "2026-12-04",
+   "incident": 0,
+   "other": 1
+  },
+  {
+   "day": "2026-12-05",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-12-06",
+   "incident": 0,
+   "other": 1
+  },
+  {
+   "day": "2026-12-07",
+   "incident": 2,
+   "other": 0
+  },
+  {
+   "day": "2026-12-08",
+   "incident": 0,
+   "other": 1
+  },
+  {
+   "day": "2026-12-09",
+   "incident": 3,
+   "other": 1
+  },
+  {
+   "day": "2026-12-10",
+   "incident": 1,
+   "other": 2
+  },
+  {
+   "day": "2026-12-11",
+   "incident": 3,
+   "other": 5
+  },
+  {
+   "day": "2026-12-12",
+   "incident": 0,
+   "other": 2
+  },
+  {
+   "day": "2026-12-13",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-12-14",
+   "incident": 2,
+   "other": 6
+  },
+  {
+   "day": "2026-12-15",
+   "incident": 1,
+   "other": 1
+  },
+  {
+   "day": "2026-12-16",
+   "incident": 7,
+   "other": 10
+  },
+  {
+   "day": "2026-12-17",
+   "incident": 4,
+   "other": 4
+  },
+  {
+   "day": "2026-12-18",
+   "incident": 3,
+   "other": 11
+  },
+  {
+   "day": "2026-12-19",
+   "incident": 2,
+   "other": 0
+  },
+  {
+   "day": "2026-12-20",
+   "incident": 1,
+   "other": 2
+  },
+  {
+   "day": "2026-12-21",
+   "incident": 1,
+   "other": 6
+  },
+  {
+   "day": "2026-12-22",
+   "incident": 4,
+   "other": 3
+  },
+  {
+   "day": "2026-12-23",
+   "incident": 6,
+   "other": 5
+  },
+  {
+   "day": "2026-12-24",
+   "incident": 2,
+   "other": 4
+  },
+  {
+   "day": "2026-12-25",
+   "incident": 0,
+   "other": 0
+  },
+  {
+   "day": "2026-12-26",
+   "incident": 0,
+   "other": 0
+  }
+ ],
+ "ransomware": {
+  "last30": 50,
+  "ytd": 148,
+  "year": 2026,
+  "top_group_30d": {
+   "name": "ven0m",
+   "count": 24
+  },
+  "weekly": [
+   {
+    "week": "2026-09-28",
+    "count": 3
+   },
+   {
+    "week": "2026-10-05",
+    "count": 5
+   },
+   {
+    "week": "2026-10-12",
+    "count": 2
+   },
+   {
+    "week": "2026-10-19",
+    "count": 3
+   },
+   {
+    "week": "2026-10-26",
+    "count": 1
+   },
+   {
+    "week": "2026-11-02",
+    "count": 5
+   },
+   {
+    "week": "2026-11-09",
+    "count": 2
+   },
+   {
+    "week": "2026-11-16",
+    "count": 1
+   },
+   {
+    "week": "2026-11-23",
+    "count": 3,
+    "groups": {
+     "bravox": 1
+    }
+   },
+   {
+    "week": "2026-11-30",
+    "count": 9,
+    "groups": {
+     "thegentlemen": 2,
+     "m3rx": 2,
+     "emperador": 1,
+     "bravox": 1,
+     "Inception": 1,
+     "Booba Project": 1,
+     "Kotik": 1
+    }
+   },
+   {
+    "week": "2026-12-07",
+    "count": 20,
+    "groups": {
+     "ven0m": 12,
+     "incransom": 2,
+     "bravox": 1,
+     "Onslaught": 1,
+     "2027 Dataleaks": 1,
+     "thegentlemen": 1,
+     "Booba Project": 1,
+     "TheCabal": 1
+    }
+   },
+   {
+    "week": "2026-12-14",
+    "count": 16,
+    "groups": {
+     "ven0m": 12,
+     "Falcon": 1,
+     "Syntax": 1,
+     "Memory Hole": 1,
+     "2027 Dataleaks": 1
+    }
+   },
+   {
+    "week": "2026-12-21",
+    "count": 4,
+    "groups": {
+     "2027 Dataleaks": 2,
+     "thegentlemen": 1,
+     "Falcon": 1
+    }
+   }
+  ],
+  "daily90": {
+   "2026-09-28": 3,
+   "2026-10-05": 3,
+   "2026-10-08": 1,
+   "2026-10-09": 1,
+   "2026-10-16": 1,
+   "2026-10-18": 1,
+   "2026-10-23": 2,
+   "2026-10-25": 1,
+   "2026-10-31": 1,
+   "2026-11-04": 2,
+   "2026-11-05": 2,
+   "2026-11-07": 1,
+   "2026-11-12": 1,
+   "2026-11-15": 1,
+   "2026-11-20": 1,
+   "2026-11-24": 2,
+   "2026-11-27": 1,
+   "2026-12-01": 2,
+   "2026-12-02": 1,
+   "2026-12-03": 1,
+   "2026-12-04": 4,
+   "2026-12-06": 1,
+   "2026-12-07": 3,
+   "2026-12-09": 1,
+   "2026-12-10": 9,
+   "2026-12-11": 2,
+   "2026-12-12": 1,
+   "2026-12-13": 4,
+   "2026-12-14": 5,
+   "2026-12-16": 2,
+   "2026-12-17": 1,
+   "2026-12-19": 8,
+   "2026-12-21": 2,
+   "2026-12-23": 1,
+   "2026-12-25": 1
+  },
+  "top_groups_90d": [
+   {
+    "name": "ven0m",
+    "count": 24
+   },
+   {
+    "name": "thegentlemen",
+    "count": 7
+   },
+   {
+    "name": "safepay",
+    "count": 5
+   },
+   {
+    "name": "2027 Dataleaks",
+    "count": 4
+   },
+   {
+    "name": "bravox",
+    "count": 3
+   },
+   {
+    "name": "incransom",
+    "count": 3
+   },
+   {
+    "name": "Falcon",
+    "count": 2
+   },
+   {
+    "name": "Booba Project",
+    "count": 2
+   }
+  ],
+  "top_sectors_90d": [
+   {
+    "name": "Manufacturing",
+    "count": 8
+   },
+   {
+    "name": "Other",
+    "count": 7
+   },
+   {
+    "name": "Retail & E-Commerce",
+    "count": 7
+   },
+   {
+    "name": "Professional Services",
+    "count": 6
+   },
+   {
+    "name": "Healthcare",
+    "count": 6
+   },
+   {
+    "name": "Energy & Utilities",
+    "count": 5
+   }
+  ],
+  "latest_claims": [
+   {
+    "at": "2026-12-25T14:11:07Z",
+    "group": "thegentlemen",
+    "sector": "Hospitality"
+   },
+   {
+    "at": "2026-12-23T09:22:33Z",
+    "group": "Falcon",
+    "sector": "Professional Services"
+   },
+   {
+    "at": "2026-12-21T18:55:21Z",
+    "group": "2027 Dataleaks",
+    "sector": "Healthcare"
+   },
+   {
+    "at": "2026-12-21T17:57:07Z",
+    "group": "2027 Dataleaks",
+    "sector": "Professional Services"
+   },
+   {
+    "at": "2026-12-19T22:15:26Z",
+    "group": "ven0m",
+    "sector": "Other"
+   },
+   {
+    "at": "2026-12-19T21:18:59Z",
+    "group": "ven0m",
+    "sector": "Transportation"
+   },
+   {
+    "at": "2026-12-19T21:18:38Z",
+    "group": "ven0m",
+    "sector": "Technology"
+   },
+   {
+    "at": "2026-12-19T21:18:18Z",
+    "group": "ven0m",
+    "sector": "Government & Defense"
+   }
+  ],
+  "attribution": "https://ransomware.live/"
+ },
+ "collection_start": "2026-12-14T11:46:54Z",
+ "periods": {
+  "generated": "2026-12-26T07:17:52Z",
+  "7": {
+   "stories": 42,
+   "incidents": 16,
+   "incident_started": {
+    "218b35aaa589f229": "2026-12-24T20:09:04Z",
+    "3590d81e57d26a74": "2026-12-24T09:03:46Z",
+    "984f6f59eb242a7a": "2026-12-23T17:35:21Z",
+    "dd4825a54e270e80": "2026-12-23T18:31:16Z",
+    "982675a174028fd7": "2026-12-22T13:50:14Z",
+    "238b98711d61f6ea": "2026-12-23T15:30:02Z",
+    "634bae013d6902b9": "2026-12-15T10:37:46Z",
+    "542977280b9800c6": "2026-12-23T15:26:46Z",
+    "d0fe0e639e8367ef": "2026-12-23T10:59:09Z",
+    "74cb4222b6b0bb8f": "2026-12-23T11:33:15Z",
+    "1e657bd7a23353be": "2026-12-18T18:47:52Z",
+    "e4f3cae6e599bde7": "2026-12-16T15:30:03Z",
+    "1c9a7a418eeda7d9": "2026-12-22T14:19:07Z",
+    "4d2493aa27829f71": "2026-12-22T14:22:48Z",
+    "abee10c6c94d2bd8": "2026-12-20T08:41:50Z",
+    "d3eb4943a33d1522": "2026-12-22T14:52:45Z",
+    "087cb2720537d3c7": "2026-12-21T16:01:44Z",
+    "2709bbc9814dc983": "2026-12-17T18:59:43Z",
+    "b713db85dd5836ef": "2026-12-19T11:38:33Z",
+    "f4c7f9d3a0e89717": "2026-12-19T15:32:15Z"
+   },
+   "official": 3,
+   "incident_stories": [
+    "218b35aaa589f229",
+    "3590d81e57d26a74",
+    "984f6f59eb242a7a",
+    "dd4825a54e270e80",
+    "982675a174028fd7",
+    "238b98711d61f6ea",
+    "634bae013d6902b9",
+    "542977280b9800c6",
+    "d0fe0e639e8367ef",
+    "74cb4222b6b0bb8f",
+    "1e657bd7a23353be",
+    "e4f3cae6e599bde7",
+    "1c9a7a418eeda7d9",
+    "4d2493aa27829f71",
+    "abee10c6c94d2bd8",
+    "d3eb4943a33d1522",
+    "087cb2720537d3c7",
+    "2709bbc9814dc983",
+    "b713db85dd5836ef",
+    "f4c7f9d3a0e89717"
+   ],
+   "places": [
+    {
+     "name": "Geneva",
+     "stories": 5,
+     "incidents": 4,
+     "last": "e168fd5f0693fd9e",
+     "newest": "2026-12-23T17:28:11Z",
+     "started": "2026-12-23T15:26:46Z"
+    },
+    {
+     "name": "Zurich",
+     "stories": 4,
+     "incidents": 4,
+     "last": "dd4825a54e270e80",
+     "newest": "2026-12-23T18:31:16Z",
+     "started": "2026-12-23T18:31:16Z"
+    },
+    {
+     "name": "Baden",
+     "stories": 2,
+     "incidents": 2,
+     "last": "e4f3cae6e599bde7",
+     "newest": "2026-12-22T20:35:50Z",
+     "started": "2026-12-22T14:19:07Z"
+    },
+    {
+     "name": "Bern",
+     "stories": 2,
+     "incidents": 1,
+     "last": "328eed158f5895f2",
+     "newest": "2026-12-24T06:17:30Z",
+     "started": "2026-12-22T13:50:14Z"
+    },
+    {
+     "name": "Lucerne",
+     "stories": 2,
+     "incidents": 1,
+     "last": "3590d81e57d26a74",
+     "newest": "2026-12-25T10:25:18Z",
+     "started": "2026-12-24T09:03:46Z"
+    },
+    {
+     "name": "Sion",
+     "stories": 2,
+     "incidents": 1,
+     "last": "abee10c6c94d2bd8",
+     "newest": "2026-12-22T17:00:00Z",
+     "started": "2026-12-20T08:41:50Z"
+    },
+    {
+     "name": "Basel",
+     "stories": 1,
+     "incidents": 1,
+     "last": "1e657bd7a23353be",
+     "newest": "2026-12-23T09:34:59Z",
+     "started": "2026-12-18T18:47:52Z"
+    },
+    {
+     "name": "Bellinzona",
+     "stories": 1,
+     "incidents": 0,
+     "last": "8de68ba7b245f461",
+     "newest": "2026-12-21T11:10:40Z",
+     "started": ""
+    },
+    {
+     "name": "Burgdorf",
+     "stories": 1,
+     "incidents": 1,
+     "last": "984f6f59eb242a7a",
+     "newest": "2026-12-24T09:27:30Z",
+     "started": "2026-12-23T17:35:21Z"
+    },
+    {
+     "name": "Lausanne",
+     "stories": 1,
+     "incidents": 1,
+     "last": "4d2493aa27829f71",
+     "newest": "2026-12-22T17:21:49Z",
+     "started": "2026-12-22T14:22:48Z"
+    },
+    {
+     "name": "Saanen",
+     "stories": 1,
+     "incidents": 1,
+     "last": "f4c7f9d3a0e89717",
+     "newest": "2026-12-19T15:32:15Z",
+     "started": "2026-12-19T15:32:15Z"
+    },
+    {
+     "name": "Zermatt",
+     "stories": 1,
+     "incidents": 1,
+     "last": "d0fe0e639e8367ef",
+     "newest": "2026-12-23T14:15:21Z",
+     "started": "2026-12-23T10:59:09Z"
+    }
+   ]
+  },
+  "30": {
+   "stories": 109,
+   "incidents": 42,
+   "incident_started": {
+    "218b35aaa589f229": "2026-12-24T20:09:04Z",
+    "3590d81e57d26a74": "2026-12-24T09:03:46Z",
+    "984f6f59eb242a7a": "2026-12-23T17:35:21Z",
+    "dd4825a54e270e80": "2026-12-23T18:31:16Z",
+    "982675a174028fd7": "2026-12-22T13:50:14Z",
+    "238b98711d61f6ea": "2026-12-23T15:30:02Z",
+    "634bae013d6902b9": "2026-12-15T10:37:46Z",
+    "542977280b9800c6": "2026-12-23T15:26:46Z",
+    "d0fe0e639e8367ef": "2026-12-23T10:59:09Z",
+    "74cb4222b6b0bb8f": "2026-12-23T11:33:15Z",
+    "1e657bd7a23353be": "2026-12-18T18:47:52Z",
+    "e4f3cae6e599bde7": "2026-12-16T15:30:03Z",
+    "1c9a7a418eeda7d9": "2026-12-22T14:19:07Z",
+    "4d2493aa27829f71": "2026-12-22T14:22:48Z",
+    "abee10c6c94d2bd8": "2026-12-20T08:41:50Z",
+    "d3eb4943a33d1522": "2026-12-22T14:52:45Z",
+    "087cb2720537d3c7": "2026-12-21T16:01:44Z",
+    "2709bbc9814dc983": "2026-12-17T18:59:43Z",
+    "b713db85dd5836ef": "2026-12-19T11:38:33Z",
+    "f4c7f9d3a0e89717": "2026-12-19T15:32:15Z",
+    "1b40abcdce9832c5": "2026-12-17T08:53:47Z",
+    "6f4fce817f17fab4": "2026-12-16T09:42:52Z",
+    "80b178ee6a3f47ef": "2026-12-18T10:24:47Z",
+    "6483cab8b996c4ec": "2026-12-18T08:50:01Z",
+    "9ca045d87aac6aba": "2026-12-17T18:49:12Z",
+    "66a5b122051f97ec": "2026-12-17T15:59:36Z",
+    "00e67c4e5efc4c12": "2026-12-16T18:51:59Z",
+    "4a8e103dd780ac92": "2026-12-09T17:45:11Z",
+    "20a8bc8a94faab04": "2026-12-16T11:02:52Z",
+    "6f7d0aa246f68747": "2026-12-16T10:49:39Z",
+    "68d27dc18d18d51e": "2026-12-16T10:47:54Z",
+    "1c194a70cdcf98fe": "2026-12-16T05:48:21Z",
+    "eef7ac5e27b895bf": "2026-12-07T19:21:33Z",
+    "e049037578a11bf8": "2026-12-14T14:50:46Z",
+    "0f5f1dfc2b1e0b64": "2026-12-14T09:38:02Z",
+    "37fdf2312734b68c": "2026-12-11T11:17:52Z",
+    "75f29816e141dba4": "2026-12-07T14:40:29Z",
+    "aaacfde5be407f1a": "2026-12-11T12:19:14Z",
+    "18906140e1a1a90b": "2026-12-11T09:07:42Z",
+    "6354878cc46cfeb8": "2026-12-10T12:19:16Z",
+    "60b5bb6d5b156684": "2026-12-09T13:14:38Z",
+    "7d79eb46e7c5af1c": "2026-12-09T10:19:34Z"
+   },
+   "official": 12,
+   "incident_stories": [
+    "218b35aaa589f229",
+    "3590d81e57d26a74",
+    "984f6f59eb242a7a",
+    "dd4825a54e270e80",
+    "982675a174028fd7",
+    "238b98711d61f6ea",
+    "634bae013d6902b9",
+    "542977280b9800c6",
+    "d0fe0e639e8367ef",
+    "74cb4222b6b0bb8f",
+    "1e657bd7a23353be",
+    "e4f3cae6e599bde7",
+    "1c9a7a418eeda7d9",
+    "4d2493aa27829f71",
+    "abee10c6c94d2bd8",
+    "d3eb4943a33d1522",
+    "087cb2720537d3c7",
+    "2709bbc9814dc983",
+    "b713db85dd5836ef",
+    "f4c7f9d3a0e89717",
+    "1b40abcdce9832c5",
+    "6f4fce817f17fab4",
+    "80b178ee6a3f47ef",
+    "6483cab8b996c4ec",
+    "9ca045d87aac6aba",
+    "66a5b122051f97ec",
+    "00e67c4e5efc4c12",
+    "4a8e103dd780ac92",
+    "20a8bc8a94faab04",
+    "6f7d0aa246f68747",
+    "68d27dc18d18d51e",
+    "1c194a70cdcf98fe",
+    "eef7ac5e27b895bf",
+    "e049037578a11bf8",
+    "0f5f1dfc2b1e0b64",
+    "37fdf2312734b68c",
+    "75f29816e141dba4",
+    "aaacfde5be407f1a",
+    "18906140e1a1a90b",
+    "6354878cc46cfeb8",
+    "60b5bb6d5b156684",
+    "7d79eb46e7c5af1c"
+   ],
+   "places": [
+    {
+     "name": "Zurich",
+     "stories": 10,
+     "incidents": 9,
+     "last": "dd4825a54e270e80",
+     "newest": "2026-12-23T18:31:16Z",
+     "started": "2026-12-23T18:31:16Z"
+    },
+    {
+     "name": "Geneva",
+     "stories": 8,
+     "incidents": 6,
+     "last": "e168fd5f0693fd9e",
+     "newest": "2026-12-23T17:28:11Z",
+     "started": "2026-12-23T15:26:46Z"
+    },
+    {
+     "name": "Bern",
+     "stories": 6,
+     "incidents": 4,
+     "last": "328eed158f5895f2",
+     "newest": "2026-12-24T06:17:30Z",
+     "started": "2026-12-22T13:50:14Z"
+    },
+    {
+     "name": "Lausanne",
+     "stories": 4,
+     "incidents": 3,
+     "last": "4d2493aa27829f71",
+     "newest": "2026-12-22T17:21:49Z",
+     "started": "2026-12-22T14:22:48Z"
+    },
+    {
+     "name": "Baden",
+     "stories": 2,
+     "incidents": 2,
+     "last": "e4f3cae6e599bde7",
+     "newest": "2026-12-22T20:35:50Z",
+     "started": "2026-12-22T14:19:07Z"
+    },
+    {
+     "name": "Biel",
+     "stories": 2,
+     "incidents": 1,
+     "last": "ac773ae2a7afd92c",
+     "newest": "2026-12-18T11:06:20Z",
+     "started": "2026-12-17T15:59:36Z"
+    },
+    {
+     "name": "Lucerne",
+     "stories": 2,
+     "incidents": 1,
+     "last": "3590d81e57d26a74",
+     "newest": "2026-12-25T10:25:18Z",
+     "started": "2026-12-24T09:03:46Z"
+    },
+    {
+     "name": "Sion",
+     "stories": 2,
+     "incidents": 1,
+     "last": "abee10c6c94d2bd8",
+     "newest": "2026-12-22T17:00:00Z",
+     "started": "2026-12-20T08:41:50Z"
+    },
+    {
+     "name": "St. Gallen",
+     "stories": 2,
+     "incidents": 2,
+     "last": "4a8e103dd780ac92",
+     "newest": "2026-12-16T12:40:08Z",
+     "started": "2026-12-14T09:38:02Z"
+    },
+    {
+     "name": "Altishofen",
+     "stories": 1,
+     "incidents": 1,
+     "last": "6f7d0aa246f68747",
+     "newest": "2026-12-16T10:49:39Z",
+     "started": "2026-12-16T10:49:39Z"
+    },
+    {
+     "name": "Basel",
+     "stories": 1,
+     "incidents": 1,
+     "last": "1e657bd7a23353be",
+     "newest": "2026-12-23T09:34:59Z",
+     "started": "2026-12-18T18:47:52Z"
+    },
+    {
+     "name": "Bellinzona",
+     "stories": 1,
+     "incidents": 0,
+     "last": "8de68ba7b245f461",
+     "newest": "2026-12-21T11:10:40Z",
+     "started": ""
+    },
+    {
+     "name": "Burgdorf",
+     "stories": 1,
+     "incidents": 1,
+     "last": "984f6f59eb242a7a",
+     "newest": "2026-12-24T09:27:30Z",
+     "started": "2026-12-23T17:35:21Z"
+    },
+    {
+     "name": "Chur",
+     "stories": 1,
+     "incidents": 1,
+     "last": "18906140e1a1a90b",
+     "newest": "2026-12-11T10:06:45Z",
+     "started": "2026-12-11T09:07:42Z"
+    },
+    {
+     "name": "Engelberg",
+     "stories": 1,
+     "incidents": 1,
+     "last": "68d27dc18d18d51e",
+     "newest": "2026-12-16T10:47:54Z",
+     "started": "2026-12-16T10:47:54Z"
+    },
+    {
+     "name": "Glarus",
+     "stories": 1,
+     "incidents": 1,
+     "last": "6354878cc46cfeb8",
+     "newest": "2026-12-11T09:36:43Z",
+     "started": "2026-12-10T12:19:16Z"
+    },
+    {
+     "name": "Neuchâtel",
+     "stories": 1,
+     "incidents": 0,
+     "last": "b17c1ac28b3b4847",
+     "newest": "2026-12-10T16:39:19Z",
+     "started": ""
+    },
+    {
+     "name": "Rheinfelden",
+     "stories": 1,
+     "incidents": 1,
+     "last": "20a8bc8a94faab04",
+     "newest": "2026-12-16T12:02:34Z",
+     "started": "2026-12-16T11:02:52Z"
+    },
+    {
+     "name": "Saanen",
+     "stories": 1,
+     "incidents": 1,
+     "last": "f4c7f9d3a0e89717",
+     "newest": "2026-12-19T15:32:15Z",
+     "started": "2026-12-19T15:32:15Z"
+    },
+    {
+     "name": "Vevey",
+     "stories": 1,
+     "incidents": 1,
+     "last": "eef7ac5e27b895bf",
+     "newest": "2026-12-15T19:57:00Z",
+     "started": "2026-12-07T19:21:33Z"
+    },
+    {
+     "name": "Winterthur",
+     "stories": 1,
+     "incidents": 1,
+     "last": "e049037578a11bf8",
+     "newest": "2026-12-15T09:20:49Z",
+     "started": "2026-12-14T14:50:46Z"
+    },
+    {
+     "name": "Zermatt",
+     "stories": 1,
+     "incidents": 1,
+     "last": "d0fe0e639e8367ef",
+     "newest": "2026-12-23T14:15:21Z",
+     "started": "2026-12-23T10:59:09Z"
+    }
+   ]
+  },
+  "90": {
+   "stories": 120,
+   "incidents": 43,
+   "incident_started": {
+    "218b35aaa589f229": "2026-12-24T20:09:04Z",
+    "3590d81e57d26a74": "2026-12-24T09:03:46Z",
+    "984f6f59eb242a7a": "2026-12-23T17:35:21Z",
+    "dd4825a54e270e80": "2026-12-23T18:31:16Z",
+    "982675a174028fd7": "2026-12-22T13:50:14Z",
+    "238b98711d61f6ea": "2026-12-23T15:30:02Z",
+    "634bae013d6902b9": "2026-12-15T10:37:46Z",
+    "542977280b9800c6": "2026-12-23T15:26:46Z",
+    "d0fe0e639e8367ef": "2026-12-23T10:59:09Z",
+    "74cb4222b6b0bb8f": "2026-12-23T11:33:15Z",
+    "1e657bd7a23353be": "2026-12-18T18:47:52Z",
+    "e4f3cae6e599bde7": "2026-12-16T15:30:03Z",
+    "1c9a7a418eeda7d9": "2026-12-22T14:19:07Z",
+    "4d2493aa27829f71": "2026-12-22T14:22:48Z",
+    "abee10c6c94d2bd8": "2026-12-20T08:41:50Z",
+    "d3eb4943a33d1522": "2026-12-22T14:52:45Z",
+    "087cb2720537d3c7": "2026-12-21T16:01:44Z",
+    "2709bbc9814dc983": "2026-12-17T18:59:43Z",
+    "b713db85dd5836ef": "2026-12-19T11:38:33Z",
+    "f4c7f9d3a0e89717": "2026-12-19T15:32:15Z",
+    "1b40abcdce9832c5": "2026-12-17T08:53:47Z",
+    "6f4fce817f17fab4": "2026-12-16T09:42:52Z",
+    "80b178ee6a3f47ef": "2026-12-18T10:24:47Z",
+    "6483cab8b996c4ec": "2026-12-18T08:50:01Z",
+    "9ca045d87aac6aba": "2026-12-17T18:49:12Z",
+    "66a5b122051f97ec": "2026-12-17T15:59:36Z",
+    "00e67c4e5efc4c12": "2026-12-16T18:51:59Z",
+    "4a8e103dd780ac92": "2026-12-09T17:45:11Z",
+    "20a8bc8a94faab04": "2026-12-16T11:02:52Z",
+    "6f7d0aa246f68747": "2026-12-16T10:49:39Z",
+    "68d27dc18d18d51e": "2026-12-16T10:47:54Z",
+    "1c194a70cdcf98fe": "2026-12-16T05:48:21Z",
+    "eef7ac5e27b895bf": "2026-12-07T19:21:33Z",
+    "e049037578a11bf8": "2026-12-14T14:50:46Z",
+    "0f5f1dfc2b1e0b64": "2026-12-14T09:38:02Z",
+    "37fdf2312734b68c": "2026-12-11T11:17:52Z",
+    "75f29816e141dba4": "2026-12-07T14:40:29Z",
+    "aaacfde5be407f1a": "2026-12-11T12:19:14Z",
+    "18906140e1a1a90b": "2026-12-11T09:07:42Z",
+    "6354878cc46cfeb8": "2026-12-10T12:19:16Z",
+    "60b5bb6d5b156684": "2026-12-09T13:14:38Z",
+    "7d79eb46e7c5af1c": "2026-12-09T10:19:34Z",
+    "6c27ce00c86f3140": "2026-10-08T05:46:13Z"
+   },
+   "official": 22,
+   "incident_stories": [
+    "218b35aaa589f229",
+    "3590d81e57d26a74",
+    "984f6f59eb242a7a",
+    "dd4825a54e270e80",
+    "982675a174028fd7",
+    "238b98711d61f6ea",
+    "634bae013d6902b9",
+    "542977280b9800c6",
+    "d0fe0e639e8367ef",
+    "74cb4222b6b0bb8f",
+    "1e657bd7a23353be",
+    "e4f3cae6e599bde7",
+    "1c9a7a418eeda7d9",
+    "4d2493aa27829f71",
+    "abee10c6c94d2bd8",
+    "d3eb4943a33d1522",
+    "087cb2720537d3c7",
+    "2709bbc9814dc983",
+    "b713db85dd5836ef",
+    "f4c7f9d3a0e89717",
+    "1b40abcdce9832c5",
+    "6f4fce817f17fab4",
+    "80b178ee6a3f47ef",
+    "6483cab8b996c4ec",
+    "9ca045d87aac6aba",
+    "66a5b122051f97ec",
+    "00e67c4e5efc4c12",
+    "4a8e103dd780ac92",
+    "20a8bc8a94faab04",
+    "6f7d0aa246f68747",
+    "68d27dc18d18d51e",
+    "1c194a70cdcf98fe",
+    "eef7ac5e27b895bf",
+    "e049037578a11bf8",
+    "0f5f1dfc2b1e0b64",
+    "37fdf2312734b68c",
+    "75f29816e141dba4",
+    "aaacfde5be407f1a",
+    "18906140e1a1a90b",
+    "6354878cc46cfeb8",
+    "60b5bb6d5b156684",
+    "7d79eb46e7c5af1c",
+    "6c27ce00c86f3140"
+   ],
+   "places": [
+    {
+     "name": "Zurich",
+     "stories": 10,
+     "incidents": 9,
+     "last": "dd4825a54e270e80",
+     "newest": "2026-12-23T18:31:16Z",
+     "started": "2026-12-23T18:31:16Z"
+    },
+    {
+     "name": "Geneva",
+     "stories": 8,
+     "incidents": 6,
+     "last": "e168fd5f0693fd9e",
+     "newest": "2026-12-23T17:28:11Z",
+     "started": "2026-12-23T15:26:46Z"
+    },
+    {
+     "name": "Bern",
+     "stories": 7,
+     "incidents": 5,
+     "last": "328eed158f5895f2",
+     "newest": "2026-12-24T06:17:30Z",
+     "started": "2026-12-22T13:50:14Z"
+    },
+    {
+     "name": "Lausanne",
+     "stories": 4,
+     "incidents": 3,
+     "last": "4d2493aa27829f71",
+     "newest": "2026-12-22T17:21:49Z",
+     "started": "2026-12-22T14:22:48Z"
+    },
+    {
+     "name": "Baden",
+     "stories": 2,
+     "incidents": 2,
+     "last": "e4f3cae6e599bde7",
+     "newest": "2026-12-22T20:35:50Z",
+     "started": "2026-12-22T14:19:07Z"
+    },
+    {
+     "name": "Biel",
+     "stories": 2,
+     "incidents": 1,
+     "last": "ac773ae2a7afd92c",
+     "newest": "2026-12-18T11:06:20Z",
+     "started": "2026-12-17T15:59:36Z"
+    },
+    {
+     "name": "Lucerne",
+     "stories": 2,
+     "incidents": 1,
+     "last": "3590d81e57d26a74",
+     "newest": "2026-12-25T10:25:18Z",
+     "started": "2026-12-24T09:03:46Z"
+    },
+    {
+     "name": "Sion",
+     "stories": 2,
+     "incidents": 1,
+     "last": "abee10c6c94d2bd8",
+     "newest": "2026-12-22T17:00:00Z",
+     "started": "2026-12-20T08:41:50Z"
+    },
+    {
+     "name": "St. Gallen",
+     "stories": 2,
+     "incidents": 2,
+     "last": "4a8e103dd780ac92",
+     "newest": "2026-12-16T12:40:08Z",
+     "started": "2026-12-14T09:38:02Z"
+    },
+    {
+     "name": "Altishofen",
+     "stories": 1,
+     "incidents": 1,
+     "last": "6f7d0aa246f68747",
+     "newest": "2026-12-16T10:49:39Z",
+     "started": "2026-12-16T10:49:39Z"
+    },
+    {
+     "name": "Basel",
+     "stories": 1,
+     "incidents": 1,
+     "last": "1e657bd7a23353be",
+     "newest": "2026-12-23T09:34:59Z",
+     "started": "2026-12-18T18:47:52Z"
+    },
+    {
+     "name": "Bellinzona",
+     "stories": 1,
+     "incidents": 0,
+     "last": "8de68ba7b245f461",
+     "newest": "2026-12-21T11:10:40Z",
+     "started": ""
+    },
+    {
+     "name": "Burgdorf",
+     "stories": 1,
+     "incidents": 1,
+     "last": "984f6f59eb242a7a",
+     "newest": "2026-12-24T09:27:30Z",
+     "started": "2026-12-23T17:35:21Z"
+    },
+    {
+     "name": "Chur",
+     "stories": 1,
+     "incidents": 1,
+     "last": "18906140e1a1a90b",
+     "newest": "2026-12-11T10:06:45Z",
+     "started": "2026-12-11T09:07:42Z"
+    },
+    {
+     "name": "Engelberg",
+     "stories": 1,
+     "incidents": 1,
+     "last": "68d27dc18d18d51e",
+     "newest": "2026-12-16T10:47:54Z",
+     "started": "2026-12-16T10:47:54Z"
+    },
+    {
+     "name": "Glarus",
+     "stories": 1,
+     "incidents": 1,
+     "last": "6354878cc46cfeb8",
+     "newest": "2026-12-11T09:36:43Z",
+     "started": "2026-12-10T12:19:16Z"
+    },
+    {
+     "name": "Neuchâtel",
+     "stories": 1,
+     "incidents": 0,
+     "last": "b17c1ac28b3b4847",
+     "newest": "2026-12-10T16:39:19Z",
+     "started": ""
+    },
+    {
+     "name": "Rheinfelden",
+     "stories": 1,
+     "incidents": 1,
+     "last": "20a8bc8a94faab04",
+     "newest": "2026-12-16T12:02:34Z",
+     "started": "2026-12-16T11:02:52Z"
+    },
+    {
+     "name": "Saanen",
+     "stories": 1,
+     "incidents": 1,
+     "last": "f4c7f9d3a0e89717",
+     "newest": "2026-12-19T15:32:15Z",
+     "started": "2026-12-19T15:32:15Z"
+    },
+    {
+     "name": "Vevey",
+     "stories": 1,
+     "incidents": 1,
+     "last": "eef7ac5e27b895bf",
+     "newest": "2026-12-15T19:57:00Z",
+     "started": "2026-12-07T19:21:33Z"
+    },
+    {
+     "name": "Winterthur",
+     "stories": 1,
+     "incidents": 1,
+     "last": "e049037578a11bf8",
+     "newest": "2026-12-15T09:20:49Z",
+     "started": "2026-12-14T14:50:46Z"
+    },
+    {
+     "name": "Zermatt",
+     "stories": 1,
+     "incidents": 1,
+     "last": "d0fe0e639e8367ef",
+     "newest": "2026-12-23T14:15:21Z",
+     "started": "2026-12-23T10:59:09Z"
+    }
+   ]
+  }
+ },
+ "extra_places": [
+  {
+   "name": "Saanen",
+   "lon": 7.288,
+   "lat": 46.481
+  }
+ ]
+}

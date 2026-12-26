@@ -1,0 +1,2340 @@
+{
+ "year": 2026,
+ "incidents": [
+  {
+   "id": "218b35aaa589f229",
+   "start": "2026-12-24T20:09:04Z",
+   "org": "McDrogerie",
+   "place": "",
+   "canton": "",
+   "head_office": false,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "218b35aaa589f229",
+     "published": "2026-12-24T20:09:04Z",
+     "source": "lfm",
+     "source_name": "LFM",
+     "lang": "fr",
+     "category": "incident",
+     "title": "McDrogerie et Benu.ch victimes d'une fuite de données",
+     "link": "https://www.lfm.ch/actualite/suisse/mcdrogerie-et-benu-ch-victimes-dune-fuite-de-donnees/"
+    },
+    {
+     "id": "a0ede40fd577d851",
+     "published": "2026-12-24T20:11:59Z",
+     "source": "nau",
+     "source_name": "nau.ch",
+     "lang": "de",
+     "category": "incident",
+     "title": "Online-Shops McDrogerie und Benu.ch melden Datenabfluss",
+     "link": "https://www.nau.ch/news/schweiz/online-shops-mcdrogerie-und-benuch-melden-datenabfluss-67219239"
+    },
+    {
+     "id": "b366abf6bd4d7ed0",
+     "published": "2026-12-24T20:51:36Z",
+     "source": "watson-fr",
+     "source_name": "watson Romandie",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Pharmacies en ligne: Encore une cyberattaque en Suisse",
+     "link": "https://www.watson.ch/fr/suisse/technologie/576815854-pharmacies-en-ligne-encore-une-cyberattaque-en-suisse"
+    },
+    {
+     "id": "811a990f32622c8a",
+     "published": "2026-12-24T22:08:08Z",
+     "source": "watson-de",
+     "source_name": "watson",
+     "lang": "de",
+     "category": "incident",
+     "title": "Online-Shops McDrogerie und Benu.ch melden Datenabfluss",
+     "link": "https://www.watson.ch/wirtschaft/schweiz/496618544-online-shops-mcdrogerie-und-benu-ch-melden-datenabfluss"
+    },
+    {
+     "id": "9ff0f8c721e1047f",
+     "published": "2026-12-26T05:06:01Z",
+     "source": "nau",
+     "source_name": "nau.ch",
+     "lang": "de",
+     "category": "incident",
+     "title": "Datenabfluss bei Online-Shops McDrogerie und Benu.ch bestätigt",
+     "link": "https://www.nau.ch/news/schweiz/datenabfluss-bei-online-shops-mcdrogerie-und-benuch-bestatigt-67219383"
+    }
+   ]
+  },
+  {
+   "id": "5f31e53a174fda29",
+   "start": "2026-12-24T09:03:46Z",
+   "org": "RailAway",
+   "place": "Lucerne",
+   "canton": "LU",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "3590d81e57d26a74",
+     "published": "2026-12-24T09:03:46Z",
+     "source": "srf",
+     "source_name": "SRF News",
+     "lang": "de",
+     "category": "incident",
+     "title": "Cyberangriffe und Datenlecks – Datenleck bei RailAway trifft rund 31'000 Kundenkonten",
+     "link": "https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-datenleck-bei-railaway-trifft-rund-31-000-kundenkonten"
+    },
+    {
+     "id": "5f31e53a174fda29",
+     "published": "2026-12-24T15:00:30Z",
+     "source": "nau",
+     "source_name": "nau.ch",
+     "lang": "de",
+     "category": "incident",
+     "title": "Datenleck bei RailAway trifft rund 31'000 Kunden",
+     "link": "https://www.nau.ch/news/schweiz/datenleck-bei-railaway-trifft-rund-31000-kunden-67219219"
+    },
+    {
+     "id": "c70087d0fb1f13d3",
+     "published": "2026-12-24T15:07:01Z",
+     "source": "lfm",
+     "source_name": "LFM",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Une faille informatique touche 31'000 clients de RailAway",
+     "link": "https://www.lfm.ch/actualite/suisse/une-faille-informatique-touche-31000-clients-de-railaway/"
+    },
+    {
+     "id": "25a5078cb99d3b8d",
+     "published": "2026-12-24T15:16:05Z",
+     "source": "watson-de",
+     "source_name": "watson",
+     "lang": "de",
+     "category": "incident",
+     "title": "Rund 31'000 Kunden von Datenleck bei RailAway betroffen",
+     "link": "https://www.watson.ch/schweiz/digital/308146254-sicherheitsluecke-bei-railaway-31-000-kunden-betroffen"
+    },
+    {
+     "id": "a021caa5f331cb94",
+     "published": "2026-12-24T15:23:56Z",
+     "source": "tio-ticino",
+     "source_name": "tio.ch",
+     "lang": "it",
+     "category": "incident",
+     "title": "Hackerata anche RailAway, coinvolti circa 31'000 clienti FFS",
+     "link": "https://www.tio.ch/svizzera/cronaca/1970383/ffs-dati-railaway-clienti-hackerata"
+    },
+    {
+     "id": "666763a910ee163a",
+     "published": "2026-12-24T16:01:00Z",
+     "source": "blick-fr",
+     "source_name": "Blick Romandie",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Une faille informatique touche 31'000 clients de RailAway",
+     "link": "https://www.blick.ch/fr/suisse/cff-une-faille-informatique-touche-31000-clients-de-railaway/pv9sqtp"
+    },
+    {
+     "id": "0d8a7408f111af21",
+     "published": "2026-12-24T16:29:17Z",
+     "source": "watson-fr",
+     "source_name": "watson Romandie",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Cyberattaques: ce partenaire des CFF a été piraté à son tour",
+     "link": "https://www.watson.ch/fr/suisse/voyage/311858197-cyberattaques-partenaire-des-cff-railaway-a-ete-pirate"
+    },
+    {
+     "id": "ca6c2d9317cfdc46",
+     "published": "2026-12-25T10:25:18Z",
+     "source": "swissinfo",
+     "source_name": "Swissinfo",
+     "lang": "en",
+     "category": "incident",
+     "title": "Data breach hits 31,000 Swiss railway customers",
+     "link": "https://www.swissinfo.ch/eng/tourism-trends/data-breach-hits-31000-swiss-railway-customers/92596076"
+    }
+   ]
+  },
+  {
+   "id": "dd4825a54e270e80",
+   "start": "2026-12-23T18:31:16Z",
+   "org": "Sanatorium Kilchberg AG",
+   "place": "Kilchberg",
+   "canton": "ZH",
+   "head_office": false,
+   "in_title": true,
+   "fixes": "390c891c",
+   "articles": [
+    {
+     "id": "dd4825a54e270e80",
+     "published": "2026-12-23T18:31:16Z",
+     "source": "nau",
+     "source_name": "nau.ch",
+     "lang": "de",
+     "category": "incident",
+     "title": "Datendiebstahl bei der Sanatorium Kilchberg AG",
+     "link": "https://www.nau.ch/news/schweiz/datendiebstahl-bei-der-sanatorium-kilchberg-ag-67218953"
+    }
+   ]
+  },
+  {
+   "id": "984f6f59eb242a7a",
+   "start": "2026-12-23T17:35:21Z",
+   "org": "Interdiscount",
+   "place": "Jegenstorf",
+   "canton": "BE",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "984f6f59eb242a7a",
+     "published": "2026-12-23T17:35:21Z",
+     "source": "watson-fr",
+     "source_name": "watson Romandie",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Une filiale de la Coop visée par une cyberattaque",
+     "link": "https://www.watson.ch/fr/suisse/technologie/776587488-interdiscount-a-ete-vise-par-une-cyberattaque"
+    },
+    {
+     "id": "58883012f18e997a",
+     "published": "2026-12-23T17:37:43Z",
+     "source": "tio-ticino",
+     "source_name": "tio.ch",
+     "lang": "it",
+     "category": "incident",
+     "title": "Gli hacker colpiscono pure Interdiscount",
+     "link": "https://www.tio.ch/svizzera/cronaca/1970281/dati-clienti-interdiscount-indirizzi-incidente"
+    },
+    {
+     "id": "4d75cf9f5e8c76f4",
+     "published": "2026-12-23T20:49:53Z",
+     "source": "watson-de",
+     "source_name": "watson",
+     "lang": "de",
+     "category": "incident",
+     "title": "Interdiscount offenbar ebenfalls Opfer von Hackerangriff",
+     "link": "https://www.watson.ch/wirtschaft/schweiz/984206371-cyberangriffe-auf-die-schweiz-interdiscount-offenbar-opfer-von-angriff"
+    },
+    {
+     "id": "d44f60c38ec6f1f2",
+     "published": "2026-12-24T00:28:52Z",
+     "source": "nau",
+     "source_name": "nau.ch",
+     "lang": "de",
+     "category": "incident",
+     "title": "Interdiscount offenbar ebenfalls Opfer von Hackerangriff",
+     "link": "https://www.nau.ch/news/wirtschaft/interdiscount-offenbar-ebenfalls-opfer-von-hackerangriff-67219094"
+    },
+    {
+     "id": "3113ffe1aea80047",
+     "published": "2026-12-24T07:36:28Z",
+     "source": "watson-de",
+     "source_name": "watson",
+     "lang": "de",
+     "category": "incident",
+     "title": "Cyberangriffe in der Schweiz: Interdiscount ebenfalls Opfer von Angriff",
+     "link": "https://www.watson.ch/wirtschaft/schweiz/984206371-cyberangriffe-auf-die-schweiz-interdiscount-opfer-von-angriff"
+    },
+    {
+     "id": "a5b8c7afaf20b94f",
+     "published": "2026-12-24T07:40:07Z",
+     "source": "tio-ticino",
+     "source_name": "tio.ch",
+     "lang": "it",
+     "category": "incident",
+     "title": "Interdiscount è vittima di un attacco informatico",
+     "link": "https://www.tio.ch/svizzera/economia/1970350/attacco-interdiscount-incidente-informazioni-consegna"
+    },
+    {
+     "id": "119ab0098ea81eea",
+     "published": "2026-12-24T08:02:05Z",
+     "source": "nau",
+     "source_name": "nau.ch",
+     "lang": "de",
+     "category": "incident",
+     "title": "Cyberattacke trifft Interdiscount – Kundendaten geklaut",
+     "link": "https://www.nau.ch/news/schweiz/cyberattacke-trifft-interdiscount-kundendaten-geklaut-67219132"
+    },
+    {
+     "id": "607dae5ebece8ade",
+     "published": "2026-12-24T09:03:46Z",
+     "source": "srf",
+     "source_name": "SRF News",
+     "lang": "de",
+     "category": "incident",
+     "title": "Cyberangriffe und Datenlecks – Interdiscount ist Opfer einer Cyberattacke",
+     "link": "https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-interdiscount-ist-opfer-einer-cyberattacke"
+    },
+    {
+     "id": "71de2bd241bd2873",
+     "published": "2026-12-24T09:11:41Z",
+     "source": "watson-fr",
+     "source_name": "watson Romandie",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Origine de la cyberattaque contre Interdiscount inconnue",
+     "link": "https://www.watson.ch/fr/suisse/intelligence-artificielle/514243702-origine-de-la-cyberattaque-contre-interdiscount-inconnue"
+    },
+    {
+     "id": "64e130defbea8c84",
+     "published": "2026-12-24T09:27:30Z",
+     "source": "blick-fr",
+     "source_name": "Blick Romandie",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Interdiscount victime d’une cyberattaque, pirates non identifiés",
+     "link": "https://www.blick.ch/fr/suisse/coop-cyberattaque-chez-interdiscount-des-donnees-clients-compromises/w5361nx"
+    }
+   ]
+  },
+  {
+   "id": "238b98711d61f6ea",
+   "start": "2026-12-23T15:30:02Z",
+   "org": "Adecco",
+   "place": "Zurich",
+   "canton": "ZH",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "238b98711d61f6ea",
+     "published": "2026-12-23T15:30:02Z",
+     "source": "watson-fr",
+     "source_name": "watson Romandie",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Adecco aurait été victime d'une cyberattaque",
+     "link": "https://www.watson.ch/fr/suisse/technologie/104370457-adecco-aurait-ete-victime-d-une-cyberattaque"
+    },
+    {
+     "id": "2f810a129411239d",
+     "published": "2026-12-23T16:51:10Z",
+     "source": "nau",
+     "source_name": "nau.ch",
+     "lang": "de",
+     "category": "incident",
+     "title": "Adecco untersucht möglichen Cyberangriff",
+     "link": "https://www.nau.ch/news/wirtschaft/adecco-untersucht-moglichen-cyberangriff-67218925"
+    }
+   ]
+  },
+  {
+   "id": "542977280b9800c6",
+   "start": "2026-12-23T15:26:46Z",
+   "org": "NonStop Gym",
+   "place": "Geneva",
+   "canton": "GE",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "dbf21097",
+   "articles": [
+    {
+     "id": "542977280b9800c6",
+     "published": "2026-12-23T15:26:46Z",
+     "source": "blick-fr",
+     "source_name": "Blick Romandie",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Les noms de clients de NonStop Gym pourraient avoir été volés",
+     "link": "https://www.blick.ch/fr/suisse/nonstop-gym-des-noms-de-clients-pourraient-avoir-ete-voles/0jtzq0g"
+    },
+    {
+     "id": "e7ef3bf0118a47fc",
+     "published": "2026-12-23T15:32:07Z",
+     "source": "tio-ticino",
+     "source_name": "tio.ch",
+     "lang": "it",
+     "category": "incident",
+     "title": "Attacco informatico a NonStopGym: «Potrebbero essere stati sottratti i nomi dei clienti»",
+     "link": "https://www.tio.ch/ticino/attualita/1970251/attacco-informatico-a-nonstopgym-potrebbero-essere-stati-sottratti-i-nomi-dei-clienti"
+    }
+   ]
+  },
+  {
+   "id": "081346bd1a2a218e",
+   "start": "2026-12-23T11:33:15Z",
+   "org": "Visilab",
+   "place": "Meyrin",
+   "canton": "GE",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "74cb4222b6b0bb8f",
+     "published": "2026-12-23T11:33:15Z",
+     "source": "nau",
+     "source_name": "nau.ch",
+     "lang": "de",
+     "category": "incident",
+     "title": "Optikerkette Visilab ist Opfer eines Cyberangriffs",
+     "link": "https://www.nau.ch/news/wirtschaft/visilab-opfer-eines-cyberangriffs-67218827"
+    },
+    {
+     "id": "8220f5e088597201",
+     "published": "2026-12-23T11:45:09Z",
+     "source": "watson-de",
+     "source_name": "watson",
+     "lang": "de",
+     "category": "incident",
+     "title": "Cyberangriff auf Visilab: Möglicherweise Gesundheitsdaten gestohlen",
+     "link": "https://www.watson.ch/wirtschaft/schweiz/984206371-cyberangriffe-auf-die-schweiz-gesundheitsdaten-bei-visilab-gestohlen"
+    },
+    {
+     "id": "081346bd1a2a218e",
+     "published": "2026-12-23T12:10:57Z",
+     "source": "lfm",
+     "source_name": "LFM",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Visilab victime d'une cyberattaque",
+     "link": "https://www.lfm.ch/actualite/suisse/visilab-victime-dune-cyberattaque/"
+    },
+    {
+     "id": "c0a76aea86b2bff0",
+     "published": "2026-12-23T12:26:24Z",
+     "source": "watson-fr",
+     "source_name": "watson Romandie",
+     "lang": "fr",
+     "category": "incident",
+     "title": "De nouvelles entreprises suisses victimes d'une cyberattaque",
+     "link": "https://www.watson.ch/fr/suisse/intelligence-artificielle/795789471-visilab-victime-d-une-cyberattaque"
+    },
+    {
+     "id": "253c87dccc7e5cb7",
+     "published": "2026-12-23T12:47:53Z",
+     "source": "20min-fr",
+     "source_name": "20 minutes",
+     "lang": "fr",
+     "category": "incident",
+     "title": "«Incident de sécurité»: des données volées aussi chez Visilab",
+     "link": "https://www.20min.ch/fr/story/cyberattaques-incident-de-securite-des-donnees-volees-aussi-chez-visilab-103690284"
+    },
+    {
+     "id": "52c0748502d2d0a4",
+     "published": "2026-12-23T12:53:00Z",
+     "source": "tio-ticino",
+     "source_name": "tio.ch",
+     "lang": "it",
+     "category": "incident",
+     "title": "Hacker contro Visilab: rubati i dati dei clienti",
+     "link": "https://www.tio.ch/svizzera/cronaca/1970224/visilab-clienti-dati-essere-potrebbero"
+    },
+    {
+     "id": "9644048155a24b4d",
+     "published": "2026-12-23T13:43:56Z",
+     "source": "letemps-cyber",
+     "source_name": "Le Temps (Cyber)",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Visilab victime d’une cyberattaque: les données personnelles de clients exposées",
+     "link": "https://www.letemps.ch/cyber/visilab-victime-d-une-cyberattaque-les-donnees-personnelles-de-clients-exposees"
+    },
+    {
+     "id": "5a6ff6bbdd5f6844",
+     "published": "2026-12-23T14:10:04Z",
+     "source": "blick-fr",
+     "source_name": "Blick Romandie",
+     "lang": "fr",
+     "category": "incident",
+     "title": "L'opticien Visilab à son tour victime d'une cyberattaque",
+     "link": "https://www.blick.ch/fr/suisse/romande/visilab-des-donnees-clients-exposees-apres-un-piratage/mc6bqk0"
+    }
+   ]
+  },
+  {
+   "id": "acdf5a528b59d8c2",
+   "start": "2026-12-23T10:59:09Z",
+   "org": "Zermatt Bergbahnen",
+   "place": "Zermatt",
+   "canton": "VS",
+   "head_office": false,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "d0fe0e639e8367ef",
+     "published": "2026-12-23T10:59:09Z",
+     "source": "nau",
+     "source_name": "nau.ch",
+     "lang": "de",
+     "category": "incident",
+     "title": "Die Bergbahnen Zermatt sind gehackt worden",
+     "link": "https://www.nau.ch/news/schweiz/bergbahnen-zermatt-sind-gehackt-worden-67218817"
+    },
+    {
+     "id": "acdf5a528b59d8c2",
+     "published": "2026-12-23T13:19:00Z",
+     "source": "lenouvelliste",
+     "source_name": "Le Nouvelliste",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Les remontées mécaniques de Zermatt à leur tour victimes d’une cyberattaque",
+     "link": "https://www.lenouvelliste.ch/valais/haut-valais/zermatt/les-remontees-mecaniques-de-zermatt-a-leur-tour-victimes-dune-cyberattaque-1526677"
+    },
+    {
+     "id": "7c69ed8a6d54999c",
+     "published": "2026-12-23T14:15:21Z",
+     "source": "srf",
+     "source_name": "SRF News",
+     "lang": "de",
+     "category": "incident",
+     "title": "Cyberangriffe und Datenlecks – Hacker greifen Buchungssystem der Zermatt Bergbahnen an",
+     "link": "https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-hacker-greifen-buchungssystem-der-zermatt-bergbahnen-an"
+    }
+   ]
+  },
+  {
+   "id": "d3eb4943a33d1522",
+   "start": "2026-12-22T14:52:45Z",
+   "org": "Interhome",
+   "place": "Zurich",
+   "canton": "ZH",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "d3eb4943a33d1522",
+     "published": "2026-12-22T14:52:45Z",
+     "source": "watson-fr",
+     "source_name": "watson Romandie",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Une ex-filiale de Migros a été victime d'une cyberattaque",
+     "link": "https://www.watson.ch/fr/suisse/cybercrime/793243557-interhome-ex-filiale-de-migros-victime-d-une-cyberattaque"
+    },
+    {
+     "id": "bb57e72391e61584",
+     "published": "2026-12-22T15:15:27Z",
+     "source": "blick-fr",
+     "source_name": "Blick Romandie",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Interhome subit une cyberattaque et perd des données clients",
+     "link": "https://www.blick.ch/fr/suisse/suisse-interhome-subit-une-cyberattaque-et-perd-des-donnees-clients/wdlyf64"
+    }
+   ]
+  },
+  {
+   "id": "265dfbdc29bdb643",
+   "start": "2026-12-22T14:22:48Z",
+   "org": "Vaudoise",
+   "place": "Lausanne",
+   "canton": "VD",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "44d341cf",
+   "articles": [
+    {
+     "id": "4d2493aa27829f71",
+     "published": "2026-12-22T14:22:48Z",
+     "source": "nau",
+     "source_name": "nau.ch",
+     "lang": "de",
+     "category": "incident",
+     "title": "Vaudoise Versicherungen von Datendiebstahl betroffen",
+     "link": "https://www.nau.ch/news/wirtschaft/vaudoise-versicherungen-von-datendiebstahl-betroffen-67218514"
+    },
+    {
+     "id": "265dfbdc29bdb643",
+     "published": "2026-12-22T14:26:36Z",
+     "source": "watson-fr",
+     "source_name": "watson Romandie",
+     "lang": "fr",
+     "category": "incident",
+     "title": "La Vaudoise Assurances a été victime d'une cyberattaque",
+     "link": "https://www.watson.ch/fr/suisse/vaud/582894267-la-vaudoise-assurances-a-ete-victime-d-une-cyberattaque"
+    },
+    {
+     "id": "aa6890449e2e1406",
+     "published": "2026-12-22T14:47:54Z",
+     "source": "watson-de",
+     "source_name": "watson",
+     "lang": "de",
+     "category": "incident",
+     "title": "Vaudoise von Datendiebstahl betroffen +++ Daten von Walliser Staatsangestellten erbeutet",
+     "link": "https://www.watson.ch/wirtschaft/schweiz/984206371-cyberangriffe-auf-die-schweiz-vaudoise-von-datendiebstahl-betroffen",
+     "recap": true
+    },
+    {
+     "id": "d5c0150fbf8f1962",
+     "published": "2026-12-22T15:02:39Z",
+     "source": "blick-fr",
+     "source_name": "Blick Romandie",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Des données clients de la Vaudoise volées par des hackers",
+     "link": "https://www.blick.ch/fr/suisse/finance-des-donnees-clients-de-la-vaudoise-volees-par-des-hackers/z7qkwgs"
+    },
+    {
+     "id": "fde27badb2968572",
+     "published": "2026-12-22T15:12:30Z",
+     "source": "20min-fr",
+     "source_name": "20 minutes",
+     "lang": "fr",
+     "category": "incident",
+     "title": "La Vaudoise à son tour affectée par un vol de données",
+     "link": "https://www.20min.ch/fr/story/assurances-la-vaudoise-a-son-tour-affectee-par-un-vol-de-donnees-103690225"
+    },
+    {
+     "id": "6aca14b258dc1bc6",
+     "published": "2026-12-22T17:21:49Z",
+     "source": "20min-fr",
+     "source_name": "20 minutes",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Au tour d'Ikea et de Vaudoise Assurances d'être piratés",
+     "link": "https://www.20min.ch/fr/story/cyberattaques-au-tour-d-ikea-et-de-vaudoise-assurances-d-etre-pirates-103690284",
+     "recap": true
+    }
+   ]
+  },
+  {
+   "id": "1c9a7a418eeda7d9",
+   "start": "2026-12-22T14:19:07Z",
+   "org": "Ikea",
+   "place": "Spreitenbach",
+   "canton": "AG",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "8d961a9c",
+   "articles": [
+    {
+     "id": "1c9a7a418eeda7d9",
+     "published": "2026-12-22T14:19:07Z",
+     "source": "blick-de",
+     "source_name": "Blick",
+     "lang": "de",
+     "category": "incident",
+     "title": "Massive Cyberattacke trifft Kunden von Ikea Schweiz",
+     "link": "https://www.blick.ch/wirtschaft/ikea-schweiz-cyberattacke-trifft-schweizer-kunden/7t401k3"
+    },
+    {
+     "id": "ebc6be3089ebd506",
+     "published": "2026-12-22T14:40:02Z",
+     "source": "srf",
+     "source_name": "SRF News",
+     "lang": "de",
+     "category": "incident",
+     "title": "Cyberangriffe und Datenlecks – Datenleck bei Ikea betrifft 723'000 Kunden in der Schweiz",
+     "link": "https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-datenleck-bei-ikea-betrifft-723-000-kunden-in-der-schweiz"
+    },
+    {
+     "id": "00579b0448640736",
+     "published": "2026-12-22T14:43:18Z",
+     "source": "tio-ticino",
+     "source_name": "tio.ch",
+     "lang": "it",
+     "category": "incident",
+     "title": "Attacco hacker, rubati i dati di 723'000 clienti svizzeri di Ikea",
+     "link": "https://www.tio.ch/svizzera/attualita/1970050/attacco-hacker-rubati-i-dati-di-723-000-clienti-svizzeri-di-ikea"
+    },
+    {
+     "id": "71306fa477e7fdab",
+     "published": "2026-12-22T14:43:52Z",
+     "source": "blick-fr",
+     "source_name": "Blick Romandie",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Plus 720'000 clients d'Ikea en Suisse victimes d'un vol de données majeur!",
+     "link": "https://www.blick.ch/fr/suisse/ikea-une-cyberattaque-touche-723000-clients-en-suisse/ht30p1s"
+    },
+    {
+     "id": "76d7cd43c73f696c",
+     "published": "2026-12-22T14:48:53Z",
+     "source": "nau",
+     "source_name": "nau.ch",
+     "lang": "de",
+     "category": "incident",
+     "title": "Ikea: Datenleck betrifft 723'000 Kunden in der Schweiz",
+     "link": "https://www.nau.ch/news/wirtschaft/datenleck-bei-ikea-betrifft-723000-kunden-in-der-schweiz-67218520"
+    },
+    {
+     "id": "c0cfa9bc475920f8",
+     "published": "2026-12-22T15:17:54Z",
+     "source": "watson-de",
+     "source_name": "watson",
+     "lang": "de",
+     "category": "incident",
+     "title": "Datenleck betrifft 723'000 Ikea-Kunden in der Schweiz +++ Datendiebstahl bei Vaudoise",
+     "link": "https://www.watson.ch/wirtschaft/schweiz/984206371-cyberangriffe-auf-die-schweiz-datenleck-betrifft-723-000-ikea-kunden",
+     "recap": true
+    },
+    {
+     "id": "fd2ffedaaa95f681",
+     "published": "2026-12-22T15:52:27Z",
+     "source": "lfm",
+     "source_name": "LFM",
+     "lang": "fr",
+     "category": "incident",
+     "title": "La liste des entreprises piratées s'allonge",
+     "link": "https://www.lfm.ch/actualite/suisse/la-liste-des-entreprises-piratees-sallonge/",
+     "recap": true
+    },
+    {
+     "id": "0f7ba254db4c5c41",
+     "published": "2026-12-22T16:14:04Z",
+     "source": "swissinfo",
+     "source_name": "Swissinfo",
+     "lang": "en",
+     "category": "incident",
+     "title": "IKEA data breach affects 723,000 Swiss customers",
+     "link": "https://www.swissinfo.ch/eng/various/ikea-data-breach-affects-723000-customers-in-switzerland/92585198"
+    },
+    {
+     "id": "5510528d2dd58dd2",
+     "published": "2026-12-22T18:14:34Z",
+     "source": "rts-tech",
+     "source_name": "RTS",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Ikea, Vaudoise et Interhome sont à leur tour victimes de cyberattaques en Suisse",
+     "link": "https://www.rts.ch/info/suisse/2026/article/cyberattaques-en-suisse-ikea-vaudoise-et-interhome-vises-29457067.html?rts_source=rss_t",
+     "recap": true
+    },
+    {
+     "id": "65150da35e0184b6",
+     "published": "2026-12-22T18:54:59Z",
+     "source": "lenouvelliste",
+     "source_name": "Le Nouvelliste",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Cyberattaques en Suisse: la liste des entreprises piratées s’allonge",
+     "link": "https://www.lenouvelliste.ch/suisse/cyberattaques-en-suisse-la-liste-des-entreprises-piratees-sallonge-1526592",
+     "recap": true
+    }
+   ]
+  },
+  {
+   "id": "6be3d671770c574c",
+   "start": "2026-12-22T13:50:14Z",
+   "org": "SP",
+   "place": "Bern",
+   "canton": "BE",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "6be3d671770c574c",
+     "published": "2026-12-22T13:50:14Z",
+     "source": "watson-de",
+     "source_name": "watson",
+     "lang": "de",
+     "category": "advisory",
+     "title": "Betrüger verschicken Krypto-Mails über Newsletter-Dienst der SP",
+     "link": "https://www.watson.ch/schweiz/digital/551654114-betrueger-verschicken-krypto-mails-ueber-newsletter-dienst-der-sp"
+    },
+    {
+     "id": "982675a174028fd7",
+     "published": "2026-12-23T17:16:02Z",
+     "source": "nau",
+     "source_name": "nau.ch",
+     "lang": "de",
+     "category": "incident",
+     "title": "«Missbräuchlich»: SP-Mailadresse verschickt dubiose Krypto-Mails",
+     "link": "https://www.nau.ch/politik/bundeshaus/missbrauchlich-sp-mailadresse-verschickt-dubiose-krypto-mails-67218307"
+    }
+   ]
+  },
+  {
+   "id": "087cb2720537d3c7",
+   "start": "2026-12-21T16:01:44Z",
+   "org": "TCS",
+   "place": "Vernier",
+   "canton": "GE",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "087cb2720537d3c7",
+     "published": "2026-12-21T16:01:44Z",
+     "source": "blick-de",
+     "source_name": "Blick",
+     "lang": "de",
+     "category": "incident",
+     "title": "Schon wieder Datenklau bei TCS-Camping-Dienstleister",
+     "link": "https://www.blick.ch/schweiz/tcs-camping-neuer-datenklau-betrifft-14000-kunden/3lm7n8c"
+    }
+   ]
+  },
+  {
+   "id": "abee10c6c94d2bd8",
+   "start": "2026-12-20T08:41:50Z",
+   "org": "FMEP",
+   "place": "Sion",
+   "canton": "VS",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "34b68020",
+   "articles": [
+    {
+     "id": "abee10c6c94d2bd8",
+     "published": "2026-12-20T08:41:50Z",
+     "source": "lfm",
+     "source_name": "LFM",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Cyberattaque: données de fonctionnaires valaisans dérobées",
+     "link": "https://www.lfm.ch/actualite/suisse/romandie/cyberattaque-donnees-de-fonctionnaires-valaisans-derobees/"
+    },
+    {
+     "id": "733993ada9c516b8",
+     "published": "2026-12-20T09:21:49Z",
+     "source": "tio-ticino",
+     "source_name": "tio.ch",
+     "lang": "it",
+     "category": "incident",
+     "title": "Un altro ciberattacco: rubati i dati di migliaia di funzionari vallesani",
+     "link": "https://www.tio.ch/svizzera/cronaca/1969665/dati-attacco-vallesani-ciberattacco-funzionari-migliaia"
+    },
+    {
+     "id": "b4ec1d3c254f7772",
+     "published": "2026-12-20T09:44:34Z",
+     "source": "blick-fr",
+     "source_name": "Blick Romandie",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Les données de fonctionnaires valaisans dérobées dans une cyberattaque",
+     "link": "https://www.blick.ch/fr/suisse/romande/valais-les-donnees-de-fonctionnaires-derobees-dans-une-cyberattaque/he87kx6"
+    },
+    {
+     "id": "9dd0f00843757613",
+     "published": "2026-12-20T09:49:52Z",
+     "source": "nau",
+     "source_name": "nau.ch",
+     "lang": "de",
+     "category": "incident",
+     "title": "Cyberattacke im Wallis: Fast 20'000 E-Mail-Adressen gestohlen",
+     "link": "https://www.nau.ch/news/schweiz/cyberattacke-im-wallis-fast-20000-e-mail-adressen-gestohlen-67217785"
+    },
+    {
+     "id": "941248659e6e2afc",
+     "published": "2026-12-20T10:40:45Z",
+     "source": "srf",
+     "source_name": "SRF News",
+     "lang": "de",
+     "category": "incident",
+     "title": "Cyberangriffe und Datenlecks – Hacker erbeuten Daten von Walliser Staatsangestellten",
+     "link": "https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-hacker-erbeuten-daten-von-walliser-staatsangestellten"
+    },
+    {
+     "id": "260422f1d47aef44",
+     "published": "2026-12-20T12:50:41Z",
+     "source": "swissinfo",
+     "source_name": "Swissinfo",
+     "lang": "en",
+     "category": "incident",
+     "title": "Cyberattackers steal data of Swiss canton civil servants",
+     "link": "https://www.swissinfo.ch/eng/various/cyberattack-data-on-valais-civil-servants-stolen/92574455"
+    },
+    {
+     "id": "83d3e1a878049c4d",
+     "published": "2026-12-20T13:29:31Z",
+     "source": "thelocal",
+     "source_name": "The Local Switzerland",
+     "lang": "en",
+     "category": "incident",
+     "title": "Cyberattack steals data on police and judges in Swiss region",
+     "link": "https://www.thelocal.ch/20261220/cyberattack-steals-data-on-police-and-judges-in-swiss-region"
+    },
+    {
+     "id": "04d84161daa34bc2",
+     "published": "2026-12-20T14:22:52Z",
+     "source": "20min-de",
+     "source_name": "20 Minuten",
+     "lang": "de",
+     "category": "incident",
+     "title": "Hacker stehlen tausende Daten von Polizisten und Richtern",
+     "link": "https://www.20min.ch/story/cyberangriff-im-wallis-hacker-erbeuten-sensible-daten-von-polizisten-und-richtern-103688828"
+    },
+    {
+     "id": "d58f2a6e2e5a2b2b",
+     "published": "2026-12-20T14:24:48Z",
+     "source": "20min-fr",
+     "source_name": "20 minutes",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Le dark web sait presque tout des fonctionnaires valaisans",
+     "link": "https://www.20min.ch/fr/story/cyberattaque-le-dark-web-sait-presque-tout-des-fonctionnaires-valaisans-103688727"
+    },
+    {
+     "id": "685aebc9e2a67353",
+     "published": "2026-12-20T17:54:21Z",
+     "source": "20min-de",
+     "source_name": "20 Minuten",
+     "lang": "de",
+     "category": "incident",
+     "title": "«Hacker können sich besser als Polizisten oder Behörde ausgeben»",
+     "link": "https://www.20min.ch/story/datenklau-im-wallis-hacker-koennen-sich-besser-als-polizisten-oder-behoerde-ausgeben-103688954"
+    },
+    {
+     "id": "905f6965dabc1ae2",
+     "published": "2026-12-22T17:00:00Z",
+     "source": "lenouvelliste",
+     "source_name": "Le Nouvelliste",
+     "lang": "fr",
+     "category": "incident",
+     "title": "FMEP, Liddes, festivals: une cyberattaque chez un prestataire valaisan expose les données de nombreuses organisations",
+     "link": "https://www.lenouvelliste.ch/valais/fmep-liddes-festivals-une-cyberattaque-chez-un-prestataire-valaisan-expose-les-donnees-de-nombreuses-organisations-1526572"
+    }
+   ]
+  },
+  {
+   "id": "f4c7f9d3a0e89717",
+   "start": "2026-12-19T15:32:15Z",
+   "org": "Feratel",
+   "place": "Saanen",
+   "canton": "BE",
+   "head_office": false,
+   "in_title": false,
+   "fixes": "54d3eb78",
+   "articles": [
+    {
+     "id": "f4c7f9d3a0e89717",
+     "published": "2026-12-19T15:32:15Z",
+     "source": "blick-de",
+     "source_name": "Blick",
+     "lang": "de",
+     "category": "incident",
+     "title": "Sonne, Schnee und Cybercrime",
+     "link": "https://www.blick.ch/wirtschaft/buchungsplattform-von-feratel-gehackt-touristiker-im-cyber-stress/4nq15f5"
+    }
+   ]
+  },
+  {
+   "id": "b713db85dd5836ef",
+   "start": "2026-12-19T11:38:33Z",
+   "org": "Rolex",
+   "place": "Geneva",
+   "canton": "GE",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "b713db85dd5836ef",
+     "published": "2026-12-19T11:38:33Z",
+     "source": "20min-fr",
+     "source_name": "20 minutes",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Rolex, dernière victime en date de la vague de cyberattaques",
+     "link": "https://www.20min.ch/fr/story/securite-rolex-derniere-victime-en-date-de-la-vague-de-cyberattaques-103688266"
+    },
+    {
+     "id": "88eeb3a255885f49",
+     "published": "2026-12-19T12:23:33Z",
+     "source": "blick-fr",
+     "source_name": "Blick Romandie",
+     "lang": "fr",
+     "category": "advisory",
+     "title": "Rolex alerte ses clients contre de possibles tentatives d'hameçonnage",
+     "link": "https://www.blick.ch/fr/suisse/cyberattaque-une-fuite-de-donnees-frappe-rolex/x8cw1sf"
+    },
+    {
+     "id": "b5d9d0639ee78ee8",
+     "published": "2026-12-19T12:42:27Z",
+     "source": "letemps-cyber",
+     "source_name": "Le Temps (Cyber)",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Rolex, dernière victime d’une vague de vol de données sans précédent qui ravage la Suisse",
+     "link": "https://www.letemps.ch/cyber/cybersecurite/rolex-derniere-victime-d-une-vague-de-vol-de-donnees-sans-precedent-qui-ravage-la-suisse"
+    },
+    {
+     "id": "c7a350de5b45ff7b",
+     "published": "2026-12-21T09:31:17Z",
+     "source": "watson-fr",
+     "source_name": "watson Romandie",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Rolex à son tour victime d'une cyberattaque",
+     "link": "https://www.watson.ch/fr/suisse/securite/645422465-rolex-a-son-tour-victime-d-une-cyberattaque"
+    },
+    {
+     "id": "5d04d48a14781286",
+     "published": "2026-12-21T09:45:59Z",
+     "source": "lfm",
+     "source_name": "LFM",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Rolex victime d'une cyberattaque",
+     "link": "https://www.lfm.ch/actualite/suisse/rolex-victime-dune-cyberattaque/"
+    },
+    {
+     "id": "d65e633ac402e83e",
+     "published": "2026-12-21T10:20:02Z",
+     "source": "rts-tech",
+     "source_name": "RTS",
+     "lang": "fr",
+     "category": "incident",
+     "title": "L'horloger Rolex victime d'une cyberattaque",
+     "link": "https://www.rts.ch/info/economie/2026/article/rolex-des-donnees-clients-derobees-lors-d-une-cyberattaque-29455031.html?rts_source=rss_t"
+    }
+   ]
+  },
+  {
+   "id": "1e657bd7a23353be",
+   "start": "2026-12-18T18:47:52Z",
+   "org": "Universität Basel",
+   "place": "Basel",
+   "canton": "BS",
+   "head_office": false,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "1e657bd7a23353be",
+     "published": "2026-12-18T18:47:52Z",
+     "source": "blick-fr",
+     "source_name": "Blick Romandie",
+     "lang": "fr",
+     "category": "incident",
+     "title": "L'université de Bâle victime d'une cyberattaque",
+     "link": "https://www.blick.ch/fr/suisse/universite-de-bale-54000-enregistrements-derobes/1jcmdlk"
+    },
+    {
+     "id": "3cd5f3e930637110",
+     "published": "2026-12-23T09:34:59Z",
+     "source": "nau",
+     "source_name": "nau.ch",
+     "lang": "de",
+     "category": "incident",
+     "title": "Basel: Cyberangriff – 54'000 Datensätze entwendet",
+     "link": "https://www.nau.ch/ort/basel/basel-cyberangriff-54000-datensatze-entwendet-67218774"
+    }
+   ]
+  },
+  {
+   "id": "80b178ee6a3f47ef",
+   "start": "2026-12-18T10:24:47Z",
+   "org": "Ti&m",
+   "place": "Zurich",
+   "canton": "ZH",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "80b178ee6a3f47ef",
+     "published": "2026-12-18T10:24:47Z",
+     "source": "itmagazine",
+     "source_name": "Swiss IT Magazine",
+     "lang": "de",
+     "category": "incident",
+     "title": "Auch IT-Dienstleister Ti&m von Cyberangriff betroffen",
+     "link": "https://www.itmagazine.ch/artikel/88752/Auch_IT-Dienstleister_Tim_von_Cyberangriff_betroffen.html"
+    }
+   ]
+  },
+  {
+   "id": "6483cab8b996c4ec",
+   "start": "2026-12-18T08:50:01Z",
+   "org": "SIG",
+   "place": "Geneva",
+   "canton": "GE",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "6483cab8b996c4ec",
+     "published": "2026-12-18T08:50:01Z",
+     "source": "swissinfo",
+     "source_name": "Swissinfo",
+     "lang": "en",
+     "category": "incident",
+     "title": "Swiss utilities provider SIG falls victim to cyberattack",
+     "link": "https://www.swissinfo.ch/eng/various/geneva-sig-falls-victim-to-a-customer-data-breach/92562402"
+    }
+   ]
+  },
+  {
+   "id": "2709bbc9814dc983",
+   "start": "2026-12-17T18:59:43Z",
+   "org": "Galaxus",
+   "place": "Zurich",
+   "canton": "ZH",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "8a87c3df",
+   "articles": [
+    {
+     "id": "2709bbc9814dc983",
+     "published": "2026-12-17T18:59:43Z",
+     "source": "blick-de",
+     "source_name": "Blick",
+     "lang": "de",
+     "category": "incident",
+     "title": "Hacker melden Mega-Angriff auf Galaxus",
+     "link": "https://www.blick.ch/wirtschaft/zoo-zuerich-hack-bei-aleno-gefaehrdet-besucherdaten/s6e0f97"
+    },
+    {
+     "id": "10456e151a42856a",
+     "published": "2026-12-18T06:51:35Z",
+     "source": "20min-fr",
+     "source_name": "20 minutes",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Digitec Galaxus victime d'une vaste cyberattaque",
+     "link": "https://www.20min.ch/fr/story/une-semaine-avant-noel-digitec-galaxus-victime-d-une-vaste-cyberattaque-103687522"
+    },
+    {
+     "id": "bdc1dd2e9e5b2ae5",
+     "published": "2026-12-18T06:55:47Z",
+     "source": "itmagazine",
+     "source_name": "Swiss IT Magazine",
+     "lang": "de",
+     "category": "incident",
+     "title": "450'000 Datensätze von Digitec Galaxus angeblich in Hackerhand",
+     "link": "https://www.itmagazine.ch/artikel/88746/450000_Datensaetze_von_Digitec_Galaxus_angeblich_in_Hackerhand.html"
+    },
+    {
+     "id": "345ffe8ed6b6c51c",
+     "published": "2026-12-18T08:31:38Z",
+     "source": "srf",
+     "source_name": "SRF News",
+     "lang": "de",
+     "category": "incident",
+     "title": "Cyberangriffe und Datenlecks – Erneuter Datendiebstahl bei Galaxus-Servicepartner",
+     "link": "https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-erneuter-datendiebstahl-bei-galaxus-servicepartner"
+    },
+    {
+     "id": "4ebf976cb97b7bb5",
+     "published": "2026-12-18T08:31:38Z",
+     "source": "srf",
+     "source_name": "SRF News",
+     "lang": "de",
+     "category": "incident",
+     "title": "Anstieg wegen KI-Agenten – Erneuter Datendiebstahl bei Galaxus-Servicepartner",
+     "link": "https://www.srf.ch/news/wirtschaft/anstieg-wegen-ki-agenten-erneuter-datendiebstahl-bei-galaxus-servicepartner"
+    },
+    {
+     "id": "cb3d443dde338196",
+     "published": "2026-12-18T10:38:14Z",
+     "source": "netzwoche",
+     "source_name": "Netzwoche",
+     "lang": "de",
+     "category": "incident",
+     "title": "Hackergruppe droht Digitec Galaxus mit Veröffentlichung von Kundendaten",
+     "link": "https://www.netzwoche.ch/news/2026-12-18/hackergruppe-droht-digitec-galaxus-mit-veroeffentlichung-von-kundendaten-0"
+    },
+    {
+     "id": "061dffdb9fa66bb0",
+     "published": "2026-12-18T10:40:20Z",
+     "source": "inside-it",
+     "source_name": "Inside IT",
+     "lang": "de",
+     "category": "incident",
+     "title": "Galaxus meldet Cyberangriff auf Servicepartner",
+     "link": "https://www.inside-it.ch/galaxus-meldet-cyberangriff-auf-servicepartner-20261218"
+    },
+    {
+     "id": "5f4574215ad73bb3",
+     "published": "2026-12-18T11:38:49Z",
+     "source": "swisscybersecurity",
+     "source_name": "Swisscybersecurity.net",
+     "lang": "de",
+     "category": "incident",
+     "title": "Hackergruppe droht Digitec Galaxus mit Veröffentlichung von Kundendaten",
+     "link": "https://www.swisscybersecurity.net/news/2026-12-18/hackergruppe-droht-digitec-galaxus-mit-veroeffentlichung-von-kundendaten"
+    },
+    {
+     "id": "00c3700a3e9373bf",
+     "published": "2026-12-18T13:36:12Z",
+     "source": "lfm",
+     "source_name": "LFM",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Galaxus victime de chantage par des cybercriminels",
+     "link": "https://www.lfm.ch/actualite/suisse/galaxus-victime-de-chantage-par-des-cybercriminels/"
+    },
+    {
+     "id": "72eec9b484409cd6",
+     "published": "2026-12-18T13:36:51Z",
+     "source": "blick-fr",
+     "source_name": "Blick Romandie",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Galaxus ciblé par des hackers qui réclament une rançon",
+     "link": "https://www.blick.ch/fr/suisse/galaxus-donnees-volees-les-hackers-reclament-une-rancon/gspm844"
+    },
+    {
+     "id": "a80ca53622cd9771",
+     "published": "2026-12-18T14:08:23Z",
+     "source": "lenouvelliste",
+     "source_name": "Le Nouvelliste",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Cyberattaque: Galaxus victime de chantage par des pirates informatiques",
+     "link": "https://www.lenouvelliste.ch/suisse/cyberattaque-galaxus-victime-de-chantage-par-des-pirates-informatiques-1526132"
+    },
+    {
+     "id": "e7675c513ead23bc",
+     "published": "2026-12-18T15:45:57Z",
+     "source": "rts-tech",
+     "source_name": "RTS",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Galaxus subit un chantage par des cybercriminels après le vol de 450'000 données",
+     "link": "https://www.rts.ch/info/economie/2026/article/galaxus-victime-de-chantage-apres-le-vol-de-450-000-donnees-29452659.html?rts_source=rss_t"
+    },
+    {
+     "id": "9f655fa69d40d5a9",
+     "published": "2026-12-19T10:27:10Z",
+     "source": "srf",
+     "source_name": "SRF News",
+     "lang": "de",
+     "category": "incident",
+     "title": "Cyberangriffe und Datenlecks – Datendiebstahl bei Uni Basel +++ Galaxus bestätigt Cyberangriff",
+     "link": "https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-datendiebstahl-bei-uni-basel-galaxus-bestaetigt-cyberangriff",
+     "recap": true
+    },
+    {
+     "id": "b5d55a7299a9129c",
+     "published": "2026-12-21T10:17:26Z",
+     "source": "nau",
+     "source_name": "nau.ch",
+     "lang": "de",
+     "category": "incident",
+     "title": "Galaxus: Hacker erbeuten bei Versicherer weniger Daten als erwartet",
+     "link": "https://www.nau.ch/news/wirtschaft/galaxus-hacker-erbeuten-weniger-daten-als-ursprunglich-angenommen-67218038"
+    },
+    {
+     "id": "a2842bd998055888",
+     "published": "2026-12-21T11:52:08Z",
+     "source": "lfm",
+     "source_name": "LFM",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Galaxus: fuite de données moins importante qu'initialement estimée",
+     "link": "https://www.lfm.ch/actualite/suisse/galaxus-fuite-de-donnees-moins-importante-quinitialement-estimee/"
+    },
+    {
+     "id": "9bdaf9613cc0c32e",
+     "published": "2026-12-21T12:36:21Z",
+     "source": "srf",
+     "source_name": "SRF News",
+     "lang": "de",
+     "category": "incident",
+     "title": "Cyberangriffe und Datenlecks – Hackerangriff bei Galaxus betrifft weniger Kundendaten",
+     "link": "https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-hackerangriff-bei-galaxus-betrifft-weniger-kundendaten"
+    },
+    {
+     "id": "758644f23c9322e7",
+     "published": "2026-12-21T12:52:13Z",
+     "source": "watson-fr",
+     "source_name": "watson Romandie",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Le bilan de la cyberattaque contre Galaxus revu à la baisse",
+     "link": "https://www.watson.ch/fr/suisse/securite/335143735-le-bilan-de-la-cyberattaque-contre-galaxus-revu-a-la-baisse"
+    },
+    {
+     "id": "387bbf34228c700c",
+     "published": "2026-12-21T14:49:51Z",
+     "source": "watson-de",
+     "source_name": "watson",
+     "lang": "de",
+     "category": "incident",
+     "title": "Galaxus: Hacker erbeuten weniger Kundendaten als angenommen",
+     "link": "https://www.watson.ch/schweiz/digital/325164173-galaxus-hacker-erbeuten-weniger-kundendaten-als-angenommen"
+    },
+    {
+     "id": "2df4979bb1efaf83",
+     "published": "2026-12-21T14:57:02Z",
+     "source": "srf",
+     "source_name": "SRF News",
+     "lang": "de",
+     "category": "incident",
+     "title": "Cyberangriffe und Datenlecks – Galaxus: Hacker erbeuten weniger Kundendaten als angenommen",
+     "link": "https://www.srf.ch/news/wirtschaft/cyberangriffe-und-datenlecks-galaxus-hacker-erbeuten-weniger-kundendaten-als-angenommen"
+    }
+   ]
+  },
+  {
+   "id": "9ca045d87aac6aba",
+   "start": "2026-12-17T18:49:12Z",
+   "org": "Zoo Zürich",
+   "place": "Zurich",
+   "canton": "ZH",
+   "head_office": false,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "9ca045d87aac6aba",
+     "published": "2026-12-17T18:49:12Z",
+     "source": "20min-fr",
+     "source_name": "20 minutes",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Le Zoo de Zurich victime à son tour d'une cyberattaque",
+     "link": "https://www.20min.ch/fr/story/zurich-le-zoo-de-zurich-victime-a-son-tour-d-une-cyberattaque-103687406"
+    }
+   ]
+  },
+  {
+   "id": "66a5b122051f97ec",
+   "start": "2026-12-17T15:59:36Z",
+   "org": "Omega",
+   "place": "Biel",
+   "canton": "BE",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "66a5b122051f97ec",
+     "published": "2026-12-17T15:59:36Z",
+     "source": "ictjournal",
+     "source_name": "ICTjournal (news)",
+     "lang": "fr",
+     "category": "incident",
+     "title": "En bref: Omega, Axpo, Swica… nouvelle série noire sur le front cyber suisse",
+     "link": "https://www.ictjournal.ch/news/2026-12-17/en-bref-omega-axpo-swica-nouvelle-serie-noire-sur-le-front-cyber-suisse",
+     "recap": true
+    }
+   ]
+  },
+  {
+   "id": "1b40abcdce9832c5",
+   "start": "2026-12-17T08:53:47Z",
+   "org": "Aleno",
+   "place": "Zurich",
+   "canton": "ZH",
+   "head_office": false,
+   "in_title": true,
+   "fixes": "e92e8201",
+   "articles": [
+    {
+     "id": "1b40abcdce9832c5",
+     "published": "2026-12-17T08:53:47Z",
+     "source": "20min-de",
+     "source_name": "20 Minuten",
+     "lang": "de",
+     "category": "incident",
+     "title": "Achtung, Betrugsfalle: Auch Kronenhalle warnt ihre Gäste",
+     "link": "https://www.20min.ch/story/cyberangriff-achtung-betrugsfalle-gastro-reservationssystem-gehackt-103686923"
+    },
+    {
+     "id": "f742a1e4160a4bbf",
+     "published": "2026-12-17T09:49:26Z",
+     "source": "blick-de",
+     "source_name": "Blick",
+     "lang": "de",
+     "category": "incident",
+     "title": "Mega-Cyberangriff auf Restaurants in der ganzen Schweiz",
+     "link": "https://www.blick.ch/wirtschaft/mega-cyberangriff-auf-restaurants-in-der-ganzen-schweiz/z7hx4rp"
+    },
+    {
+     "id": "e3c806ff1e968676",
+     "published": "2026-12-17T20:21:48Z",
+     "source": "blick-fr",
+     "source_name": "Blick Romandie",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Une vaste cyberattaque vise les restaurants de toute la Suisse",
+     "link": "https://www.blick.ch/fr/suisse/police-une-cyberattaque-vise-les-restaurants-de-toute-la-suisse/sm3666c"
+    },
+    {
+     "id": "196cfa734bcbb1da",
+     "published": "2026-12-18T09:53:46Z",
+     "source": "lfm",
+     "source_name": "LFM",
+     "lang": "fr",
+     "category": "advisory",
+     "title": "Cyberattaques: GastroSuisse appelle les restaurants à la vigilance",
+     "link": "https://www.lfm.ch/actualite/suisse/cyberattaques-gastrosuisse-appelle-les-restaurants-a-la-vigilance/"
+    },
+    {
+     "id": "9749cf92f9fa2204",
+     "published": "2026-12-18T09:55:18Z",
+     "source": "tio-ticino",
+     "source_name": "tio.ch",
+     "lang": "it",
+     "category": "incident",
+     "title": "Hacker in azione: presa di mira anche GastroSuisse",
+     "link": "https://www.tio.ch/svizzera/attualita/1969381/attacco-gastrosuisse-clienti-associazione-invita"
+    },
+    {
+     "id": "aa50866d80c3c037",
+     "published": "2026-12-18T14:16:33Z",
+     "source": "inside-it",
+     "source_name": "Inside IT",
+     "lang": "de",
+     "category": "incident",
+     "title": "Cyberangriff auf Gastro-Reservationssystem Aleno",
+     "link": "https://www.inside-it.ch/cyberangriff-auf-gastro-reservationssystem-aleno-20261218"
+    },
+    {
+     "id": "b48e3ba219ee9b73",
+     "published": "2026-12-18T18:36:16Z",
+     "source": "blick-de",
+     "source_name": "Blick",
+     "lang": "de",
+     "category": "incident",
+     "title": "Aleno nimmt nach Hacker-Angriffen Stellung",
+     "link": "https://www.blick.ch/schweiz/cyberangriffe-systembetreiberin-aleno-bezieht-stellung/4mtcz5t"
+    },
+    {
+     "id": "bfdb7f9fb24c8a7d",
+     "published": "2026-12-18T19:20:24Z",
+     "source": "20min-de",
+     "source_name": "20 Minuten",
+     "lang": "de",
+     "category": "incident",
+     "title": "Daten von Restaurantgästen erbeutet: Nun ist das Ausmass bekannt",
+     "link": "https://www.20min.ch/story/cyberangriff-auf-aleno-daten-von-restaurantgaesten-erbeutet-nun-ist-das-ausmass-bekannt-103687996"
+    }
+   ]
+  },
+  {
+   "id": "00e67c4e5efc4c12",
+   "start": "2026-12-16T18:51:59Z",
+   "org": "Dolder Grand",
+   "place": "Zurich",
+   "canton": "ZH",
+   "head_office": false,
+   "in_title": false,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "00e67c4e5efc4c12",
+     "published": "2026-12-16T18:51:59Z",
+     "source": "20min-de",
+     "source_name": "20 Minuten",
+     "lang": "de",
+     "category": "incident",
+     "title": "Hacking-Welle trifft Tausende Hotels: Das musst du jetzt wissen",
+     "link": "https://www.20min.ch/story/scam-versuche-hacking-welle-trifft-tausende-hotels-das-musst-du-jetzt-wissen-103686546"
+    },
+    {
+     "id": "8d95ac1342f9b7cc",
+     "published": "2026-12-17T06:56:42Z",
+     "source": "20min-fr",
+     "source_name": "20 minutes",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Gare à vous: une vague de piratage frappe des milliers d'hôtels",
+     "link": "https://www.20min.ch/fr/story/tentatives-d-escroquerie-gare-a-vous-une-vague-de-piratage-frappe-des-milliers-d-hotels-103686687"
+    }
+   ]
+  },
+  {
+   "id": "e4f3cae6e599bde7",
+   "start": "2026-12-16T15:30:03Z",
+   "org": "Axpo",
+   "place": "Baden",
+   "canton": "AG",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "bebc3e18",
+   "articles": [
+    {
+     "id": "e4f3cae6e599bde7",
+     "published": "2026-12-16T15:30:03Z",
+     "source": "20min-de",
+     "source_name": "20 Minuten",
+     "lang": "de",
+     "category": "incident",
+     "title": "Hackerangriff trifft grössten Stromversorger der Schweiz",
+     "link": "https://www.20min.ch/story/hackerangriff-auf-axpo-groesster-stromversorger-der-schweiz-im-visier-103686501"
+    },
+    {
+     "id": "4309c9ec547cef9f",
+     "published": "2026-12-16T15:37:46Z",
+     "source": "lfm",
+     "source_name": "LFM",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Axpo victime d'une cyberattaque",
+     "link": "https://www.lfm.ch/actualite/suisse/axpo-victime-dune-cyberattaque/"
+    },
+    {
+     "id": "09d26fd1b769fdaf",
+     "published": "2026-12-16T15:58:40Z",
+     "source": "lenouvelliste",
+     "source_name": "Le Nouvelliste",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Axpo victime d’une cyberattaque",
+     "link": "https://www.lenouvelliste.ch/suisse/suisse-le-plus-grand-producteur-delectricite-du-pays-axpo-victime-dune-cyberattaque-1525818"
+    },
+    {
+     "id": "d1b65af682b97617",
+     "published": "2026-12-16T16:38:57Z",
+     "source": "srf",
+     "source_name": "SRF News",
+     "lang": "de",
+     "category": "incident",
+     "title": "Massnahmen eingeleitet – Axpo von Cyberangriff betroffen – Stromversorgung läuft normal",
+     "link": "https://www.srf.ch/news/schweiz/massnahmen-eingeleitet-axpo-von-cyberangriff-betroffen-stromversorgung-laeuft-normal"
+    },
+    {
+     "id": "0eca08f7bca79966",
+     "published": "2026-12-16T17:58:04Z",
+     "source": "rts-tech",
+     "source_name": "RTS",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Axpo victime d'une cyberattaque, ses infrastructures énergétiques fonctionnent normalement",
+     "link": "https://www.rts.ch/info/economie/2026/article/axpo-victime-d-une-cyberattaque-29450533.html?rts_source=rss_t"
+    },
+    {
+     "id": "a30a33be04242694",
+     "published": "2026-12-17T10:03:49Z",
+     "source": "inside-it",
+     "source_name": "Inside IT",
+     "lang": "de",
+     "category": "incident",
+     "title": "Axpo fällt Cyberangreifern zum Opfer",
+     "link": "https://www.inside-it.ch/axpo-faellt-cyberangreifern-zum-opfer-20261217"
+    },
+    {
+     "id": "525d3d7760ed47f0",
+     "published": "2026-12-17T10:45:15Z",
+     "source": "netzwoche",
+     "source_name": "Netzwoche",
+     "lang": "de",
+     "category": "incident",
+     "title": "Cyberangriff trifft Energiekonzern Axpo",
+     "link": "https://www.netzwoche.ch/news/2026-12-17/cyberangriff-trifft-energiekonzern-axpo"
+    },
+    {
+     "id": "2d4cb40c118488ba",
+     "published": "2026-12-17T11:44:18Z",
+     "source": "swisscybersecurity",
+     "source_name": "Swisscybersecurity.net",
+     "lang": "de",
+     "category": "incident",
+     "title": "Cyberangriff trifft Energiekonzern Axpo",
+     "link": "https://www.swisscybersecurity.net/news/2026-12-17/cyberangriff-trifft-energiekonzern-axpo"
+    },
+    {
+     "id": "4c770bd04acf5c87",
+     "published": "2026-12-17T12:29:23Z",
+     "source": "itmagazine",
+     "source_name": "Swiss IT Magazine",
+     "lang": "de",
+     "category": "incident",
+     "title": "Axpo meldet Cyberangriff",
+     "link": "https://www.itmagazine.ch/artikel/88742/Axpo_meldet_Cyberangriff.html"
+    },
+    {
+     "id": "7ec13bbdf8970ef2",
+     "published": "2026-12-22T20:35:50Z",
+     "source": "nau",
+     "source_name": "nau.ch",
+     "lang": "de",
+     "category": "incident",
+     "title": "Axpo-Cyberangriff betrifft Daten von Mitarbeitenden",
+     "link": "https://www.nau.ch/news/wirtschaft/axpo-cyberangriff-betrifft-daten-von-mitarbeitenden-67218581"
+    }
+   ]
+  },
+  {
+   "id": "20a8bc8a94faab04",
+   "start": "2026-12-16T11:02:52Z",
+   "org": "Feldschlösschen",
+   "place": "Rheinfelden",
+   "canton": "AG",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "20a8bc8a94faab04",
+     "published": "2026-12-16T11:02:52Z",
+     "source": "netzwoche",
+     "source_name": "Netzwoche",
+     "lang": "de",
+     "category": "incident",
+     "title": "Hacker erbeuten Daten von 4850 Feldschlösschen-Geschäftskunden",
+     "link": "https://www.netzwoche.ch/news/2026-12-16/hacker-erbeuten-daten-von-4850-feldschloesschen-geschaeftskunden"
+    },
+    {
+     "id": "66c7d4e0262a5e22",
+     "published": "2026-12-16T12:02:34Z",
+     "source": "swisscybersecurity",
+     "source_name": "Swisscybersecurity.net",
+     "lang": "de",
+     "category": "incident",
+     "title": "Hacker erbeuten Daten von 4850 Feldschlösschen-Geschäftskunden",
+     "link": "https://www.swisscybersecurity.net/news/2026-12-16/hacker-erbeuten-daten-von-4850-feldschloesschen-geschaeftskunden"
+    }
+   ]
+  },
+  {
+   "id": "6f7d0aa246f68747",
+   "start": "2026-12-16T10:49:39Z",
+   "org": "Galliker",
+   "place": "Altishofen",
+   "canton": "LU",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "6f7d0aa246f68747",
+     "published": "2026-12-16T10:49:39Z",
+     "source": "inside-it",
+     "source_name": "Inside IT",
+     "lang": "de",
+     "category": "incident",
+     "title": "Cyberangriff trifft Galliker (Update)",
+     "link": "https://www.inside-it.ch/cyberangriff-trifft-galliker-20261216"
+    }
+   ]
+  },
+  {
+   "id": "68d27dc18d18d51e",
+   "start": "2026-12-16T10:47:54Z",
+   "org": "Titlisbahnen",
+   "place": "Engelberg",
+   "canton": "OW",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "68d27dc18d18d51e",
+     "published": "2026-12-16T10:47:54Z",
+     "source": "inside-it",
+     "source_name": "Inside IT",
+     "lang": "de",
+     "category": "incident",
+     "title": "Titlisbahnen melden Cyberangriff",
+     "link": "https://www.inside-it.ch/titlisbahnen-melden-cyberangriff-20261216"
+    }
+   ]
+  },
+  {
+   "id": "6f4fce817f17fab4",
+   "start": "2026-12-16T09:42:52Z",
+   "org": "Transports publics lausannois",
+   "place": "Lausanne",
+   "canton": "VD",
+   "head_office": false,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "6f4fce817f17fab4",
+     "published": "2026-12-16T09:42:52Z",
+     "source": "blick-fr",
+     "source_name": "Blick Romandie",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Les transports publics lausannois victimes d’une cyberattaque",
+     "link": "https://www.blick.ch/fr/suisse/romande/lausanne-une-panne-informatique-perturbe-les-tl/tsfvj1j"
+    },
+    {
+     "id": "31bf3f09d5094f9d",
+     "published": "2026-12-16T10:03:42Z",
+     "source": "lfm",
+     "source_name": "LFM",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Une cyberattaque perturbe l'informatique des tl",
+     "link": "https://www.lfm.ch/actualite/suisse/romandie/vaud/lausanne/lausanne-une-cyberattaque-perturbe-linformatique-des-tl/"
+    },
+    {
+     "id": "97b949192af1f0a2",
+     "published": "2026-12-16T16:06:25Z",
+     "source": "ictjournal",
+     "source_name": "ICTjournal (news)",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Les transports publics lausannois à leur tour victimes d’une cyberattaque",
+     "link": "https://www.ictjournal.ch/news/2026-12-16/les-transports-publics-lausannois-a-leur-tour-victimes-dune-cyberattaque"
+    },
+    {
+     "id": "1d99da91277e1148",
+     "published": "2026-12-17T15:19:32Z",
+     "source": "inside-it",
+     "source_name": "Inside IT",
+     "lang": "de",
+     "category": "incident",
+     "title": "Lausanner Verkehrsbetriebe von Cyberangriff ausgebremst",
+     "link": "https://www.inside-it.ch/lausanner-verkehrsbetriebe-von-cyberangriff-ausgebremst-20261217"
+    },
+    {
+     "id": "a1605fe32f4e0542",
+     "published": "2026-12-18T09:43:01Z",
+     "source": "netzwoche",
+     "source_name": "Netzwoche",
+     "lang": "de",
+     "category": "incident",
+     "title": "Cyberangriff trifft Lausanner Verkehrsbetriebe",
+     "link": "https://www.netzwoche.ch/news/2026-12-18/cyberangriff-trifft-lausanner-verkehrsbetriebe"
+    },
+    {
+     "id": "7847e47f91d79cd4",
+     "published": "2026-12-18T10:42:43Z",
+     "source": "swisscybersecurity",
+     "source_name": "Swisscybersecurity.net",
+     "lang": "de",
+     "category": "incident",
+     "title": "Cyberangriff trifft Lausanner Verkehrsbetriebe",
+     "link": "https://www.swisscybersecurity.net/news/2026-12-18/cyberangriff-trifft-lausanner-verkehrsbetriebe"
+    },
+    {
+     "id": "72b48dc11109ff22",
+     "published": "2026-12-18T16:12:20Z",
+     "source": "20min-fr",
+     "source_name": "20 minutes",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Des données personnelles volées lors d’une cyberattaque des TL",
+     "link": "https://www.20min.ch/fr/story/vaud-des-donnees-personnelles-volees-lors-d-une-cyberattaque-des-tl-103687923"
+    },
+    {
+     "id": "303ec69a34bace4f",
+     "published": "2026-12-18T16:29:18Z",
+     "source": "lfm",
+     "source_name": "LFM",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Cyberattaque au tl: des données clients ont été volées",
+     "link": "https://www.lfm.ch/actualite/suisse/romandie/vaud/lausanne/cyberattaque-au-tl-des-donnees-clients-ont-ete-volees/"
+    }
+   ]
+  },
+  {
+   "id": "1c194a70cdcf98fe",
+   "start": "2026-12-16T05:48:21Z",
+   "org": "Terre des hommes",
+   "place": "Lausanne",
+   "canton": "VD",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "d16350c0",
+   "articles": [
+    {
+     "id": "1c194a70cdcf98fe",
+     "published": "2026-12-16T05:48:21Z",
+     "source": "20min-de",
+     "source_name": "20 Minuten",
+     "lang": "de",
+     "category": "incident",
+     "title": "Hacker greifen Kinderhilfswerk Terre des hommes an",
+     "link": "https://www.20min.ch/story/daten-von-spendern-hacker-greifen-kinderhilfswerk-terre-des-hommes-an-103686161"
+    },
+    {
+     "id": "b0fec320ba4dc845",
+     "published": "2026-12-16T10:22:52Z",
+     "source": "inside-it",
+     "source_name": "Inside IT",
+     "lang": "de",
+     "category": "incident",
+     "title": "Hilfswerk Terre des hommes erleidet Datenabfluss",
+     "link": "https://www.inside-it.ch/hilfswerk-terre-des-hommes-erleidet-datenabfluss-20261216"
+    }
+   ]
+  },
+  {
+   "id": "634bae013d6902b9",
+   "start": "2026-12-15T10:37:46Z",
+   "org": "Fischerei- und Jagdverwaltung",
+   "place": "",
+   "canton": "",
+   "head_office": false,
+   "in_title": true,
+   "fixes": "79c00cb3",
+   "articles": [
+    {
+     "id": "634bae013d6902b9",
+     "published": "2026-12-15T10:37:46Z",
+     "source": "20min-de",
+     "source_name": "20 Minuten",
+     "lang": "de",
+     "category": "incident",
+     "title": "Nach Cyberangriff: Fischer und Jäger müssen wieder Papier zücken",
+     "link": "https://www.20min.ch/story/system-abgeschaltet-nach-cyberangriff-fischer-und-jaeger-muessen-wieder-papier-zuecken-103685807"
+    },
+    {
+     "id": "b89b333e4f1f443e",
+     "published": "2026-12-15T14:35:47Z",
+     "source": "inside-it",
+     "source_name": "Inside IT",
+     "lang": "de",
+     "category": "incident",
+     "title": "Kantone nehmen nach Cyberangriff Fischerei- und Jagdverwaltung vom Netz",
+     "link": "https://www.inside-it.ch/kantone-nehmen-nach-cyberangriff-fischerei-und-jagdverwaltung-vom-netz-20261215"
+    },
+    {
+     "id": "489b88587f77020e",
+     "published": "2026-12-23T16:17:11Z",
+     "source": "srf",
+     "source_name": "SRF News",
+     "lang": "de",
+     "category": "incident",
+     "title": "Auswirkung Hackerangriff – Umsatzeinbussen: Keine Fischereipatente wegen Hackerangriff",
+     "link": "https://www.srf.ch/news/schweiz/auswirkung-hackerangriff-umsatzeinbussen-keine-fischereipatente-wegen-hackerangriff"
+    }
+   ]
+  },
+  {
+   "id": "e049037578a11bf8",
+   "start": "2026-12-14T14:50:46Z",
+   "org": "Swica",
+   "place": "Winterthur",
+   "canton": "ZH",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "e049037578a11bf8",
+     "published": "2026-12-14T14:50:46Z",
+     "source": "lfm",
+     "source_name": "LFM",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Swica à son tour victime d'une cyberattaque",
+     "link": "https://www.lfm.ch/actualite/suisse/swica-a-son-tour-victime-dune-cyberattaque/"
+    },
+    {
+     "id": "557bb1b9c59793c6",
+     "published": "2026-12-14T14:57:03Z",
+     "source": "inside-it",
+     "source_name": "Inside IT",
+     "lang": "de",
+     "category": "incident",
+     "title": "Swica meldet Cybervorfall",
+     "link": "https://www.inside-it.ch/swica-meldet-cybervorfall-20261214"
+    },
+    {
+     "id": "d5df788ca5c45140",
+     "published": "2026-12-15T08:42:37Z",
+     "source": "netzwoche",
+     "source_name": "Netzwoche",
+     "lang": "de",
+     "category": "incident",
+     "title": "Swica meldet IT-Sicherheitsvorfall",
+     "link": "https://www.netzwoche.ch/news/2026-12-15/swica-meldet-it-sicherheitsvorfall"
+    },
+    {
+     "id": "82ddc87ab96e1242",
+     "published": "2026-12-15T09:20:49Z",
+     "source": "swisscybersecurity",
+     "source_name": "Swisscybersecurity.net",
+     "lang": "de",
+     "category": "incident",
+     "title": "Swica meldet IT-Sicherheitsvorfall",
+     "link": "https://www.swisscybersecurity.net/news/2026-12-15/swica-meldet-it-sicherheitsvorfall"
+    }
+   ]
+  },
+  {
+   "id": "0f5f1dfc2b1e0b64",
+   "start": "2026-12-14T09:38:02Z",
+   "org": "Primarschule Wilen",
+   "place": "Wilen",
+   "canton": "TG",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "0f5f1dfc2b1e0b64",
+     "published": "2026-12-14T09:38:02Z",
+     "source": "inside-it",
+     "source_name": "Inside IT",
+     "lang": "de",
+     "category": "incident",
+     "title": "Cyberkriminelle greifen Primarschule Wilen an",
+     "link": "https://www.inside-it.ch/cyberkriminelle-greifen-primarschule-wilen-an-20261214"
+    }
+   ]
+  },
+  {
+   "id": "aaacfde5be407f1a",
+   "start": "2026-12-11T12:19:14Z",
+   "org": "Bedag",
+   "place": "Bern",
+   "canton": "BE",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "aaacfde5be407f1a",
+     "published": "2026-12-11T12:19:14Z",
+     "source": "itmagazine",
+     "source_name": "Swiss IT Magazine",
+     "lang": "de",
+     "category": "incident",
+     "title": "Auch Bedag Informatik von Cyberangriff betroffen",
+     "link": "https://www.itmagazine.ch/artikel/88706/Auch_Bedag_Informatik_von_Cyberangriff_betroffen.html"
+    },
+    {
+     "id": "ac411abcb766970f",
+     "published": "2026-12-11T13:24:51Z",
+     "source": "inside-it",
+     "source_name": "Inside IT",
+     "lang": "de",
+     "category": "incident",
+     "title": "Cyberangriff auf Bedag (Update)",
+     "link": "https://www.inside-it.ch/cyberangriff-auf-bedag-20261211"
+    },
+    {
+     "id": "c38a56b6c4f3d2c9",
+     "published": "2026-12-11T13:41:07Z",
+     "source": "netzwoche",
+     "source_name": "Netzwoche",
+     "lang": "de",
+     "category": "incident",
+     "title": "Cyberkriminelle greifen IT-Infrastruktur der Bedag an",
+     "link": "https://www.netzwoche.ch/news/2026-12-11/cyberkriminelle-greifen-it-infrastruktur-der-bedag-an"
+    },
+    {
+     "id": "d05a184bbf09de05",
+     "published": "2026-12-11T14:40:33Z",
+     "source": "swisscybersecurity",
+     "source_name": "Swisscybersecurity.net",
+     "lang": "de",
+     "category": "incident",
+     "title": "Cyberkriminelle greifen IT-Infrastruktur der Bedag an",
+     "link": "https://www.swisscybersecurity.net/news/2026-12-11/cyberkriminelle-greifen-it-infrastruktur-der-bedag-an"
+    }
+   ]
+  },
+  {
+   "id": "37fdf2312734b68c",
+   "start": "2026-12-11T11:17:52Z",
+   "org": "Mobiliar",
+   "place": "Bern",
+   "canton": "BE",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "37fdf2312734b68c",
+     "published": "2026-12-11T11:17:52Z",
+     "source": "inside-it",
+     "source_name": "Inside IT",
+     "lang": "de",
+     "category": "incident",
+     "title": "Datenabfluss bei der Mobiliar",
+     "link": "https://www.inside-it.ch/datenabfluss-bei-der-mobiliar-20261211"
+    },
+    {
+     "id": "855bf530dac6d303",
+     "published": "2026-12-11T11:21:31Z",
+     "source": "lfm",
+     "source_name": "LFM",
+     "lang": "fr",
+     "category": "incident",
+     "title": "La Mobilière limite ses services après une cyberattaque",
+     "link": "https://www.lfm.ch/actualite/suisse/la-mobiliere-limite-ses-services-apres-une-cyberattaque/"
+    },
+    {
+     "id": "ea6f196ecc340e7b",
+     "published": "2026-12-11T15:30:28Z",
+     "source": "netzwoche",
+     "source_name": "Netzwoche",
+     "lang": "de",
+     "category": "incident",
+     "title": "Mobiliar sperrt Kundenportal und App nach Cyberangriff",
+     "link": "https://www.netzwoche.ch/news/2026-12-11/mobiliar-sperrt-kundenportal-und-app-nach-cyberangriff"
+    },
+    {
+     "id": "3a968ed29c961295",
+     "published": "2026-12-11T16:29:21Z",
+     "source": "swisscybersecurity",
+     "source_name": "Swisscybersecurity.net",
+     "lang": "de",
+     "category": "incident",
+     "title": "Mobiliar sperrt Kundenportal und App nach Cyberangriff",
+     "link": "https://www.swisscybersecurity.net/news/2026-12-11/mobiliar-sperrt-kundenportal-und-app-nach-cyberangriff"
+    }
+   ]
+  },
+  {
+   "id": "18906140e1a1a90b",
+   "start": "2026-12-11T09:07:42Z",
+   "org": "Rhätische Bahn",
+   "place": "Chur",
+   "canton": "GR",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "18906140e1a1a90b",
+     "published": "2026-12-11T09:07:42Z",
+     "source": "netzwoche",
+     "source_name": "Netzwoche",
+     "lang": "de",
+     "category": "incident",
+     "title": "Cyberkriminelle dringen in die Buchungsplattform der Rhätischen Bahn ein",
+     "link": "https://www.netzwoche.ch/news/2026-12-11/cyberkriminelle-dringen-in-die-buchungsplattform-der-rhaetischen-bahn-ein"
+    },
+    {
+     "id": "a388be8750fc5b35",
+     "published": "2026-12-11T10:06:45Z",
+     "source": "swisscybersecurity",
+     "source_name": "Swisscybersecurity.net",
+     "lang": "de",
+     "category": "incident",
+     "title": "Cyberkriminelle dringen in die Buchungsplattform der Rhätischen Bahn ein",
+     "link": "https://www.swisscybersecurity.net/news/2026-12-11/cyberkriminelle-dringen-in-die-buchungsplattform-der-rhaetischen-bahn-ein"
+    }
+   ]
+  },
+  {
+   "id": "6354878cc46cfeb8",
+   "start": "2026-12-10T12:19:16Z",
+   "org": "Läderach",
+   "place": "Glarus",
+   "canton": "GL",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "6354878cc46cfeb8",
+     "published": "2026-12-10T12:19:16Z",
+     "source": "inside-it",
+     "source_name": "Inside IT",
+     "lang": "de",
+     "category": "incident",
+     "title": "Kundendaten von Chocolatier Läderach gestohlen",
+     "link": "https://www.inside-it.ch/kundendaten-von-chocolatier-laederach-gestohlen-20261210"
+    },
+    {
+     "id": "25d530fcf2bd7cfc",
+     "published": "2026-12-11T08:37:50Z",
+     "source": "netzwoche",
+     "source_name": "Netzwoche",
+     "lang": "de",
+     "category": "incident",
+     "title": "Chocolatier Läderach meldet Abfluss von Kundendaten",
+     "link": "https://www.netzwoche.ch/news/2026-12-11/chocolatier-laederach-meldet-abfluss-von-kundendaten"
+    },
+    {
+     "id": "6fd38ef8d620430f",
+     "published": "2026-12-11T09:36:43Z",
+     "source": "swisscybersecurity",
+     "source_name": "Swisscybersecurity.net",
+     "lang": "de",
+     "category": "incident",
+     "title": "Chocolatier Läderach meldet Abfluss von Kundendaten",
+     "link": "https://www.swisscybersecurity.net/news/2026-12-11/chocolatier-laederach-meldet-abfluss-von-kundendaten"
+    }
+   ]
+  },
+  {
+   "id": "4a8e103dd780ac92",
+   "start": "2026-12-09T17:45:11Z",
+   "org": "Abacus",
+   "place": "Wittenbach",
+   "canton": "SG",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "4a8e103dd780ac92",
+     "published": "2026-12-09T17:45:11Z",
+     "source": "20min-de",
+     "source_name": "20 Minuten",
+     "lang": "de",
+     "category": "incident",
+     "title": "Server vom Netz: KI-Cyberattacke auf Schweizer Softwarefirma",
+     "link": "https://www.20min.ch/story/abacus-research-ag-server-vom-netz-ki-cyberattacke-auf-schweizer-softwarefirma-103682405"
+    },
+    {
+     "id": "18894337c68c6cf5",
+     "published": "2026-12-10T06:53:55Z",
+     "source": "itmagazine",
+     "source_name": "Swiss IT Magazine",
+     "lang": "de",
+     "category": "incident",
+     "title": "Abacus von Hackerangriff betroffen",
+     "link": "https://www.itmagazine.ch/artikel/88689/Abacus_von_Hackerangriff_betroffen.html"
+    },
+    {
+     "id": "61a8f1e24c4a0dea",
+     "published": "2026-12-10T08:42:59Z",
+     "source": "inside-it",
+     "source_name": "Inside IT",
+     "lang": "de",
+     "category": "incident",
+     "title": "Cyberangriff trifft Abacus (Update)",
+     "link": "https://www.inside-it.ch/cyberangriff-trifft-abacus-20261210"
+    },
+    {
+     "id": "9553fb5d57148e80",
+     "published": "2026-12-10T11:38:22Z",
+     "source": "ictjournal",
+     "source_name": "ICTjournal (news)",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Abacus Research fait face à une cyberattaque assistée par l’IA",
+     "link": "https://www.ictjournal.ch/news/2026-12-10/abacus-research-fait-face-a-une-cyberattaque-assistee-par-lia"
+    },
+    {
+     "id": "82ed095dd2be965d",
+     "published": "2026-12-11T04:26:06Z",
+     "source": "itmagazine",
+     "source_name": "Swiss IT Magazine",
+     "lang": "de",
+     "category": "incident",
+     "title": "Cyberangriff auf Abacus: E-Business- und EDI-Dienste bleiben offline",
+     "link": "https://www.itmagazine.ch/artikel/88699/Cyberangriff_auf_Abacus_E-Business-_und_EDI-Dienste_bleiben_offline.html"
+    },
+    {
+     "id": "29d0b3b98917bfca",
+     "published": "2026-12-11T08:23:04Z",
+     "source": "netzwoche",
+     "source_name": "Netzwoche",
+     "lang": "de",
+     "category": "incident",
+     "title": "Update: Abacus kehrt nach Cyberangriff schrittweise zum Normalbetrieb zurück",
+     "link": "https://www.netzwoche.ch/news/2026-12-09/abacus-research-kaempft-gegen-ki-gestuetzten-cyberangriff"
+    },
+    {
+     "id": "c88f338d8994a08b",
+     "published": "2026-12-11T09:23:58Z",
+     "source": "swisscybersecurity",
+     "source_name": "Swisscybersecurity.net",
+     "lang": "de",
+     "category": "incident",
+     "title": "Update: Abacus kehrt nach Cyberangriff schrittweise zum Normalbetrieb zurück",
+     "link": "https://www.swisscybersecurity.net/news/2026-12-09/abacus-research-kaempft-gegen-ki-gestuetzten-cyberangriff"
+    },
+    {
+     "id": "2f69a697cc412b1c",
+     "published": "2026-12-14T12:06:59Z",
+     "source": "inside-it",
+     "source_name": "Inside IT",
+     "lang": "de",
+     "category": "incident",
+     "title": "Abacus-Systeme nach Cybervorfall stabilisiert",
+     "link": "https://www.inside-it.ch/abacus-systeme-nach-cybervorfall-stabilisiert-20261214"
+    },
+    {
+     "id": "70a28e0b8c765060",
+     "published": "2026-12-16T12:40:08Z",
+     "source": "itmagazine",
+     "source_name": "Swiss IT Magazine",
+     "lang": "de",
+     "category": "incident",
+     "title": "Kein Lösegeld bezahlt: Abacus schliesst Untersuchung zum Cyberangriff",
+     "link": "https://www.itmagazine.ch/artikel/88733/Kein_Loesegeld_bezahlt_Abacus_schliesst_Untersuchung_zum_Cyberangriff.html"
+    }
+   ]
+  },
+  {
+   "id": "60b5bb6d5b156684",
+   "start": "2026-12-09T13:14:38Z",
+   "org": "Computerschule Bern",
+   "place": "Bern",
+   "canton": "BE",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "60b5bb6d5b156684",
+     "published": "2026-12-09T13:14:38Z",
+     "source": "inside-it",
+     "source_name": "Inside IT",
+     "lang": "de",
+     "category": "incident",
+     "title": "Computerschule Bern erleidet Ransomware-Angriff",
+     "link": "https://www.inside-it.ch/computerschule-bern-erleidet-ransomware-angriff-20261209"
+    }
+   ]
+  },
+  {
+   "id": "7d79eb46e7c5af1c",
+   "start": "2026-12-09T10:19:34Z",
+   "org": "Infomaniak",
+   "place": "Geneva",
+   "canton": "GE",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "7d79eb46e7c5af1c",
+     "published": "2026-12-09T10:19:34Z",
+     "source": "itmagazine",
+     "source_name": "Swiss IT Magazine",
+     "lang": "de",
+     "category": "incident",
+     "title": "Cyberangriff auf Backup-Server von Infomaniak",
+     "link": "https://www.itmagazine.ch/artikel/88685/Cyberangriff_auf_Backup-Server_von_Infomaniak.html"
+    }
+   ]
+  },
+  {
+   "id": "eef7ac5e27b895bf",
+   "start": "2026-12-07T19:21:33Z",
+   "org": "Nestlé",
+   "place": "Vevey",
+   "canton": "VD",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "eef7ac5e27b895bf",
+     "published": "2026-12-07T19:21:33Z",
+     "source": "letemps-cyber",
+     "source_name": "Le Temps (Cyber)",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Nestlé enquête sur une possible cyberattaque: des pirates réclament 80 millions de dollars de rançon",
+     "link": "https://www.letemps.ch/cyber/cybersecurite/cyberattaque-nestle-serait-victime-d-une-tentative-d-extorsion-de-80-millions-de-dollars"
+    },
+    {
+     "id": "ac104d606028b64e",
+     "published": "2026-12-07T19:34:39Z",
+     "source": "20min-de",
+     "source_name": "20 Minuten",
+     "lang": "de",
+     "category": "incident",
+     "title": "Cyberangriff auf Nestlé? Hacker fordern Millionen Dollar",
+     "link": "https://www.20min.ch/story/cyberangriff-360-000-dateien-von-nestle-geklaut-hacker-fordern-80-millionen-103681126"
+    },
+    {
+     "id": "c19c6001c920b227",
+     "published": "2026-12-07T20:21:23Z",
+     "source": "rts-tech",
+     "source_name": "RTS",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Des pirates informatiques affirment avoir volé des données à Nestlé et réclament une rançon",
+     "link": "https://www.rts.ch/info/economie/2026/article/possible-cyberattaque-chez-nestle-80-millions-reclames-29440694.html?rts_source=rss_t"
+    },
+    {
+     "id": "f904a8a6396996cc",
+     "published": "2026-12-08T17:19:37Z",
+     "source": "letemps-cyber",
+     "source_name": "Le Temps (Cyber)",
+     "lang": "fr",
+     "category": "other",
+     "title": "«L’attaque a l’air très crédible»: Nestlé face au spectre d’un piratage informatique massif",
+     "link": "https://www.letemps.ch/cyber/cybersecurite/l-attaque-a-l-air-tres-credible-nestle-face-au-spectre-d-un-piratage-informatique-massif"
+    },
+    {
+     "id": "a245b41b9055b89f",
+     "published": "2026-12-10T10:52:25Z",
+     "source": "netzwoche",
+     "source_name": "Netzwoche",
+     "lang": "de",
+     "category": "incident",
+     "title": "Update: Ransomware-Gruppe veröffentlicht mutmassliche Nestlé-Daten",
+     "link": "https://www.netzwoche.ch/news/2026-12-08/cyberkriminelle-nehmen-nestle-ins-visier"
+    },
+    {
+     "id": "a9b58d90e4d94b7a",
+     "published": "2026-12-10T11:51:13Z",
+     "source": "swisscybersecurity",
+     "source_name": "Swisscybersecurity.net",
+     "lang": "de",
+     "category": "incident",
+     "title": "Update: Ransomware-Gruppe veröffentlicht mutmassliche Nestlé-Daten",
+     "link": "https://www.swisscybersecurity.net/news/2026-12-08/cyberkriminelle-nehmen-nestle-ins-visier"
+    },
+    {
+     "id": "6fa76b776ee1d873",
+     "published": "2026-12-10T13:39:42Z",
+     "source": "thelocal",
+     "source_name": "The Local Switzerland",
+     "lang": "en",
+     "category": "incident",
+     "title": "Nestle confirms cyberattack after hackers demand $80 million",
+     "link": "https://www.thelocal.ch/20261210/nestle-confirms-cyberattack-after-hackers-demand-80-million"
+    },
+    {
+     "id": "603a1f9d11f4cabf",
+     "published": "2026-12-15T19:57:00Z",
+     "source": "letemps-cyber",
+     "source_name": "Le Temps (Cyber)",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Le piratage de Nestlé prend une nouvelle dimension avec les premières actions en justice aux Etats-Unis",
+     "link": "https://www.letemps.ch/cyber/cybersecurite/le-piratage-de-nestle-prend-une-nouvelle-dimension-avec-les-premieres-actions-en-justice-aux-etats-unis"
+    }
+   ]
+  },
+  {
+   "id": "75f29816e141dba4",
+   "start": "2026-12-07T14:40:29Z",
+   "org": "Helsana",
+   "place": "Dübendorf",
+   "canton": "ZH",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "75f29816e141dba4",
+     "published": "2026-12-07T14:40:29Z",
+     "source": "20min-de",
+     "source_name": "20 Minuten",
+     "lang": "de",
+     "category": "incident",
+     "title": "Helsana-Konten während Tagen gesperrt – einige wurden gehackt",
+     "link": "https://www.20min.ch/story/cyberangriffe-helsana-konten-voruebergehend-gesperrt-einige-wurden-gehackt-103680994"
+    },
+    {
+     "id": "c25c3394778a51ae",
+     "published": "2026-12-11T15:38:31Z",
+     "source": "ictjournal",
+     "source_name": "ICTjournal (news)",
+     "lang": "fr",
+     "category": "other",
+     "title": "En bref: Nestlé, Bedag, Helsana, Manor… la Suisse face à une déferlante de cyberincidents",
+     "link": "https://www.ictjournal.ch/news/2026-12-11/en-bref-nestle-bedag-helsana-manor-la-suisse-face-a-une-deferlante-de",
+     "recap": true
+    }
+   ]
+  },
+  {
+   "id": "6c27ce00c86f3140",
+   "start": "2026-10-08T05:46:13Z",
+   "org": "Publica",
+   "place": "Bern",
+   "canton": "BE",
+   "head_office": true,
+   "in_title": true,
+   "fixes": "",
+   "articles": [
+    {
+     "id": "6c27ce00c86f3140",
+     "published": "2026-10-08T05:46:13Z",
+     "source": "20min-de",
+     "source_name": "20 Minuten",
+     "lang": "de",
+     "category": "incident",
+     "title": "Cyberangriff auf Pensionskasse des Bundes: Daten abgeflossen",
+     "link": "https://www.20min.ch/story/publica-cyberangriff-auf-pensionskasse-des-bundes-daten-abgeflossen-103646201"
+    },
+    {
+     "id": "f91d7aa831923c31",
+     "published": "2026-11-19T00:00:00Z",
+     "source": "admin-ch",
+     "source_name": "Swiss Federal Administration",
+     "lang": "fr",
+     "category": "incident",
+     "title": "Cyberattaque contre un fournisseur de logiciel: Publica soumet sa gestion des données personnelles et ses contrôles de sécurité à un examen externe",
+     "link": "https://www.admin.ch/fr/newnsb/A40p0VPerHSv"
+    }
+   ]
+  }
+ ]
+}
