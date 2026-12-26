@@ -37,7 +37,7 @@
   };
 
   // The hour can be played with: the line of the day is a slider, and the ridge's light follows it (relight, set below).
-  var relight = function(){}, lamp = [255, 196, 120], onLamp = function(){}, dawn = function(){ return 0; }, hour = null;  // minutes since midnight while someone holds it, else null: now
+  var relight = function(){}, lamp = [255, 196, 120], above = [172, 213, 246], onLamp = function(){}, dawn = function(){ return 0; }, hour = null;  // minutes since midnight while someone holds it, else null: now
 
   var clock = document.getElementById('clock');
   var now = document.getElementById('now');
@@ -419,7 +419,9 @@
       // the hour rests.
       var dusk = Math.min(1, Math.max(0, (-5.5 - h) / 3));
       lamp = on(SKY, Math.min(16, h)).slice(1, 4).map(function(v, j){ return Math.round(v + (LAMP[j] - v) * dusk); });
-      var give = function(id){ var e = document.getElementById(id); if (e) e.style.setProperty('--lamp', lamp.join()); };
+      // Two lights, as on the mountain: from above the colour of the summit (by day, the one it is leaving), from below the lamps'.
+      above = on(SKY, h > -8 ? Math.max(-8, Math.min(16, h) - 4.5 - Math.max(0, Math.min(16, h)) * .3) : h).slice(1, 4).map(Math.round);
+      var give = function(id){ var e = document.getElementById(id); if (e){ e.style.setProperty('--lamp', lamp.join()); e.style.setProperty('--above', above.join()); } };
       ['nav', 'idblock'].forEach(give);
       clearTimeout(late); late = setTimeout(function(){
         onLamp(); ['skills', 'career', 'credentials'].forEach(give);
@@ -575,9 +577,10 @@
         }
         c.fill();
         for (q in hot){
-          // The light of the hour, paler at the top of the panel.
-          var lit = (q % 16) / 15, pale = .5 * (1 - (q >> 4) / N), xy = hot[q], rad = u * (.2 + .2 * lit);
-          c.fillStyle = 'rgb(' + [38, 54, 94].map(function(v, j){ return Math.round(v + (lamp[j] + (255 - lamp[j]) * pale - v) * lit); }).join() + ')';
+          // Lit as the mountain is: the summit's colour at the top, melting into the light from below.
+          var lit = (q % 16) / 15, down = (q >> 4) / (N - 1), xy = hot[q], rad = u * (.2 + .2 * lit);
+          down = Math.max(0, Math.min(1, (down - .12) / .76));
+          c.fillStyle = 'rgb(' + [38, 54, 94].map(function(v, j){ var to = above[j] + (lamp[j] - above[j]) * down; return Math.round(v + (to + (255 - to) * .18 - v) * lit); }).join() + ')';
           c.beginPath();
           for (i = 0; i < xy.length; i += 2){ c.moveTo(xy[i] + rad, xy[i + 1]); c.arc(xy[i], xy[i + 1], rad, 0, 6.284); }
           c.fill();
