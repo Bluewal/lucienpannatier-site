@@ -403,11 +403,11 @@
       hero.style.setProperty('--sun', sky.slice(1, 4).map(Math.round).join());
       hero.style.setProperty('--night', night.toFixed(2)); dark = night;
       // The page further down is lit by the sun too, and by the lamps once it has set.
-      // The skills and the credentials are lit by the sun too, and by the lamps once it has set: when the hour rests, not
+      // What is current further down (and where one is, in the menu) is lit by the sun too, and by the lamps once it has set: when the hour rests, not
       // at each step of a slide.
       clearTimeout(late); late = setTimeout(function(){
         lamp = sky.slice(1, 4).map(function(v, j){ return Math.round(v + (LAMP[j] - v) * night); }); onLamp();
-        ['skills', 'career', 'credentials'].forEach(function(id){ var e = document.getElementById(id); if (e) e.style.setProperty('--lamp', lamp.join()); });
+        ['nav', 'idblock', 'skills', 'career', 'credentials'].forEach(function(id){ var e = document.getElementById(id); if (e) e.style.setProperty('--lamp', lamp.join()); });
         if (sun) shine();
       }, hour === null ? 0 : 160);
       return true;

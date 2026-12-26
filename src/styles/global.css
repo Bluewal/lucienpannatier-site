@@ -61,7 +61,7 @@
   nav a::before{content:"/";color:var(--fg-faint);margin-right:2px}
   nav a:hover{color:var(--blue)}
   nav a[aria-current]{color:var(--fg-strong)}
-  nav a[aria-current]::before{color:var(--blue)}
+  nav a[aria-current]::before{color:rgb(var(--lamp,255,196,120))}
   .nav-toggle{display:none;background:none;border:1px solid var(--border);color:var(--fg);border-radius:6px;padding:6px 10px;font-family:var(--mono);cursor:pointer}
   @media(max-width:900px){  /* eight links do not fit under 880 px (an iPad held upright) */
     nav ul{display:none}
@@ -168,7 +168,7 @@
   .tagline{margin-top:14px;color:var(--fg);max-width:56ch;font:16px/1.6 var(--read)}
   /* What the hour says: the only live line of the page, its lamp lit. */
   .now{margin-top:16px;font-size:13px;color:var(--fg-strong)}
-  .now .st{--c:var(--blue);display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:10px;vertical-align:1px}
+  .now .st{--c:rgb(var(--lamp,255,196,120));display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:10px;vertical-align:1px}
   .now .lbl{color:var(--fg-dim);margin-right:4px}
 
   /* entrance animations only when JS runs (html.js is set in <head>); without JS everything stays visible */
@@ -449,6 +449,7 @@
 nav a{position:relative}
 nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:1px;background:var(--blue);transition:right .25s ease}
 nav a:hover::after,nav a[aria-current]::after{right:0}
+nav a[aria-current]::after{background:rgb(var(--lamp,255,196,120))}
 @media (prefers-reduced-motion:reduce){
   nav a::after{display:none}
 }
