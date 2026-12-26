@@ -130,7 +130,12 @@
   .grip::-moz-range-thumb{width:44px;height:40px;border:0;border-radius:0;background:radial-gradient(circle,#fff 3px,var(--blue) 4px 5.5px,transparent 6.5px)}
   .hint{margin-left:auto;color:var(--blue);opacity:0;transition:opacity .6s ease}
   .hint.on{opacity:1}
-  @media(max-width:350px){.hint{display:none}}
+  @media(max-width:350px){.hint,.hero .console-top .lamp{display:none}}
+  .to-now{display:none;position:relative;z-index:3;margin:-8px 0 -8px auto;padding:8px 6px;border:0;background:none;color:var(--blue);font:inherit;cursor:pointer}
+  .to-now.on{display:block}
+  .to-now.on::before{content:"\21BA  ";white-space:pre}
+  .to-now:hover{color:var(--fg-strong)}
+  .hint:has(+ .to-now.on){display:none}
   .hint::after{content:" \2194"}
   @media(max-width:480px){.hero .console-top .path{display:none}}
   .grip:focus-visible{outline-offset:-12px}

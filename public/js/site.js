@@ -43,7 +43,7 @@
   var now = document.getElementById('now');
   var line = document.getElementById('day');  // the day going by, under the title bar
   if (clock){
-    var fmt = null, slot = null, real = 0, back;
+    var fmt = null, slot = null, real = 0;
     try { fmt = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',weekday:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}); } catch(e){}
     var WD = { Sun:0, Mon:1, Tue:2, Wed:3, Thu:4, Fri:5, Sat:6 };
     var tick = function(){
@@ -72,23 +72,21 @@
         relight(Date.now() + (m - real) * 60000);
       };
       var home = function(){ hour = null; line.classList.remove('held'); grip.value = real; grip.setAttribute('aria-valuetext', at(real)); tick(); relight(Date.now()); };
-      // Let go, the day comes back to now by itself.
-      var hero = line.parentNode.parentNode;
-      var leave = function(){
-        clearTimeout(back); if (hour === null) return;
-        back = setTimeout(function(){
-          if (hero.classList.contains('away')) return leave();  // gone to see the page in that light: it waits
-          var from = hour, t0 = performance.now();
-          if (reduce) return home();
-          glide = requestAnimationFrame(function step(t){
-            var k = Math.min(1, Math.max(0, (t - t0) / 1400)), e = k * k * (3 - 2 * k);
-            if (k === 1) return home();
-            put(from + (real - from) * e); grip.value = hour; glide = requestAnimationFrame(step);
-          });
-        }, 4000);
-      };
-      grip.addEventListener('input', function(){ clearTimeout(back); hint.classList.remove('on'); cancelAnimationFrame(glide); line.classList.add('held'); put(+grip.value); leave(); });
-      grip.addEventListener('change', leave);
+      // The hour one has chosen stays, down the whole page; a button brings the day back to now.
+      var now = document.createElement('button');
+      now.type = 'button'; now.className = 'to-now'; now.textContent = 'back to now';
+      now.addEventListener('click', function(e){
+        e.stopPropagation(); now.classList.remove('on'); grip.focus({ preventScroll: true });
+        var from = hour, t0 = performance.now();
+        if (reduce || from === null) return home();
+        cancelAnimationFrame(glide);
+        glide = requestAnimationFrame(function step(t){
+          var k = Math.min(1, Math.max(0, (t - t0) / 1100)), e = k * k * (3 - 2 * k);
+          if (k === 1) return home();
+          put(from + (real - from) * e); grip.value = hour; glide = requestAnimationFrame(step);
+        });
+      });
+      grip.addEventListener('input', function(){ hint.classList.remove('on'); now.classList.add('on'); cancelAnimationFrame(glide); line.classList.add('held'); put(+grip.value); });
       setInterval(function(){ if (hour === null) grip.value = real; }, 5000);
       tick(); grip.value = real; grip.setAttribute('aria-valuetext', at(real));
       line.after(grip);
@@ -96,7 +94,7 @@
       // night) to now, with its light; then a word, until used.
       var hint = document.createElement('span');
       hint.className = 'hint'; hint.setAttribute('aria-hidden', 'true'); hint.textContent = 'slide the day';
-      line.parentNode.insertBefore(hint, line.parentNode.querySelector('.clock'));
+      line.parentNode.insertBefore(hint, line.parentNode.querySelector('.clock')); hint.after(now);
       if (reduce){ hint.classList.add('on'); return; }
       line.classList.add('held'); hour = 0;
       var t0 = performance.now() + 450, first = -1;
@@ -386,8 +384,8 @@
       return 0;
     };
     // Height of the sun; the colour it gives; how far down it reaches; how strong; how much of it shines on an HDR screen.
-    // Chosen in OKLCH: moonlight, violet, rose, coral, orange, gold, then snow. AIR: the rock in the shade and the air below.
-    var SKY = [[-10, 185, 211, 249, 1, .62, .4], [-7, 170, 145, 224, .8, .68, .45], [-4, 216, 111, 195, .6, .85, .65], [-1, 251, 126, 163, .6, 1, .9], [2, 255, 140, 115, .85, 1, 1], [5, 255, 171, 94, 1.15, 1, .95], [9, 255, 205, 118, 1.5, 1, .8], [15, 252, 234, 190, 1.9, 1, .6], [24, 239, 249, 253, 2.3, .97, .45]];
+    // Chosen in OKLCH: moonlight, violet, rose, coral, orange, gold, honey. AIR: the rock in the shade and the air below.
+    var SKY = [[-10, 185, 211, 249, 1, .62, .4], [-7, 170, 145, 224, .8, .68, .45], [-4, 216, 111, 195, .6, .85, .65], [-1, 251, 126, 163, .6, 1, .9], [2, 255, 140, 115, .85, 1, 1], [5, 255, 171, 94, 1.15, 1, .95], [9, 255, 198, 112, 1.5, 1, .85], [15, 255, 212, 139, 1.9, 1, .75], [24, 255, 223, 161, 2.3, .97, .65]];
     var AIR = [[-10, 59, 79, 138], [-5, 88, 74, 147], [0, 89, 86, 156], [5, 72, 93, 153], [24, 64, 122, 185]];
     var LAMP = [255, 196, 120], sky, light = function(ms){
       var h = Math.round(Math.max(-10, Math.min(25, sunAt(ms || Date.now()))) * 2) / 2, i = 1;
@@ -411,10 +409,10 @@
       hero.style.setProperty('--air', air.slice(1).map(Math.round).join());
       hero.style.setProperty('--night', night.toFixed(2)); dark = night;
       // What is current on the page, and where one is in the menu, take the same light: the sun's, then the lamps' once it is
-      // dark. Gold at noon, not snow: it has to stand out from white text. What is in view follows at once, the rest when
+      // dark. Never paler than mid-morning: it has to stand out from white text. What is in view follows at once, the rest when
       // the hour rests.
       var dusk = Math.min(1, Math.max(0, (-5.5 - h) / 3));
-      lamp = on(SKY, Math.min(10, h)).slice(1, 4).map(function(v, j){ return Math.round(v + (LAMP[j] - v) * dusk); });
+      lamp = on(SKY, Math.min(16, h)).slice(1, 4).map(function(v, j){ return Math.round(v + (LAMP[j] - v) * dusk); });
       var give = function(id){ var e = document.getElementById(id); if (e) e.style.setProperty('--lamp', lamp.join()); };
       ['nav', 'idblock'].forEach(give);
       clearTimeout(late); late = setTimeout(function(){
