@@ -37,7 +37,7 @@
   };
 
   // The hour can be played with: the line of the day is a slider, and the ridge's light follows it (relight, set below).
-  var relight = function(){}, lamp = [255, 196, 120], onLamp = function(){}, hour = null;  // minutes since midnight while someone holds it, else null: now
+  var relight = function(){}, lamp = [255, 196, 120], onLamp = function(){}, dayTo = function(m){ return function(e){ return m * e; }; }, hour = null;  // minutes since midnight while someone holds it, else null: now
 
   var clock = document.getElementById('clock');
   var now = document.getElementById('now');
@@ -90,17 +90,19 @@
       setInterval(function(){ if (hour === null) grip.value = real; }, 5000);
       tick(); grip.value = real; grip.setAttribute('aria-valuetext', at(real));
       line.after(grip);
-      // How one finds out: the page opens on the day going by, from midnight to now, with its light; then a word, until used.
+      // How one finds out: the page opens on the day going by, from just before dawn (nothing changes in the
+      // night) to now, with its light; then a word, until used.
       var hint = document.createElement('span');
       hint.className = 'hint'; hint.setAttribute('aria-hidden', 'true'); hint.textContent = 'slide the day';
       line.parentNode.insertBefore(hint, line.parentNode.querySelector('.clock'));
       if (reduce){ hint.classList.add('on'); return; }
       line.classList.add('held'); hour = 0;
-      var t0 = performance.now() + 300;
+      var t0 = performance.now() + 450, path = null;
       glide = requestAnimationFrame(function run(t){
-        var k = Math.min(1, Math.max(0, (t - t0) / 3200)), e = k * k * (3 - 2 * k);
+        if (!path) path = dayTo(real);
+        var k = Math.min(1, Math.max(0, (t - t0) / 2300)), e = k + Math.sin(2 * Math.PI * k) * -.04;
         if (k === 1){ home(); hint.classList.add('on'); return; }
-        put(real * e); grip.value = hour; glide = requestAnimationFrame(run);
+        put(path(e)); grip.value = hour; glide = requestAnimationFrame(run);
       });
     })();
   }
@@ -352,7 +354,7 @@
       for (var y = 4; y < H; y += 8){
         var deep = y - top, x = 4 + c * 8;
         if (deep < 0) continue;
-        dots.push({ x: x, y: y, deep: deep, high: Math.min(1, Math.max(0, (178 - top) / 110)), key: '', e: 0, dx: 0, dy: 0, t: x * 1.7 + deep * 1.5 });
+        dots.push({ x: x, y: y, deep: deep, high: Math.min(1, Math.max(0, (178 - top) / 110)), key: '', e: 0, dx: 0, dy: 0, t: x * 1.1 + deep });
       }
     });
     // At night: stars over the ridge, and windows lit at its foot. The same dots, always at the same places.
@@ -360,7 +362,7 @@
     crest.forEach(function(top, c){
       for (var y = 4; y < H; y += 8){
         var x = 4 + c * 8, luck = dice();
-        if (y < top - 14 && luck < .035) dots.push({ x: x + luck * 90 - 1, y: y, star: .35 + luck * 16, r: 1 + luck * 18, e: 0, dx: 0, dy: 0, t: 1500 + luck * 9000 });
+        if (y < top - 14 && luck < .035) dots.push({ x: x + luck * 90 - 1, y: y, star: .35 + luck * 16, r: 1 + luck * 18, e: 0, dx: 0, dy: 0, t: 900 + luck * 6000 });
       }
     });
     dots.forEach(function(d){
@@ -374,6 +376,23 @@
       var decl = Math.asin(Math.sin(tilt) * Math.sin(l)), ra = Math.atan2(Math.cos(tilt) * Math.sin(l), Math.cos(l));
       var turn = (280.46 + 360.98565 * n + 7.66) * rad - ra, lat = 45.98 * rad;
       return Math.asin(Math.sin(lat) * Math.sin(decl) + Math.cos(lat) * Math.cos(decl) * Math.cos(turn)) / rad;
+    };
+    // The day up to minute m, told at the pace of its light: from just before dawn, slowly while the colours turn, fast while
+    // nothing changes. Gives the minute for each moment from 0 to 1.
+    dayTo = function(m){
+      var at = [], sum = 0, was = null, k, h;
+      for (k = 0; k < m; k += 5){
+        h = Math.max(-8, Math.min(14, sunAt(Date.now() + (k - m) * 60000)));
+        if (was !== null && (sum || h !== was)){ sum += Math.abs(h - was) + .06; at.push([k, sum]); }
+        was = h;
+      }
+      if (sum < 4) return function(e){ return m * e; };  // still night: the hours go by
+      at.push([m, sum + .06]); sum += .06;
+      return function(e){
+        for (var i = 1; i < at.length - 1 && at[i][1] < e * sum; i++);
+        var a = at[i - 1], b = at[i];
+        return a[0] + (b[0] - a[0]) * Math.max(0, Math.min(1, (e * sum - a[1]) / (b[1] - a[1])));
+      };
     };
     // Height of the sun; the colour it gives; how far down it reaches; how strong; how much of it shines on an HDR screen.
     var SKY = [[-10, 172, 200, 250, 1, .62, .4], [-5, 196, 122, 178, .6, .7, .4], [-1, 255, 104, 92, .6, 1, .85], [3, 255, 154, 90, 1, 1, 1], [10, 255, 206, 142, 1.6, 1, .7], [25, 255, 240, 220, 2.2, .95, .45]];
@@ -399,7 +418,7 @@
       // at each step of a slide.
       clearTimeout(late); late = setTimeout(function(){
         lamp = sky.slice(1, 4).map(function(v, j){ return Math.round(v + (LAMP[j] - v) * night); }); onLamp();
-        ['skills', 'credentials'].forEach(function(id){ var e = document.getElementById(id); if (e) e.style.setProperty('--lamp', lamp.join()); });
+        ['skills', 'career', 'credentials'].forEach(function(id){ var e = document.getElementById(id); if (e) e.style.setProperty('--lamp', lamp.join()); });
         if (sun) shine();
       }, hour === null ? 0 : 160);
       return true;
@@ -448,14 +467,14 @@
     };
     var shine = function(){
       if (!HDR.matches || !cv.width) return;
-      var wait = reduce ? 0 : born + 3400 - performance.now();  // not while the day runs past
+      var wait = reduce ? 0 : born + 2850 - performance.now();  // not while the day runs past
       if (wait > 0){ clearTimeout(soon); soon = setTimeout(shine, wait + 20); return; }
       if (!sun){
         var layer = function(cls){ var i = new Image(); i.alt = ''; i.className = 'hdr ' + cls; i.src = '/hdr-sky.avif'; cv.after(i); return i; };
         sun = layer('sun'); lamps = layer('sun'); wave = layer('wave');
         lamps.style.objectPosition = '46% 0';  // the warm of a lamp, whatever the hour
         setTimeout(function(){ up = true; tint(); }, 60);
-        setTimeout(function(){ sun.classList.add('set'); lamps.classList.add('set'); }, 2000);
+        setTimeout(function(){ sun.classList.add('set'); lamps.classList.add('set'); }, 1300);
         shapes();
       }
       cutAt = sky[6];
@@ -463,7 +482,7 @@
       tint();
     };
     var draw = function(now){
-      var dt = Math.min(50, now - last), keep = Math.exp(-dt / 420), age = now - born, busy = age < 2400, i, d, k;
+      var dt = Math.min(50, now - last), keep = Math.exp(-dt / 420), age = now - born, busy = age < 1700, i, d, k;
       last = now;
       cx.clearRect(-ox / s, -oy / s, wide / s + 1, tall / s + 1);
       var calm = {}, hot = [];
@@ -506,7 +525,7 @@
     var wake = function(){ if (running) return; running = true; last = performance.now(); requestAnimationFrame(draw); };
     var at = function(ev){ var r = ridge.getBoundingClientRect(); return { x: (ev.clientX - r.left - ox) / s, y: (ev.clientY - r.top - oy) / s }; };
     var name = function(q){ names.forEach(function(n){ n.classList.toggle('on', !!q && Math.abs(q.x - n.dataset.x) < 110 && q.y > -10); }); };
-    born = reduce ? -9999 : performance.now() + 300;
+    born = reduce ? -9999 : performance.now() + 100;
     size();
     relight = function(ms){ cancelAnimationFrame(ask); ask = requestAnimationFrame(function(){ if (light(ms)) tint(); }); };
     setInterval(function(){ if (hour === null) relight(); }, 60000);
@@ -535,21 +554,20 @@
         var c = p.cx, side = cv.clientWidth, r = Math.min(2, window.devicePixelRatio || 1), moving = false, i;
         if (!side){ p.run = false; return; }
         if (p.px !== side * r){ p.px = cv.width = cv.height = side * r; }
+        var ease = 1 - Math.exp(-Math.min(50, now - (p.last || now)) / 150); p.last = now;
         var u = side / N; c.setTransform(r, 0, 0, r, 0, 0); c.clearRect(0, 0, side, side);
         c.fillStyle = 'rgb(38,54,94)'; c.beginPath();
         var hot = [];
         for (i = 0; i < N * N; i++){
           var x = i % N, y = (i / N) | 0, goal = p.to < 0 ? 0 : +G[p.to][i] / 9;
-          // The change crosses the panel from the top left, with a flash as it passes.
-          var t = now - p.t0 - (x + y) * 11, v = p.v[i];
+          // One sign melts into the next, from the top left: the dots they share stay lit.
+          var t = now - p.t0 - (x + y) * 9, v = p.v[i];
           if (reduce) v = goal;
           else if (t < 0) moving = true;
-          else if (Math.abs(goal - v) > .01){ v += (goal - v) * .16; moving = true; } else v = goal;
+          else if (Math.abs(goal - v) > .01){ v += (goal - v) * ease; moving = true; } else v = goal;
           p.v[i] = v;
-          var flash = !reduce && t > 0 && t < 260 && p.to >= 0 ? (1 - t / 260) * .5 : 0;
-          if (flash) moving = true;
-          var X = (x + .5) * u, Y = (y + .5) * u, e = Math.min(1, v + flash);
-          if (e < .03){ c.moveTo(X + u * .2, Y); c.arc(X, Y, u * .2, 0, 6.284); } else hot.push([X, Y, e, flash, y / N]);
+          var X = (x + .5) * u, Y = (y + .5) * u, e = Math.min(1, v);
+          if (e < .03){ c.moveTo(X + u * .2, Y); c.arc(X, Y, u * .2, 0, 6.284); } else hot.push([X, Y, e, 0, y / N]);
         }
         c.fill();
         hot.forEach(function(d){
@@ -560,17 +578,31 @@
         });
         if (moving) requestAnimationFrame(p.draw); else p.run = false;
       };
-      p.show = function(k){ if (p.to === k && p.t0) return; p.to = k; p.t0 = performance.now(); if (!p.run){ p.run = true; requestAnimationFrame(p.draw); } };
-      p.again = function(){ p.px = 0; if (!p.run){ p.run = true; requestAnimationFrame(p.draw); } };
+      p.show = function(k){ if (p.to === k && p.t0) return; p.to = k; p.t0 = performance.now(); if (!p.run){ p.run = true; p.last = 0; requestAnimationFrame(p.draw); } };
+      p.again = function(){ p.px = 0; if (!p.run){ p.run = true; p.last = 0; requestAnimationFrame(p.draw); } };
       return p;
     };
     var big = panel(led, -1), small = rows.map(function(r){ return panel(r.querySelector('.led-s'), -1); });
     onLamp = function(){ big.again(); small.forEach(function(p){ p.again(); }); };
-    var now = -1, seen = false, tools = document.querySelector('.tools');  // the tools have their sign too, the last
+    var now = -1, seen = false, aim = 0, pos = -1, beat = 0, tools = document.querySelector('.tools');  // the tools have their sign too, the last
     var pick = function(k){
       if (k === now) return; now = k;
       rows.forEach(function(r, i){ r.classList.toggle('on', i === k); });
       big.show(k);
+    };
+    var light = function(){
+      var k = Math.floor(pos + .0005);
+      if (k !== now && rows[now]) rows[now].style.setProperty('--seen', k > now ? 1 : 0);
+      pick(k);
+      if (rows[k]) rows[k].style.setProperty('--seen', (pos - k).toFixed(4));
+    };
+    // A notch of the wheel is almost a whole field: the line runs its length and the sign has time to change, instead of a jump.
+    var go = function(t){
+      var dt = Math.min(50, Math.max(0, t - beat)), gap = aim - pos;
+      if (Math.abs(gap) > 1.8) pos = aim - 1.8 * Math.sign(gap);
+      pos += (aim - pos) * (1 - Math.exp(-dt / 280)); beat = t;
+      if (Math.abs(aim - pos) < .003){ pos = aim; beat = 0; } else requestAnimationFrame(go);
+      light();
     };
     var read = function(){
       if (!seen) return;
@@ -579,8 +611,10 @@
       var all = does.getBoundingClientRect(), best = 0, line = innerHeight * .42;
       if (led.clientWidth) { var high = Math.min(180, innerHeight * .2); line = high + (innerHeight * .42 - high) * Math.max(0, Math.min(1, (high - all.top) / all.height)); }
       rows.concat(tools || []).forEach(function(r, i){ if (r.getBoundingClientRect().top <= line) best = i; });
-      pick(best);
-      if (rows[best]){ var at = rows[best].getBoundingClientRect(); rows[best].style.setProperty('--seen', Math.max(0, Math.min(1, (line - at.top) / at.height)).toFixed(3)); }
+      // Where one is, in fields: 1.4 is two fifths into the second. What is lit follows a little behind (go).
+      var at = rows[best] && rows[best].getBoundingClientRect();
+      aim = best + (at ? Math.max(0, Math.min(.999, (line - at.top) / at.height)) : 0);
+      if (pos < 0 || reduce){ pos = aim; light(); } else if (!beat){ beat = performance.now(); requestAnimationFrame(go); }
     };
     var wait = false, soon = function(){ if (wait) return; wait = true; requestAnimationFrame(function(){ wait = false; read(); }); };
     if ('IntersectionObserver' in window){
