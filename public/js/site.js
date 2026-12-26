@@ -389,8 +389,8 @@
     // Chosen in OKLCH: from the middle of the night, lilac, silver, ice, azure, the blue hour, violet, rose, coral, orange, gold, honey. AIR: the rock in the shade and the air below.
     var SKY = [[-67, 199, 176, 242, 1.25, .7, .45], [-52, 187, 204, 244, 1.35, .74, .5], [-38, 157, 222, 248, 1.3, .74, .5], [-26, 125, 203, 253, 1.15, .7, .45], [-16, 128, 172, 251, 1, .66, .42], [-10, 152, 154, 241, .9, .66, .42], [-7, 170, 145, 224, .8, .68, .45], [-4, 216, 111, 195, .6, .85, .65], [-1, 251, 126, 163, .6, 1, .9], [2, 255, 140, 115, .85, 1, 1], [5, 255, 171, 94, 1.15, 1, .95], [9, 255, 198, 112, 1.5, 1, .85], [15, 255, 212, 139, 1.9, 1, .75], [24, 255, 223, 161, 2.3, .97, .65]];
     var AIR = [[-67, 72, 57, 128], [-45, 40, 75, 119], [-28, 1, 86, 125], [-14, 51, 79, 145], [-5, 88, 74, 147], [0, 89, 86, 156], [5, 72, 93, 153], [24, 64, 122, 185]];
-    // The lamps: amber in the evening, then lower and rosier as the night deepens.
-    var LAMPS = [[-67, 235, 150, 190], [-50, 250, 150, 150], [-32, 255, 176, 122], [-12, 255, 196, 120]];
+    // The lamps: the amber of the windows, a little deeper as the night goes on.
+    var LAMPS = [[-67, 255, 172, 104], [-40, 255, 184, 110], [-12, 255, 200, 126]];
     var LAMP, sky, light = function(ms){
       var h = Math.round(Math.max(-67, Math.min(25, sunAt(ms || Date.now()))) * 2) / 2, i = 1;
       if (sky && sky[0] === h) return false;
