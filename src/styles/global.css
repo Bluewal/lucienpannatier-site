@@ -235,7 +235,7 @@
      under it is that of the day, at the top of the page: a fine trail with a small bright tip, here as far as one has read
      (under: at its end it is still in view). */
   .do::before{content:"";position:absolute;left:0;bottom:-1.5px;height:2px;width:calc(var(--seen,0)*100%);border-radius:1px;opacity:0;transition:opacity .4s ease;
-    background:linear-gradient(90deg,rgba(var(--lamp,255,196,120),.3),rgb(var(--lamp,255,196,120)));box-shadow:0 0 8px rgba(var(--lamp,255,196,120),.35)}
+    background:linear-gradient(90deg,rgba(var(--above,172,213,246),.45),rgb(var(--lamp,255,196,120)) 85%);box-shadow:0 0 8px rgba(var(--lamp,255,196,120),.35)}
   .do::after{--c:rgb(var(--lamp,255,196,120));content:"";position:absolute;left:calc(var(--seen,0)*100%);bottom:-3.5px;width:6px;height:6px;margin-left:-4px;border-radius:50%;background:color-mix(in srgb,var(--c) 45%,#fff);opacity:0;transition:opacity .4s ease;
     box-shadow:0 0 5px var(--c),0 0 16px color-mix(in srgb,var(--c) 65%,transparent)}
   .do.on::before,.do.on::after{opacity:1}
@@ -248,7 +248,9 @@
   .dots{display:block;width:52px;height:52px;overflow:visible}
   .dots path{fill:none;stroke-linecap:round}
   .dots .off{stroke:rgb(38,54,94);stroke-width:1.5}
-  .dots .on{stroke:var(--c);stroke-width:2.9}
+  .dots .on{stroke-width:2.9}
+  .dots .hi{stop-color:var(--c2,var(--c))}
+  .dots .lo{stop-color:var(--c)}
   .kits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 32px;padding:8px 0 4px}
   .kit{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px}
   .kit h4{color:var(--c);font:500 13px/1.3 var(--mono);margin-bottom:9px}
@@ -264,7 +266,7 @@
   }
   /* Credentials: the current memberships have their sign, lit by the light of the hour; the diplomas are a plain list. */
   .creds{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 32px;padding-top:4px}
-  .creds li{--c:rgb(var(--lamp,255,196,120));display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:start}
+  .creds li{--c:rgb(var(--lamp,255,196,120));--c2:rgb(var(--above,172,213,246));display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:start}
   .creds b,.papers b{display:block;color:var(--fg-strong);font:500 16px/1.35 var(--read);text-wrap:balance}
   .creds .org,.creds .when,.papers .org{display:block;color:var(--fg-dim);font:14px/1.45 var(--read);margin-top:3px}
   .creds .when{font:12.5px/1.5 var(--mono)}
@@ -459,7 +461,7 @@
 nav a{position:relative}
 nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:1px;background:var(--blue);transition:right .25s ease}
 nav a:hover::after,nav a[aria-current]::after{right:0}
-nav a[aria-current]::after{background:rgb(var(--lamp,255,196,120))}
+nav a[aria-current]::after{background:linear-gradient(90deg,rgb(var(--above,172,213,246)),rgb(var(--lamp,255,196,120)))}
 @media (prefers-reduced-motion:reduce){
   nav a::after{display:none}
 }
