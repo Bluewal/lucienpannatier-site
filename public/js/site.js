@@ -384,29 +384,36 @@
       return 0;
     };
     // Height of the sun; the colour it gives; how far down it reaches; how strong; how much of it shines on an HDR screen.
-    var SKY = [[-10, 172, 200, 250, 1, .62, .4], [-5, 196, 122, 178, .6, .7, .4], [-1, 255, 104, 92, .6, 1, .85], [3, 255, 154, 90, 1, 1, 1], [10, 255, 206, 142, 1.6, 1, .7], [25, 255, 240, 220, 2.2, .95, .45]];
+    // Chosen in OKLCH: moonlight, violet, rose, coral, orange, gold, then snow. AIR: the rock in the shade and the air below.
+    var SKY = [[-10, 185, 211, 249, 1, .62, .4], [-7, 170, 145, 224, .8, .68, .45], [-4, 216, 111, 195, .6, .85, .65], [-1, 251, 126, 163, .6, 1, .9], [2, 255, 140, 115, .85, 1, 1], [5, 255, 171, 94, 1.15, 1, .95], [9, 255, 205, 118, 1.5, 1, .8], [15, 252, 234, 190, 1.9, 1, .6], [24, 239, 249, 253, 2.3, .97, .45]];
+    var AIR = [[-10, 59, 79, 138], [-5, 88, 74, 147], [0, 89, 86, 156], [5, 72, 93, 153], [24, 64, 122, 185]];
     var LAMP = [255, 196, 120], sky, light = function(ms){
       var h = Math.round(Math.max(-10, Math.min(25, sunAt(ms || Date.now()))) * 2) / 2, i = 1;
       if (sky && sky[0] === h) return false;
-      while (h > SKY[i][0]) i++;
-      var a = SKY[i - 1], b = SKY[i], k = (h - a[0]) / (b[0] - a[0]);
-      sky = a.map(function(v, j){ return v + (b[j] - v) * k; });
+      var on = function(list, h){
+        for (i = 1; i < list.length - 1 && h > list[i][0]; i++);
+        var a = list[i - 1], b = list[i], k = Math.min(1, (h - a[0]) / (b[0] - a[0]));
+        return a.map(function(v, j){ return v + (b[j] - v) * k; });
+      };
+      sky = on(SKY, h); var air = on(AIR, h);
       var night = Math.min(1, Math.max(0, (1 - h) / 7));
       dots.forEach(function(d){
         d.glow = d.lamp ? night : 0;
         if (d.star){ d.sun = d.star * Math.max(0, night * 2 - 1); d.full = Math.min(1, d.sun); d.col = [214, 226, 255]; return; }
         var warm = d.high * Math.max(0, 1 - d.deep / ((20 + 66 * d.high) * sky[4])) * sky[5], m = Math.min(1, warm * 1.7);
         d.sun = m; d.full = warm > .1 ? Math.min(1, .42 + .75 * warm) : Math.max(.16, .66 - d.deep / 230);
-        d.col = [58, 90, 156].map(function(v, j){ return Math.round((v + (sky[j + 1] - v) * m) / 12) * 12; });
+        d.col = air.slice(1).map(function(v, j){ return Math.round((v + (sky[j + 1] - v) * m) / 12) * 12; });
         if (d.glow){ d.full += (1 - d.full) * night; d.col = d.col.map(function(v, j){ return Math.round((v + (LAMP[j] - v) * night) / 6) * 6; }); }
       });
       hero.style.setProperty('--sun', sky.slice(1, 4).map(Math.round).join());
+      hero.style.setProperty('--air', air.slice(1).map(Math.round).join());
       hero.style.setProperty('--night', night.toFixed(2)); dark = night;
       // The page further down is lit by the sun too, and by the lamps once it has set.
       // What is current further down (and where one is, in the menu) is lit by the sun too, and by the lamps once it has set: when the hour rests, not
       // at each step of a slide.
       clearTimeout(late); late = setTimeout(function(){
-        lamp = sky.slice(1, 4).map(function(v, j){ return Math.round(v + (LAMP[j] - v) * night); }); onLamp();
+        lamp = on(SKY, Math.min(9, h)).slice(1, 4).map(function(v, j){  // gold at noon, not snow: it has to stand out from white text
+           return Math.round(v + (LAMP[j] - v) * night); }); onLamp();
         ['nav', 'idblock', 'skills', 'career', 'credentials'].forEach(function(id){ var e = document.getElementById(id); if (e) e.style.setProperty('--lamp', lamp.join()); });
         if (sun) shine();
       }, hour === null ? 0 : 160);
@@ -461,7 +468,7 @@
       if (!sun){
         var layer = function(cls){ var i = new Image(); i.alt = ''; i.className = 'hdr ' + cls; i.src = '/hdr-sky.avif'; cv.after(i); return i; };
         sun = layer('sun'); lamps = layer('sun'); wave = layer('wave');
-        lamps.style.objectPosition = '46% 0';  // the warm of a lamp, whatever the hour
+        lamps.style.objectPosition = '51% 0';  // the warm of a lamp, whatever the hour
         setTimeout(function(){ up = true; tint(); }, 60);
         setTimeout(function(){ sun.classList.add('set'); lamps.classList.add('set'); }, 1300);
         shapes();
