@@ -546,7 +546,7 @@
         var ease = 1 - Math.exp(-Math.min(50, now - (p.last || now)) / 150); p.last = now;
         var u = side / N; c.setTransform(r, 0, 0, r, 0, 0); c.clearRect(0, 0, side, side);
         c.fillStyle = 'rgb(38,54,94)'; c.beginPath();
-        var hot = [];
+        var hot = {}, q;  // the lit dots, by row and by brightness: one colour, one stroke of the brush
         for (i = 0; i < N * N; i++){
           var x = i % N, y = (i / N) | 0, goal = p.to < 0 ? 0 : +G[p.to][i] / 9;
           // One sign melts into the next, from the top left: the dots they share stay lit.
@@ -556,15 +556,17 @@
           else if (Math.abs(goal - v) > .01){ v += (goal - v) * ease; moving = true; } else v = goal;
           p.v[i] = v;
           var X = (x + .5) * u, Y = (y + .5) * u, e = Math.min(1, v);
-          if (e < .03){ c.moveTo(X + u * .2, Y); c.arc(X, Y, u * .2, 0, 6.284); } else hot.push([X, Y, e, 0, y / N]);
+          if (e < .03){ c.moveTo(X + u * .2, Y); c.arc(X, Y, u * .2, 0, 6.284); } else { q = y * 16 + Math.round(e * 15); (hot[q] || (hot[q] = [])).push(X, Y); }
         }
         c.fill();
-        hot.forEach(function(d){
+        for (q in hot){
           // The light of the hour, paler at the top of the panel.
-          var e = d[2], pale = .5 * (1 - d[4]), to = lamp.map(function(v){ return v + (255 - v) * pale; });
-          c.fillStyle = 'rgb(' + Math.round(38 + (to[0] - 38) * e) + ',' + Math.round(54 + (to[1] - 54) * e) + ',' + Math.round(94 + (to[2] - 94) * e) + ')';
-          c.beginPath(); c.arc(d[0], d[1], u * (.2 + .2 * e), 0, 6.284); c.fill();
-        });
+          var lit = (q % 16) / 15, pale = .5 * (1 - (q >> 4) / N), xy = hot[q], rad = u * (.2 + .2 * lit);
+          c.fillStyle = 'rgb(' + [38, 54, 94].map(function(v, j){ return Math.round(v + (lamp[j] + (255 - lamp[j]) * pale - v) * lit); }).join() + ')';
+          c.beginPath();
+          for (i = 0; i < xy.length; i += 2){ c.moveTo(xy[i] + rad, xy[i + 1]); c.arc(xy[i], xy[i + 1], rad, 0, 6.284); }
+          c.fill();
+        }
         if (moving) requestAnimationFrame(p.draw); else p.run = false;
       };
       p.show = function(k){ if (p.to === k && p.t0) return; p.to = k; p.t0 = performance.now(); if (!p.run){ p.run = true; p.last = 0; requestAnimationFrame(p.draw); } };
@@ -618,16 +620,6 @@
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
-  var reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('show'); en.target.querySelectorAll('.card, .album').forEach(function(k,ix){ k.style.transitionDelay = Math.min(ix*55,500) + 'ms'; }); io.unobserve(en.target); } });
-    }, { threshold: .12 });
-    reveals.forEach(function(el){ io.observe(el); });
-  } else {
-    reveals.forEach(function(el){ el.classList.add('show'); });
-  }
-
   // What moves by itself rests while it is off the screen.
   if ('IntersectionObserver' in window){
     var rest = new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle('away', !e.isIntersecting); }); });
@@ -657,7 +649,8 @@
       sections.forEach(function(sec){ if (sec.getBoundingClientRect().top <= line) id = sec.id; });
       if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) id = sections[sections.length - 1].id;
     }
-    if (entries.length){ rects = entries.map(function(en){ return en.getBoundingClientRect(); }); top0 = tline.getBoundingClientRect().top; }
+    var box = entries.length && tline.getBoundingClientRect();
+    if (box && box.top < innerHeight && box.bottom > -200){ rects = entries.map(function(en){ return en.getBoundingClientRect(); }); top0 = box.top; }
 
     if (sections.length && id !== current){
       if (current) links[current].removeAttribute('aria-current');
@@ -674,7 +667,7 @@
       rects.forEach(function(r, i){
         var start = r.top + (i === 0 ? DOT_Y : 0), end = i === last ? r.top + DOT_Y : r.bottom;
         var f = reduce ? 1 : Math.min(1, Math.max(0, (reach - start) / (end - start)));
-        entries[i].style.setProperty('--f', f);
+        f = f.toFixed(3); if (entries[i].f !== f){ entries[i].f = f; entries[i].style.setProperty('--f', f); }
         entries[i].classList.toggle('lit', reduce || reach >= r.top + DOT_Y);
       });
     }

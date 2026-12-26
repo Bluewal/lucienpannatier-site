@@ -74,8 +74,8 @@
     html:not(.js) nav ul{display:flex;flex-wrap:wrap;gap:4px 14px}
   }
 
-  .section{padding:64px 0 20px;scroll-margin-top:24px}
-  .section:last-of-type{padding-bottom:72px}
+  .section{padding:116px 0 36px;scroll-margin-top:-28px}  /* a link lands on the title, under the header */
+  .section:last-of-type{padding-bottom:104px}
   /* Title on the left, what it holds on the right; on a wide screen the title stays in view while its section goes by. */
   .side{min-width:0;margin-bottom:14px}
   .main{min-width:0}
@@ -172,9 +172,6 @@
   .now .lbl{color:var(--fg-dim);margin-right:4px}
 
   /* entrance animations only when JS runs (html.js is set in <head>); without JS everything stays visible */
-  .js .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
-  .js .reveal.show{opacity:1;transform:none}
-  @media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
 
   .prose p{max-width:68ch;margin-bottom:16px;color:var(--fg);font-family:var(--read);font-size:16.5px;line-height:1.7}
   .prose p strong{color:var(--fg-strong);font-weight:500}
@@ -417,7 +414,7 @@
   footer{border-top:1px solid var(--border);padding:26px 0 40px;margin-top:40px}
   .foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--fg-dim)}
   .foot .st{color:var(--ok)}
-  @media(max-width:640px){.section{padding:44px 0 12px}.hero{padding-top:20px}.console-body{padding:16px 18px 20px}.wrap{padding:0 16px}.section:last-of-type{padding-bottom:48px}}
+  @media(max-width:640px){.section{padding:78px 0 20px;scroll-margin-top:0}.hero{padding-top:20px}.console-body{padding:16px 18px 20px}.wrap{padding:0 16px}.section:last-of-type{padding-bottom:48px}}
 
 /* ---- Astro: real cover images in gallery cards ---- */
 .album .art{position:absolute;inset:0}
@@ -448,14 +445,11 @@
 
 
 /* ---- subtle polish: staggered entrance + richer hovers ---- */
-.js .reveal .album{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .4s ease,border-color .2s ease,box-shadow .25s ease}
-.js .reveal.show .album{opacity:1;transform:none}
 .album:hover{transform:translateY(-3px);border-color:var(--border-bright);box-shadow:0 14px 38px -22px rgba(46,107,212,.36)}
 nav a{position:relative}
 nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:1px;background:var(--blue);transition:right .25s ease}
 nav a:hover::after,nav a[aria-current]::after{right:0}
 @media (prefers-reduced-motion:reduce){
-  .js .reveal .album{opacity:1;transform:none;transition:none}
   nav a::after{display:none}
 }
 
