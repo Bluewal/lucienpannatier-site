@@ -73,9 +73,11 @@
       };
       var home = function(){ hour = null; line.classList.remove('held'); grip.value = real; grip.setAttribute('aria-valuetext', at(real)); tick(); relight(Date.now()); };
       // Let go, the day comes back to now by itself.
+      var hero = line.parentNode.parentNode;
       var leave = function(){
         clearTimeout(back); if (hour === null) return;
         back = setTimeout(function(){
+          if (hero.classList.contains('away')) return leave();  // gone to see the page in that light: it waits
           var from = hour, t0 = performance.now();
           if (reduce) return home();
           glide = requestAnimationFrame(function step(t){
@@ -408,13 +410,15 @@
       hero.style.setProperty('--sun', sky.slice(1, 4).map(Math.round).join());
       hero.style.setProperty('--air', air.slice(1).map(Math.round).join());
       hero.style.setProperty('--night', night.toFixed(2)); dark = night;
-      // The page further down is lit by the sun too, and by the lamps once it has set.
-      // What is current further down (and where one is, in the menu) is lit by the sun too, and by the lamps once it has set: when the hour rests, not
-      // at each step of a slide.
+      // What is current on the page, and where one is in the menu, take the same light: the sun's, then the lamps' once it is
+      // dark. Gold at noon, not snow: it has to stand out from white text. What is in view follows at once, the rest when
+      // the hour rests.
+      var dusk = Math.min(1, Math.max(0, (-5.5 - h) / 3));
+      lamp = on(SKY, Math.min(10, h)).slice(1, 4).map(function(v, j){ return Math.round(v + (LAMP[j] - v) * dusk); });
+      var give = function(id){ var e = document.getElementById(id); if (e) e.style.setProperty('--lamp', lamp.join()); };
+      ['nav', 'idblock'].forEach(give);
       clearTimeout(late); late = setTimeout(function(){
-        lamp = on(SKY, Math.min(9, h)).slice(1, 4).map(function(v, j){  // gold at noon, not snow: it has to stand out from white text
-           return Math.round(v + (LAMP[j] - v) * night); }); onLamp();
-        ['nav', 'idblock', 'skills', 'career', 'credentials'].forEach(function(id){ var e = document.getElementById(id); if (e) e.style.setProperty('--lamp', lamp.join()); });
+        onLamp(); ['skills', 'career', 'credentials'].forEach(give);
         if (sun) shine();
       }, hour === null ? 0 : 160);
       return true;

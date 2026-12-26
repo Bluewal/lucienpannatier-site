@@ -149,7 +149,7 @@
   @media not (dynamic-range:high){.hdr{display:none}}
   .peak{position:absolute;color:#FFD9B5;font-size:11.5px;line-height:1;white-space:nowrap;opacity:0;transform:translateY(4px);transition:opacity .3s ease,transform .3s ease}
   .peak.on{opacity:1;transform:none}
-  .console{background:radial-gradient(300px 90px at 84% 100%,rgba(255,186,110,calc(var(--night,0)*.2)),transparent),radial-gradient(260px 170px at 77% 26%,rgba(var(--sun,255,138,76),.10),transparent),radial-gradient(620px 320px at 78% 100%,rgba(var(--air,46,107,212),.34),transparent),var(--panel)}
+  .console{background:radial-gradient(300px 90px at 84% 100%,rgba(255,186,110,calc(var(--night,0)*.3)),transparent),radial-gradient(260px 170px at 77% 26%,rgba(var(--sun,255,138,76),.10),transparent),radial-gradient(620px 320px at 78% 100%,rgba(var(--air,46,107,212),.34),transparent),var(--panel)}
   .console-top{z-index:1}
   @media(max-width:760px){
     .ridge{width:100%;height:auto;aspect-ratio:640/262;border-radius:0 0 9px 9px}
@@ -323,7 +323,7 @@
 
   /* Swiss Cyber Watch section (live part filled by site.js) */
   /* A window on the dashboard: one frame, the map large, its red light in the ground of the panel. */
-  .window{border:1px solid var(--border);border-radius:10px;background:radial-gradient(760px 480px at 70% 48%,color-mix(in srgb,var(--blue-deep) 26%,transparent),transparent),var(--panel);box-shadow:var(--lift)}
+  .window{border:1px solid var(--border);border-radius:10px;background:#0C111C;box-shadow:var(--lift)}
   .live{color:var(--fg)}
   .live .st{--c:var(--ok);display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:8px;box-shadow:0 0 4px color-mix(in srgb,var(--c) 70%,transparent),0 0 14px color-mix(in srgb,var(--c) 38%,transparent);animation:pulse 2.4s ease-in-out infinite}
   .watch-live[hidden]{display:none}
@@ -336,7 +336,7 @@
   .watch-map svg{width:100%;height:auto;display:block}
   /* The map as on the dashboard: dots pop in behind a radar needle, the grid warms around the places hit
      (by the age of their latest incident), a sonar ping on those of the last 24 hours. */
-  .watch-map{position:relative;--map-px:#2f4678;--lit-max:92%}
+  .watch-map{position:relative;--map-px:#2c3f6b;--lit-max:92%}
   .watch-map .px{fill:var(--map-px);transform-box:fill-box;transform-origin:center;animation:wpop .5s ease-out both}
   @keyframes wpop{from{opacity:0;transform:scale(.2)}}
   .watch-map .px.lit{fill:color-mix(in srgb,var(--crit) calc(var(--lit) * var(--lit-max)),var(--map-px))}
@@ -389,8 +389,8 @@
   .wstat.warn .spark rect.on{fill:var(--warn)}
   @keyframes wbar{from{transform:scaleY(0)}}
   /* main call to action of the section: the live dashboard */
-  .watch-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--border-bright);border-radius:0 0 9px 9px;padding:13px 22px;background:rgba(90,162,255,.08);color:var(--fg-strong);font-weight:500;transition:border-color .2s,background .2s,transform .2s}
-  .watch-cta:hover{color:var(--fg-strong);border-color:var(--blue);background:rgba(90,162,255,.16)}
+  .watch-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--border);border-radius:0 0 9px 9px;padding:13px 22px;color:var(--fg-strong);font-weight:500;transition:border-color .2s,background .2s,transform .2s}
+  .watch-cta:hover{color:var(--fg-strong);background:rgba(90,162,255,.07)}
   .watch-cta .arrow{color:var(--blue);transition:transform .2s}
   /* the button replaces the plain link while the live part is shown; without it (no JS, fetch failed) the link stays */
   .watch-live:not([hidden]) ~ .watch-links .dash-link{display:none}
