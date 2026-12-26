@@ -13,7 +13,7 @@ This is a static personal site: one page with an about section, skills, career, 
 ## Profile
 
 - [About](${site}/#about): background, current role and how I work
-- [Skills](${site}/#skills): identity & access, endpoint, threat protection, governance risk & compliance, systems & infrastructure, automation & AI
+- [Skills](${site}/#skills): IT end to end, blue team, governance & data protection, people & community; serious security for organisations without a big company's budget
 - [Career](${site}/#career): reverse-chronological career path
 - [Credentials](${site}/#credentials): memberships, certifications, education, languages
 

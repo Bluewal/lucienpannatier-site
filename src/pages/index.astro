@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { Picture } from 'astro:assets';
 import { albums } from '../data/albums.js';
+import Dots from '../components/Dots.astro';
 
 const files = import.meta.glob('../albums/**/*.{jpg,jpeg,png}', { eager: true });
 const byAlbum = {};
@@ -14,7 +15,7 @@ const gallery = albums.map(a => ({ ...a, cover: byAlbum[a.slug][0].img, count: b
 // The hero's ridge: the real skyline seen from the Gornergrat above Zermatt, bearings 243 to 280 degrees: the Matterhorn.
 // Computed from NASA's SRTM elevation model (public domain), 80 columns, heights a little stretched. site.js draws it.
 const crest = [150, 148, 148, 148, 153, 157, 160, 161, 165, 170, 169, 164, 162, 152, 151, 153, 155, 156, 160, 159, 154, 151, 152, 145, 144, 148, 141, 142, 149, 149, 147, 140, 137, 138, 140, 142, 142, 140, 137, 138, 136, 125, 121, 100, 87, 68, 60, 37, 19, 16, 27, 41, 66, 97, 109, 111, 120, 129, 136, 144, 155, 159, 156, 160, 163, 164, 165, 169, 170, 171, 174, 175, 175, 176, 171, 169, 166, 165, 167, 172];
-// What I do: one sign a field, 26 by 26 dots, brightness 0 to 9 (a key, a laptop, a shield, scales, servers, a prompt). site.js lights them.
+// What I do: one sign a skill, 26 by 26 dots, brightness 0 to 9 (servers, a shield, scales, a word being said; a prompt for the tools). site.js lights them.
 import glyphs from '../data/glyphs.json';
 // 6-column grid, rows of 3: when the count isn't a multiple of 3, the first albums go 2 per row so no row is left short.
 const wide = [0, 4, 2][gallery.length % 3];
@@ -58,7 +59,7 @@ const wide = [0, 4, 2][gallery.length % 3];
     <div class="prose">
       <p>I've been hooked on technology since I was 13, and I never really stopped.</p>
       <p>I learned the trade from the field up: a federal diploma as a <strong>Mediamatician</strong> with the Valais Cantonal Police, a first migration under pressure at the State land registry, seven years at <strong>SKIDATA</strong> keeping access systems running across the region, then support, security incidents and awareness training at <strong>CIGES</strong>.</p>
-      <p>Today I'm <strong>Head of IT &amp; Information Security</strong> at <strong>Croix-Rouge Valais</strong>. The systems, the security and the budget are mine to run, and I put the risk to management in plain words. I lean <strong>Blue Team</strong>: take over what exists, harden it, watch it, and turn it into something we can actually defend.</p>
+      <p>Today I'm <strong>Head of IT &amp; Information Security</strong> at <strong>Croix-Rouge Valais</strong>. The systems, the security and the budget are mine to run. I lean <strong>Blue Team</strong>: take over what exists, harden it, watch it, and turn it into something we can actually defend.</p>
       <p>In my own time I build <a href="#watch">Swiss Cyber Watch</a>, to see who was hit in Switzerland, where and when. The rest goes to a homelab, a camera, the kitchen, and too many video games.</p>
     </div>
     </div>
@@ -71,49 +72,58 @@ const wide = [0, 4, 2][gallery.length % 3];
     <div class="side">
       <div class="eyebrow"><span class="prompt"><span class="u">$</span> cat skills.yaml</span></div>
       <h2>What I do now</h2>
-      <p class="lede">One role, end to end: I run the systems, secure them, hold the budget, and advise management on the risk.</p>
+      <p class="lede">Serious security for organisations without a big company's budget.</p>
       <canvas class="led" id="led" aria-hidden="true" data-glyphs={JSON.stringify(glyphs)}></canvas>
     </div>
     <div class="main">
       <div class="does" id="does">
         <article class="do">
           <canvas class="led-s" aria-hidden="true"></canvas>
-          <h3>Identity &amp; access</h3>
-          <p class="say">Sign-ins that resist phishing, and no more access than needed.</p>
-          <p class="with">Microsoft Entra ID&nbsp;· Conditional Access&nbsp;· FIDO2 / passkeys&nbsp;· phishing-resistant MFA&nbsp;· least privilege / RBAC&nbsp;· OAuth app governance</p>
+          <h3>it, end to end</h3>
+          <p class="say">I keep everything running</p>
+          <p class="with">Microsoft 365, identities, devices, projects, suppliers, support: everything from the printer to the security policy.</p>
         </article>
         <article class="do">
           <canvas class="led-s" aria-hidden="true"></canvas>
-          <h3>Endpoint &amp; device</h3>
-          <p class="say">A whole fleet deployed, hardened and kept in line from one place.</p>
-          <p class="with">Microsoft Intune&nbsp;· endpoint fleet management&nbsp;· Attack Surface Reduction&nbsp;· BitLocker / LAPS&nbsp;· Windows, macOS, Linux</p>
+          <h3>blue team</h3>
+          <p class="say">I make life hard for attackers</p>
+          <p class="with">I start with what attackers try first: sign-ins that resist phishing, hardened devices, a mail domain that is hard to forge. When something happens, I handle it.</p>
         </article>
         <article class="do">
           <canvas class="led-s" aria-hidden="true"></canvas>
-          <h3>Threat protection &amp; response</h3>
-          <p class="say">See it early, contain it, and close the door behind it.</p>
-          <p class="with">Defender for Business&nbsp;· Defender for Office 365&nbsp;· incident response&nbsp;· alerting pipelines&nbsp;· email security (SPF, DMARC)&nbsp;· phishing simulation&nbsp;· security awareness training</p>
+          <h3>governance &amp; data protection</h3>
+          <p class="say">I write rules people can follow</p>
+          <p class="with">Security policy, directives, Swiss data protection law and the register that goes with it, alongside the DPO. On paper first, then in the settings.</p>
         </article>
         <article class="do">
           <canvas class="led-s" aria-hidden="true"></canvas>
-          <h3>Governance, risk &amp; compliance</h3>
-          <p class="say">Risk explained to management, and policies people can follow.</p>
-          <p class="with">IT risk management&nbsp;· IT budget&nbsp;· security advisory&nbsp;· security policies&nbsp;· Swiss data protection law (LPD, LIPDA)&nbsp;· data protection coordination&nbsp;· DPA review&nbsp;· Microsoft Purview DLP&nbsp;· sensitivity labeling&nbsp;· data classification&nbsp;· data lifecycle &amp; retention&nbsp;· vendor management</p>
-        </article>
-        <article class="do">
-          <canvas class="led-s" aria-hidden="true"></canvas>
-          <h3>Systems &amp; infrastructure</h3>
-          <p class="say">Microsoft 365 run end to end, and everything it leans on.</p>
-          <p class="with">Microsoft 365 administration&nbsp;· SharePoint / OneDrive&nbsp;· migrations&nbsp;· DNS, networking&nbsp;· backup &amp; recovery&nbsp;· Cloudflare&nbsp;· self-hosting: Proxmox, Docker, Caddy</p>
-        </article>
-        <article class="do">
-          <canvas class="led-s" aria-hidden="true"></canvas>
-          <h3>Automation &amp; AI</h3>
-          <p class="say">Repetitive work handed to scripts, AI only where it proves itself.</p>
-          <p class="with">PowerShell&nbsp;· Power Automate&nbsp;· GitHub Actions&nbsp;· AI pipelines tested before they go live, as in Swiss Cyber Watch</p>
+          <h3>people &amp; community</h3>
+          <p class="say">I make cyber make sense</p>
+          <p class="with">Risk in plain words for management, awareness for staff. And what I learn goes back to the community, so the next person loses less time than I did.</p>
         </article>
       </div>
-      <p class="creed"><b>Report-only first. Read the logs. Then enforce.</b> Defense in depth, least privilege, open-source by preference.</p>
+      <div class="tools">
+        <h3 class="cmd prompt"><span class="u">$</span> ls ~/tools/</h3>
+        <div class="kits">
+          <div class="kit" style="--c:var(--blue)">
+            <Dots sign="shield" />
+            <div><h4>security</h4><ul><li>Entra ID</li><li>Intune</li><li>Defender</li><li>Purview</li><li>CIS Benchmarks</li><li>ANSSI</li></ul></div>
+          </div>
+          <div class="kit" style="--c:var(--teal)">
+            <Dots sign="cloud" />
+            <div><h4>systems</h4><ul><li>Microsoft 365</li><li>Exchange Online</li><li>SharePoint</li><li>Teams</li><li>Windows</li><li>macOS</li><li>Linux</li></ul></div>
+          </div>
+          <div class="kit" style="--c:var(--warn)">
+            <Dots sign="bolt" />
+            <div><h4>automation</h4><ul><li>PowerShell</li><li>Microsoft Graph</li><li>Power Automate</li><li>GitHub Actions</li></ul></div>
+          </div>
+          <div class="kit" style="--c:var(--violet)">
+            <Dots sign="house" />
+            <div><h4>homelab</h4><ul><li>Proxmox</li><li>Home Assistant</li><li>Docker</li><li>Caddy</li><li>Cloudflare</li></ul></div>
+          </div>
+        </div>
+      </div>
+      <p class="creed"><b>Report-only first. Read the logs. Then enforce.</b> Defense in depth, least privilege, everything documented, open-source and self-hosted when I can.</p>
     </div>
   </div>
 </section>
@@ -130,9 +140,9 @@ const wide = [0, 4, 2][gallery.length % 3];
     <div class="timeline" id="timeline">
       <span class="tip" aria-hidden="true"></span>
       <div class="entry current">
-        <div class="when">since 2026 · current</div>
+        <div class="when">since December 2025 · current</div>
         <div class="role">Head of IT &amp; Information Security <span class="org">· Croix-Rouge Valais</span></div>
-        <div class="desc">Identity-first, phishing-resistant by design, monitored, documented. I handle incidents when they happen, write the policies that prevent the next ones, and advise management on IT risk. Also Data Protection Coordinator.</div>
+        <div class="desc">IT and security from end to end, for a non-profit spread over several sites. Also Data Protection Coordinator.</div>
       </div>
       <div class="entry">
         <div class="when">2023-2025</div>
@@ -174,12 +184,14 @@ const wide = [0, 4, 2][gallery.length % 3];
     <div class="main">
 
       <ul class="creds">
-        <li><span class="when">2026</span><span class="what"><b>Microsoft Security Advisors Program</b><span class="org">Microsoft</span></span><span class="kind on">member</span></li>
-        <li><span class="when">active</span><span class="what"><b>Cybersécurité Valais</b><span class="org">Regional infosec community</span></span><span class="kind on">member</span></li>
-        <li><span class="when">2018</span><span class="what"><b>Certified System Engineer (People Access)</b><span class="org">SKIDATA GmbH</span></span><span class="kind">certified</span></li>
-        <li><span class="when">2011-2015</span><span class="what"><b>Federal VET Diploma (CFC), Mediamatician · IT &amp; media</b><span class="org">EPTS / Police cantonale du Valais</span></span><span class="kind">diploma</span></li>
-        <li><span class="when">2009-2011</span><span class="what"><b>Commercial Vocational Baccalaureate</b><span class="org">ECCG-EPP, Sion</span></span><span class="kind">diploma</span></li>
-        <li class="langs"><span class="when">languages</span><span class="what"><b>French, English</b><span class="org">native, fluent</span></span></li>
+        <li class="on"><Dots sign="shield" /><div><b>Microsoft Security Advisors Program</b><span class="org">Microsoft</span><span class="when">member, 2026</span></div></li>
+        <li class="on"><Dots sign="people" /><div><b>Cybersécurité Valais</b><span class="org">Regional infosec community</span><span class="when">member</span></div></li>
+      </ul>
+      <ul class="papers">
+        <li><span class="when">2018</span><div><b>Certified System Engineer (People Access)</b><span class="org">SKIDATA GmbH</span></div></li>
+        <li><span class="when">2011-2015</span><div><b>Mediamatician, IT &amp; media</b><span class="org">Federal VET Diploma (CFC), EPTS / Police cantonale du Valais</span></div></li>
+        <li><span class="when">2009-2011</span><div><b>Commercial Vocational Baccalaureate</b><span class="org">ECCG-EPP, Sion</span></div></li>
+        <li><span class="when">languages</span><div><b>French, English</b><span class="org">native, fluent</span></div></li>
       </ul>
     </div>
   </div>

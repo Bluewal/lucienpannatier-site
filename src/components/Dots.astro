@@ -1,0 +1,8 @@
+---
+// A small sign drawn in dots, 11 by 11, in the language of the ridge and of the Watch's map. Two strokes, no script.
+import signs from '../data/signs.js';
+const { sign } = Astro.props;
+const rows = signs[sign];
+const path = (on) => rows.flatMap((r, y) => [...r].map((c, x) => (c === '#') === on ? `M${x * 4 + 2} ${y * 4 + 2}h0` : '')).join('');
+---
+<svg class="dots" viewBox="0 0 44 44" aria-hidden="true"><path class="off" d={path(false)} /><path class="on" d={path(true)} /></svg>
