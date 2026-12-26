@@ -43,7 +43,7 @@
   var now = document.getElementById('now');
   var line = document.getElementById('day');  // the day going by, under the title bar
   if (clock){
-    var fmt = null, slot = null, real = 0, back;
+    var fmt = null, slot = null, real = 0;
     try { fmt = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',weekday:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}); } catch(e){}
     var WD = { Sun:0, Mon:1, Tue:2, Wed:3, Thu:4, Fri:5, Sat:6 };
     var tick = function(){
@@ -72,21 +72,21 @@
         relight(Date.now() + (m - real) * 60000);
       };
       var home = function(){ hour = null; line.classList.remove('held'); grip.value = real; grip.setAttribute('aria-valuetext', at(real)); tick(); relight(Date.now()); };
-      // Let go, the day comes back to now by itself.
-      var leave = function(){
-        clearTimeout(back); if (hour === null) return;
-        back = setTimeout(function(){
-          var from = hour, t0 = performance.now();
-          if (reduce) return home();
-          glide = requestAnimationFrame(function step(t){
-            var k = Math.min(1, Math.max(0, (t - t0) / 1400)), e = k * k * (3 - 2 * k);
-            if (k === 1) return home();
-            put(from + (real - from) * e); grip.value = hour; glide = requestAnimationFrame(step);
-          });
-        }, 4000);
-      };
-      grip.addEventListener('input', function(){ clearTimeout(back); hint.classList.remove('on'); cancelAnimationFrame(glide); line.classList.add('held'); put(+grip.value); leave(); });
-      grip.addEventListener('change', leave);
+      // The hour one has chosen stays, down the whole page; a button brings the day back to now.
+      var now = document.createElement('button');
+      now.type = 'button'; now.className = 'to-now'; now.textContent = 'back to now';
+      now.addEventListener('click', function(e){
+        e.stopPropagation(); now.classList.remove('on'); grip.focus({ preventScroll: true });
+        var from = hour, t0 = performance.now();
+        if (reduce || from === null) return home();
+        cancelAnimationFrame(glide);
+        glide = requestAnimationFrame(function step(t){
+          var k = Math.min(1, Math.max(0, (t - t0) / 1100)), e = k * k * (3 - 2 * k);
+          if (k === 1) return home();
+          put(from + (real - from) * e); grip.value = hour; glide = requestAnimationFrame(step);
+        });
+      });
+      grip.addEventListener('input', function(){ hint.classList.remove('on'); now.classList.add('on'); cancelAnimationFrame(glide); line.classList.add('held'); put(+grip.value); });
       setInterval(function(){ if (hour === null) grip.value = real; }, 5000);
       tick(); grip.value = real; grip.setAttribute('aria-valuetext', at(real));
       line.after(grip);
@@ -94,7 +94,7 @@
       // night) to now, with its light; then a word, until used.
       var hint = document.createElement('span');
       hint.className = 'hint'; hint.setAttribute('aria-hidden', 'true'); hint.textContent = 'slide the day';
-      line.parentNode.insertBefore(hint, line.parentNode.querySelector('.clock'));
+      line.parentNode.insertBefore(hint, line.parentNode.querySelector('.clock')); hint.after(now);
       if (reduce){ hint.classList.add('on'); return; }
       line.classList.add('held'); hour = 0;
       var t0 = performance.now() + 450, first = -1;
@@ -384,30 +384,39 @@
       return 0;
     };
     // Height of the sun; the colour it gives; how far down it reaches; how strong; how much of it shines on an HDR screen.
-    var SKY = [[-10, 172, 200, 250, 1, .62, .4], [-5, 196, 122, 178, .6, .7, .4], [-1, 255, 104, 92, .6, 1, .85], [3, 255, 154, 90, 1, 1, 1], [10, 255, 206, 142, 1.6, 1, .7], [25, 255, 240, 220, 2.2, .95, .45]];
+    // Chosen in OKLCH: moonlight, violet, rose, coral, orange, gold, honey. AIR: the rock in the shade and the air below.
+    var SKY = [[-10, 185, 211, 249, 1, .62, .4], [-7, 170, 145, 224, .8, .68, .45], [-4, 216, 111, 195, .6, .85, .65], [-1, 251, 126, 163, .6, 1, .9], [2, 255, 140, 115, .85, 1, 1], [5, 255, 171, 94, 1.15, 1, .95], [9, 255, 198, 112, 1.5, 1, .85], [15, 255, 212, 139, 1.9, 1, .75], [24, 255, 223, 161, 2.3, .97, .65]];
+    var AIR = [[-10, 59, 79, 138], [-5, 88, 74, 147], [0, 89, 86, 156], [5, 72, 93, 153], [24, 64, 122, 185]];
     var LAMP = [255, 196, 120], sky, light = function(ms){
       var h = Math.round(Math.max(-10, Math.min(25, sunAt(ms || Date.now()))) * 2) / 2, i = 1;
       if (sky && sky[0] === h) return false;
-      while (h > SKY[i][0]) i++;
-      var a = SKY[i - 1], b = SKY[i], k = (h - a[0]) / (b[0] - a[0]);
-      sky = a.map(function(v, j){ return v + (b[j] - v) * k; });
+      var on = function(list, h){
+        for (i = 1; i < list.length - 1 && h > list[i][0]; i++);
+        var a = list[i - 1], b = list[i], k = Math.min(1, (h - a[0]) / (b[0] - a[0]));
+        return a.map(function(v, j){ return v + (b[j] - v) * k; });
+      };
+      sky = on(SKY, h); var air = on(AIR, h);
       var night = Math.min(1, Math.max(0, (1 - h) / 7));
       dots.forEach(function(d){
         d.glow = d.lamp ? night : 0;
         if (d.star){ d.sun = d.star * Math.max(0, night * 2 - 1); d.full = Math.min(1, d.sun); d.col = [214, 226, 255]; return; }
         var warm = d.high * Math.max(0, 1 - d.deep / ((20 + 66 * d.high) * sky[4])) * sky[5], m = Math.min(1, warm * 1.7);
         d.sun = m; d.full = warm > .1 ? Math.min(1, .42 + .75 * warm) : Math.max(.16, .66 - d.deep / 230);
-        d.col = [58, 90, 156].map(function(v, j){ return Math.round((v + (sky[j + 1] - v) * m) / 12) * 12; });
+        d.col = air.slice(1).map(function(v, j){ return Math.round((v + (sky[j + 1] - v) * m) / 12) * 12; });
         if (d.glow){ d.full += (1 - d.full) * night; d.col = d.col.map(function(v, j){ return Math.round((v + (LAMP[j] - v) * night) / 6) * 6; }); }
       });
       hero.style.setProperty('--sun', sky.slice(1, 4).map(Math.round).join());
+      hero.style.setProperty('--air', air.slice(1).map(Math.round).join());
       hero.style.setProperty('--night', night.toFixed(2)); dark = night;
-      // The page further down is lit by the sun too, and by the lamps once it has set.
-      // The skills and the credentials are lit by the sun too, and by the lamps once it has set: when the hour rests, not
-      // at each step of a slide.
+      // What is current on the page, and where one is in the menu, take the same light: the sun's, then the lamps' once it is
+      // dark. Never paler than mid-morning: it has to stand out from white text. What is in view follows at once, the rest when
+      // the hour rests.
+      var dusk = Math.min(1, Math.max(0, (-5.5 - h) / 3));
+      lamp = on(SKY, Math.min(16, h)).slice(1, 4).map(function(v, j){ return Math.round(v + (LAMP[j] - v) * dusk); });
+      var give = function(id){ var e = document.getElementById(id); if (e) e.style.setProperty('--lamp', lamp.join()); };
+      ['nav', 'idblock'].forEach(give);
       clearTimeout(late); late = setTimeout(function(){
-        lamp = sky.slice(1, 4).map(function(v, j){ return Math.round(v + (LAMP[j] - v) * night); }); onLamp();
-        ['skills', 'career', 'credentials'].forEach(function(id){ var e = document.getElementById(id); if (e) e.style.setProperty('--lamp', lamp.join()); });
+        onLamp(); ['skills', 'career', 'credentials'].forEach(give);
         if (sun) shine();
       }, hour === null ? 0 : 160);
       return true;
@@ -452,7 +461,7 @@
     var cutTo = function(img, mask){ img.style.webkitMaskImage = img.style.maskImage = mask; };
     var shapes = function(){
       cutTo(lamps, cutOut(function(d){ return d.lamp ? FORCE * d.f : 0; }));
-      cutTo(wave, 'radial-gradient(closest-side,transparent 72%,#000 86%,transparent),' + cutOut(function(d){ return d.star ? 0 : FORCE * .85 * d.f; }));
+      cutTo(wave, cutOut(function(d){ return d.star ? 0 : FORCE * .85 * d.f; }) + ',radial-gradient(closest-side,transparent 72%,#000 86%,transparent)');  // in this order: Safari leaves what a smaller mask on top does not cover
     };
     var shine = function(){
       if (!HDR.matches || !cv.width) return;
@@ -461,7 +470,7 @@
       if (!sun){
         var layer = function(cls){ var i = new Image(); i.alt = ''; i.className = 'hdr ' + cls; i.src = '/hdr-sky.avif'; cv.after(i); return i; };
         sun = layer('sun'); lamps = layer('sun'); wave = layer('wave');
-        lamps.style.objectPosition = '46% 0';  // the warm of a lamp, whatever the hour
+        lamps.style.objectPosition = '51% 0';  // the warm of a lamp, whatever the hour
         setTimeout(function(){ up = true; tint(); }, 60);
         setTimeout(function(){ sun.classList.add('set'); lamps.classList.add('set'); }, 1300);
         shapes();
@@ -479,7 +488,7 @@
       if (wave){
         var w0 = rings[rings.length - 1], old = w0 ? now - w0.t : 0;
         wave.style.opacity = w0 ? 1 - old / 1500 : 0;
-        if (w0){ var R = (old * .42 + 30) * s; wave.style.webkitMaskSize = wave.style.maskSize = 2 * R + 'px ' + 2 * R + 'px,100% 100%'; wave.style.webkitMaskPosition = wave.style.maskPosition = (ox + w0.x * s - R) + 'px ' + (oy + w0.y * s - R) + 'px,0 0'; }
+        if (w0){ var R = (old * .42 + 30) * s; wave.style.webkitMaskSize = wave.style.maskSize = '100% 100%,' + 2 * R + 'px ' + 2 * R + 'px'; wave.style.webkitMaskPosition = wave.style.maskPosition = '0 0,' + (ox + w0.x * s - R) + 'px ' + (oy + w0.y * s - R) + 'px'; }
       }
       for (i = 0; i < dots.length; i++){
         d = dots[i];
