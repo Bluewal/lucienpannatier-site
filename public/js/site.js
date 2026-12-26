@@ -37,7 +37,7 @@
   };
 
   // The hour can be played with: the line of the day is a slider, and the ridge's light follows it (relight, set below).
-  var relight = function(){}, lamp = [255, 196, 120], onLamp = function(){}, dayTo = function(m){ return function(e){ return m * e; }; }, hour = null;  // minutes since midnight while someone holds it, else null: now
+  var relight = function(){}, lamp = [255, 196, 120], onLamp = function(){}, dawn = function(){ return 0; }, hour = null;  // minutes since midnight while someone holds it, else null: now
 
   var clock = document.getElementById('clock');
   var now = document.getElementById('now');
@@ -97,12 +97,13 @@
       line.parentNode.insertBefore(hint, line.parentNode.querySelector('.clock'));
       if (reduce){ hint.classList.add('on'); return; }
       line.classList.add('held'); hour = 0;
-      var t0 = performance.now() + 450, path = null;
+      var t0 = performance.now() + 450, first = -1;
       glide = requestAnimationFrame(function run(t){
-        if (!path) path = dayTo(real);
-        var k = Math.min(1, Math.max(0, (t - t0) / 2300)), e = k + Math.sin(2 * Math.PI * k) * -.04;
+        if (first < 0) first = dawn(real);
+        // One movement: it gathers speed, then settles.
+        var k = Math.min(1, Math.max(0, (t - t0) / 2500)), e = k - Math.sin(2 * Math.PI * k) * .11;
         if (k === 1){ home(); hint.classList.add('on'); return; }
-        put(path(e)); grip.value = hour; glide = requestAnimationFrame(run);
+        put(first + (real - first) * e); grip.value = hour; glide = requestAnimationFrame(run);
       });
     })();
   }
@@ -377,22 +378,10 @@
       var turn = (280.46 + 360.98565 * n + 7.66) * rad - ra, lat = 45.98 * rad;
       return Math.asin(Math.sin(lat) * Math.sin(decl) + Math.cos(lat) * Math.cos(decl) * Math.cos(turn)) / rad;
     };
-    // The day up to minute m, told at the pace of its light: from just before dawn, slowly while the colours turn, fast while
-    // nothing changes. Gives the minute for each moment from 0 to 1.
-    dayTo = function(m){
-      var at = [], sum = 0, was = null, k, h;
-      for (k = 0; k < m; k += 5){
-        h = Math.max(-8, Math.min(14, sunAt(Date.now() + (k - m) * 60000)));
-        if (was !== null && (sum || h !== was)){ sum += Math.abs(h - was) + .06; at.push([k, sum]); }
-        was = h;
-      }
-      if (sum < 4) return function(e){ return m * e; };  // still night: the hours go by
-      at.push([m, sum + .06]); sum += .06;
-      return function(e){
-        for (var i = 1; i < at.length - 1 && at[i][1] < e * sum; i++);
-        var a = at[i - 1], b = at[i];
-        return a[0] + (b[0] - a[0]) * Math.max(0, Math.min(1, (e * sum - a[1]) / (b[1] - a[1])));
-      };
+    // The minute of today when the light first changes; midnight when it is still night, or too early to see much of a day.
+    dawn = function(m){
+      for (var k = 0; k < m - 90; k += 5) if (sunAt(Date.now() + (k - m) * 60000) > -8) return k;
+      return 0;
     };
     // Height of the sun; the colour it gives; how far down it reaches; how strong; how much of it shines on an HDR screen.
     var SKY = [[-10, 172, 200, 250, 1, .62, .4], [-5, 196, 122, 178, .6, .7, .4], [-1, 255, 104, 92, .6, 1, .85], [3, 255, 154, 90, 1, 1, 1], [10, 255, 206, 142, 1.6, 1, .7], [25, 255, 240, 220, 2.2, .95, .45]];
@@ -467,7 +456,7 @@
     };
     var shine = function(){
       if (!HDR.matches || !cv.width) return;
-      var wait = reduce ? 0 : born + 2850 - performance.now();  // not while the day runs past
+      var wait = reduce ? 0 : born + 3050 - performance.now();  // not while the day runs past
       if (wait > 0){ clearTimeout(soon); soon = setTimeout(shine, wait + 20); return; }
       if (!sun){
         var layer = function(cls){ var i = new Image(); i.alt = ''; i.className = 'hdr ' + cls; i.src = '/hdr-sky.avif'; cv.after(i); return i; };
