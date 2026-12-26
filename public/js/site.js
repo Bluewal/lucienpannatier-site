@@ -368,7 +368,9 @@
     });
     dots.forEach(function(d){
       var luck = dice(), off = Math.abs(d.x - 500) / 150;
-      d.lamp = !d.star && d.y > 196 && luck < .24 * (1 - off * off) * (d.y - 180) / 76;
+      if (d.star || d.y < 197 || luck > .34 * (1 - off * off) * (d.y - 180) / 76) return;
+      d.lamp = .02 + dice() * .96;  // who goes to bed first
+      d.warm = [[255, 190, 110], [255, 214, 150], [255, 166, 104], [255, 232, 196], [160, 200, 255]][Math.floor(Math.pow(dice(), 1.4) * 5)];  // bulbs, a candle, a screen
     });
     // The light of the hour: how high the sun stands over Zermatt right now, in degrees, the season included.
     var sunAt = function(ms){
@@ -384,30 +386,34 @@
       return 0;
     };
     // Height of the sun; the colour it gives; how far down it reaches; how strong; how much of it shines on an HDR screen.
-    // Chosen in OKLCH: moonlight, violet, rose, coral, orange, gold, honey. AIR: the rock in the shade and the air below.
-    var SKY = [[-10, 185, 211, 249, 1, .62, .4], [-7, 170, 145, 224, .8, .68, .45], [-4, 216, 111, 195, .6, .85, .65], [-1, 251, 126, 163, .6, 1, .9], [2, 255, 140, 115, .85, 1, 1], [5, 255, 171, 94, 1.15, 1, .95], [9, 255, 198, 112, 1.5, 1, .85], [15, 255, 212, 139, 1.9, 1, .75], [24, 255, 223, 161, 2.3, .97, .65]];
-    var AIR = [[-10, 59, 79, 138], [-5, 88, 74, 147], [0, 89, 86, 156], [5, 72, 93, 153], [24, 64, 122, 185]];
-    var LAMP = [255, 196, 120], sky, light = function(ms){
-      var h = Math.round(Math.max(-10, Math.min(25, sunAt(ms || Date.now()))) * 2) / 2, i = 1;
+    // Chosen in OKLCH: from the middle of the night, lilac, silver, ice, azure, the blue hour, violet, rose, coral, orange, gold, honey. AIR: the rock in the shade and the air below.
+    var SKY = [[-67, 199, 176, 242, 1.25, .7, .45], [-52, 187, 204, 244, 1.35, .74, .5], [-38, 157, 222, 248, 1.3, .74, .5], [-26, 125, 203, 253, 1.15, .7, .45], [-16, 128, 172, 251, 1, .66, .42], [-10, 152, 154, 241, .9, .66, .42], [-7, 170, 145, 224, .8, .68, .45], [-4, 216, 111, 195, .6, .85, .65], [-1, 251, 126, 163, .6, 1, .9], [2, 255, 140, 115, .85, 1, 1], [5, 255, 171, 94, 1.15, 1, .95], [9, 255, 198, 112, 1.5, 1, .85], [15, 255, 212, 139, 1.9, 1, .75], [24, 255, 223, 161, 2.3, .97, .65]];
+    var AIR = [[-67, 72, 57, 128], [-45, 40, 75, 119], [-28, 1, 86, 125], [-14, 51, 79, 145], [-5, 88, 74, 147], [0, 89, 86, 156], [5, 72, 93, 153], [24, 64, 122, 185]];
+    // The lamps: amber in the evening, then lower and rosier as the night deepens.
+    var LAMPS = [[-67, 235, 150, 190], [-50, 250, 150, 150], [-32, 255, 176, 122], [-12, 255, 196, 120]];
+    var LAMP, sky, light = function(ms){
+      var h = Math.round(Math.max(-67, Math.min(25, sunAt(ms || Date.now()))) * 2) / 2, i = 1;
       if (sky && sky[0] === h) return false;
       var on = function(list, h){
         for (i = 1; i < list.length - 1 && h > list[i][0]; i++);
         var a = list[i - 1], b = list[i], k = Math.min(1, (h - a[0]) / (b[0] - a[0]));
         return a.map(function(v, j){ return v + (b[j] - v) * k; });
       };
-      sky = on(SKY, h); var air = on(AIR, h);
+      sky = on(SKY, h); LAMP = on(LAMPS, Math.max(-67, Math.min(-12, h))).slice(1); var air = on(AIR, h);
+      // People go to bed: all the windows at nightfall, one in five in the middle of the night.
+      var awake = Math.max(.2, Math.min(1, 1 + (h + 22) / 52));
       var night = Math.min(1, Math.max(0, (1 - h) / 7));
       dots.forEach(function(d){
-        d.glow = d.lamp ? night : 0;
-        if (d.star){ d.sun = d.star * Math.max(0, night * 2 - 1); d.full = Math.min(1, d.sun); d.col = [214, 226, 255]; return; }
+        d.lit = d.lamp ? Math.max(0, Math.min(1, (awake - d.lamp) * 9 + .5)) : 0; d.glow = d.lit * night;
+        if (d.star){ d.sun = d.star * Math.max(0, night * 2 - 1) * Math.min(1.35, 1 - (h + 10) / 90); d.full = Math.min(1, d.sun); d.col = [214, 226, 255]; return; }
         var warm = d.high * Math.max(0, 1 - d.deep / ((20 + 66 * d.high) * sky[4])) * sky[5], m = Math.min(1, warm * 1.7);
         d.sun = m; d.full = warm > .1 ? Math.min(1, .42 + .75 * warm) : Math.max(.16, .66 - d.deep / 230);
         d.col = air.slice(1).map(function(v, j){ return Math.round((v + (sky[j + 1] - v) * m) / 12) * 12; });
-        if (d.glow){ d.full += (1 - d.full) * night; d.col = d.col.map(function(v, j){ return Math.round((v + (LAMP[j] - v) * night) / 6) * 6; }); }
+        if (d.glow){ d.full += (1 - d.full) * d.glow; d.col = d.col.map(function(v, j){ return Math.round((v + (d.warm[j] - v) * d.glow) / 6) * 6; }); }
       });
       hero.style.setProperty('--sun', sky.slice(1, 4).map(Math.round).join());
       hero.style.setProperty('--air', air.slice(1).map(Math.round).join());
-      hero.style.setProperty('--night', night.toFixed(2)); dark = night;
+      hero.style.setProperty('--night', (night * (.3 + .7 * awake)).toFixed(2)); dark = night;
       // What is current on the page, and where one is in the menu, take the same light: the sun's, then the lamps' once it is
       // dark. Never paler than mid-morning: it has to stand out from white text. What is in view follows at once, the rest when
       // the hour rests.
@@ -441,7 +447,7 @@
     var tint = function(){
       dots.forEach(function(d){ d.a = d.full * d.f; d.key = d.col.join() + ',' + Math.max(.03, Math.round(d.a * 14) / 14).toFixed(2); });
       if (sun){
-        sun.style.objectPosition = wave.style.objectPosition = ((sky[0] + 10) / 35 * 100).toFixed(1) + '% 0';
+        sun.style.objectPosition = wave.style.objectPosition = (sky[0] < -10 ? (sky[0] + 67) / 57 * 35 : 35 + (sky[0] + 10) / 35 * 65).toFixed(1) + '% 0';
         if (up){ sun.style.opacity = Math.min(1, sky[6] / cutAt).toFixed(2); lamps.style.opacity = dark.toFixed(2); }
       }
       wake();
@@ -457,10 +463,9 @@
       dots.forEach(function(d){ var a = d.full ? alpha(d) : 0; if (a < .02) return; m.fillStyle = 'rgba(0,0,0,' + a.toFixed(3) + ')'; m.beginPath(); m.arc(d.x, d.y, d.r || 2.2, 0, 6.284); m.fill(); });
       return 'url(' + c.toDataURL() + ')';
     };
-    // The shapes that no hour changes: the windows, and all the dots for a tap.
+    // The shape that no hour changes: all the dots, for a tap.
     var cutTo = function(img, mask){ img.style.webkitMaskImage = img.style.maskImage = mask; };
     var shapes = function(){
-      cutTo(lamps, cutOut(function(d){ return d.lamp ? FORCE * d.f : 0; }));
       cutTo(wave, cutOut(function(d){ return d.star ? 0 : FORCE * .85 * d.f; }) + ',radial-gradient(closest-side,transparent 72%,#000 86%,transparent)');  // in this order: Safari leaves what a smaller mask on top does not cover
     };
     var shine = function(){
@@ -470,12 +475,13 @@
       if (!sun){
         var layer = function(cls){ var i = new Image(); i.alt = ''; i.className = 'hdr ' + cls; i.src = '/hdr-sky.avif'; cv.after(i); return i; };
         sun = layer('sun'); lamps = layer('sun'); wave = layer('wave');
-        lamps.style.objectPosition = '51% 0';  // the warm of a lamp, whatever the hour
+        lamps.style.objectPosition = '68% 0';  // the warm of a lamp, whatever the hour
         setTimeout(function(){ up = true; tint(); }, 60);
         setTimeout(function(){ sun.classList.add('set'); lamps.classList.add('set'); }, 1300);
         shapes();
       }
       cutAt = sky[6];
+      cutTo(lamps, cutOut(function(d){ return d.warm && d.warm[0] === 255 ? FORCE * d.lit * d.f : 0; }));
       cutTo(sun, cutOut(function(d){ return d.glow ? 0 : FORCE * sky[6] * d.sun * d.sun * d.f; }));
       tint();
     };
