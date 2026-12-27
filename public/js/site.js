@@ -109,9 +109,8 @@
   }
 
   // Swiss Cyber Watch section, fed by swisscyberwat.ch/data/latest.json: the last 7 days, as the dashboard
-  // shows them by default (summary.week; the 30-day summary if an older file has none). The map is drawn as
-  // on the dashboard: a radar sweep when it first comes into view, the grid warmed around the places hit
-  // (by the age of their latest incident), a sonar ping on those of the last 24 hours.
+  // shows them by default (summary.week; the 30-day summary if an older file has none). The map is drawn as on the
+  // dashboard: each place shines in the colour of its latest incident's age; what is less than 24 hours old pulses.
   // Text only (textContent), http(s) links only; if anything fails, the live part stays hidden and the
   // section keeps its static text and links.
   var live = document.getElementById('watchLive');
@@ -174,33 +173,19 @@
       });
     };
 
-    var drawMap = function(m, places, recent){
-      var box = document.getElementById('watchMap');
-      var W = +m.w || 640, H = +m.h || 400, SX = W / 2, SY = H / 2, TURN = 1400, now = Date.now();
-      var sweep = !REDUCED && 'IntersectionObserver' in window;
-      var root = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H });
-      var grid = m.dots.map(function(p){
-        var x = +p[0], y = +p[1], c = svgEl('circle', { cx: x, cy: y, r: 2.6, 'class': 'px' });
-        var turn = ((Math.atan2(x - SX, SY - y) / (2 * Math.PI)) + 1) % 1;
-        c.style.animationDelay = Math.round(sweep ? turn * TURN : x * 1.2) + 'ms';
-        root.appendChild(c);
-        return { c: c, x: x, y: y };
-      });
-      if (sweep){
-        var R = Math.hypot(W, H) / 2 + 10;
-        var wedge = function(deg){ var a = deg * Math.PI / 180; return 'M' + SX + ',' + SY + ' L' + SX + ',' + (SY - R) + ' A' + R + ',' + R + ' 0 0 0 ' + (SX - R * Math.sin(a)).toFixed(1) + ',' + (SY - R * Math.cos(a)).toFixed(1) + ' Z'; };
-        var rings = svgEl('g', { 'class': 'sweep sweep-rings' });
-        [0.3, 0.6, 0.9].forEach(function(k){ rings.appendChild(svgEl('circle', { cx: SX, cy: SY, r: (R * k).toFixed(1) })); });
-        var g = svgEl('g', { 'class': 'sweep' });
-        g.appendChild(svgEl('path', { d: wedge(50), 'class': 'sweep-trail' }));
-        g.appendChild(svgEl('path', { d: wedge(12), 'class': 'sweep-trail' }));
-        g.appendChild(svgEl('line', { x1: SX, y1: SY, x2: SX, y2: SY - R, 'class': 'sweep-needle' }));
-        g.style.setProperty('--turn', TURN + 'ms');
-        rings.style.setProperty('--turn', TURN + 'ms');
-        root.appendChild(rings); root.appendChild(g);
-        box.classList.add('sweep-wait');
-      }
-      var hits = [], labels = [], pings = 0;
+    // The colour of an incident is its age, as on the dashboard (its --ember colours): almost white, then it cools.
+    var EMBER = [[0, 255, 233, 220, 1], [1, 255, 180, 138, .95], [2, 255, 134, 83, .88], [3, 240, 86, 58, .8], [5, 208, 72, 74, .68], [7, 176, 75, 94, .58], [14, 138, 86, 120, .45]];
+    var emberAt = function(age){
+      for (var i = 1; i < EMBER.length - 1 && age > EMBER[i][0]; i++);
+      var a = EMBER[i - 1], b = EMBER[i], k = Math.min(1, Math.max(0, (age - a[0]) / (b[0] - a[0])));
+      return a.map(function(v, j){ return v + (b[j] - v) * k; });
+    };
+    var drawMap = function(m, places){
+      var box = document.getElementById('watchMap'), W = +m.w || 640, H = +m.h || 400, now = Date.now(), hits = [], labels = [];
+      var KINDLE = 1000, SPREAD = 1400, RING = 1100, PULSE = 3600;
+      var cv = el('canvas'), cx = cv.getContext('2d'), root = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H });
+      cv.setAttribute('aria-hidden', 'true');
+      var grid = m.dots.map(function(p){ return { x: +p[0], y: +p[1] }; });
       places.forEach(function(pl){
         if (typeof pl.name !== 'string') return;
         var x = +pl.x, y = +pl.y, n = +pl.incidents || 0;
@@ -208,61 +193,85 @@
         // From the start of its latest incident (first article), not its latest article: a late repeat by
         // another outlet is not a new attack (as on swisscyberwat.ch). Older data has no 'started'.
         var size = 3 + Math.min(6, Math.sqrt(n) * 2), t = Date.parse(pl.started || pl.newest || '');
-        var fresh = !isNaN(t) && now - t < DAY;
-        // Fades with the age of its latest incident, over the week: full in the last 24 hours, 35 % at seven days.
-        var age = isNaN(t) ? 0 : Math.max(0, (now - t) / DAY - 1) / 6;
-        var fade = recent ? 1 - 0.65 * Math.min(1, age) : 1;
         var a = svgEl('a', { href: 'https://swisscyberwat.ch/#place-' + slug(pl.name), target: '_blank', rel: 'noopener', 'class': 'city-a' });
         a.setAttribute('aria-label', pl.name + ': ' + n + (n === 1 ? ' incident' : ' incidents') + ', open on Swiss Cyber Watch');
-        a.style.setProperty('--fade', Math.round(fade * 100) + '%');
-        if (sweep){
-          var blip = svgEl('circle', { cx: x, cy: y, r: size + 2, 'class': 'blip' });
-          blip.style.animationDelay = Math.round((((Math.atan2(x - SX, SY - y) / (2 * Math.PI)) + 1) % 1) * TURN) + 'ms';
-          a.appendChild(blip);
-        }
-        if (fresh){
-          var ping = svgEl('circle', { cx: x, cy: y, r: size + 2, 'class': 'ping' });
-          ping.style.animationDelay = ((pings++ % 5) * 0.7) + 's';
-          a.appendChild(ping);
-        }
-        a.appendChild(svgEl('circle', { cx: x, cy: y, r: size + 2, 'class': 'ring' }));
-        a.appendChild(svgEl('circle', { cx: x, cy: y, r: size, 'class': 'city' }));
-        var tip = svgEl('title', {}); tip.textContent = pl.name + ': ' + n + (n === 1 ? ' incident' : ' incidents') + (isNaN(t) ? '' : ' · latest ' + ago(pl.newest)); a.appendChild(tip);
+        a.appendChild(svgEl('circle', { cx: x, cy: y, r: size + 5, 'class': 'city' }));
+        var tip = svgEl('title', {});
+        tip.textContent = pl.name + ': ' + n + (n === 1 ? ' incident' : ' incidents') + (isNaN(t) ? '' : ' \u00b7 latest ' + ago(pl.newest));
+        a.appendChild(tip);
         root.appendChild(a);
-        hits.push({ x: x, y: y, reach: 16 + size * 4, heat: Math.pow((fade - 0.35) / 0.65, 1.5) * 0.85 + 0.15 });
+        hits.push({ x: x, y: y, size: size, reach: 26 + size * 5, age: isNaN(t) ? 7 : Math.max(0, (now - t) / DAY), rings: [] });
         labels.push({ g: a, name: pl.name, cx: x, cy: y, size: size, n: n, newest: isNaN(t) ? 0 : t });
       });
       // Names about 10.5 px on screen whatever the map's width (11 map units on a wide screen, more on a phone).
       var font = Math.min(26, Math.max(11, Math.round(10.5 / Math.max(0.1, (box.clientWidth || W) / W))));
       root.style.setProperty('--label', font + 'px');
       placeLabels(labels, W, H, font);
-      // The grid lights up around each place hit, like an LED panel: strongest at the place, fading with the
-      // distance and with the age of its latest incident.
-      grid.forEach(function(d){
-        var lit = 0;
-        hits.forEach(function(p){ var dist = Math.hypot(d.x - p.x, d.y - p.y); if (dist < p.reach) lit = Math.max(lit, Math.pow(1 - dist / p.reach, 1.6) * p.heat); });
-        if (lit > 0.03){ d.c.classList.add('lit'); d.c.style.setProperty('--lit', lit.toFixed(2)); }
-      });
-      box.appendChild(root);
-      if (sweep){
-        var io = new IntersectionObserver(function(entries){
-          if (!entries.some(function(e){ return e.isIntersecting; })) return;
-          io.disconnect();
-          box.classList.remove('sweep-wait');
-          box.classList.add('sweeping');
-          setTimeout(function(){ box.classList.add('settling'); }, TURN * 0.85);
-          setTimeout(function(){
-            box.classList.remove('sweeping', 'settling');
-            [].forEach.call(box.querySelectorAll('.sweep, .blip'), function(n){ n.parentNode.removeChild(n); });
-            // At rest: the dots without light become one shape, so the pings do not make the browser redraw 1,300 of them.
-            box.classList.add('still');
-            var path = '', plain = box.querySelectorAll('.px:not(.lit)');
-            [].forEach.call(plain, function(n){ path += 'M' + (n.getAttribute('cx') - 2.6) + ' ' + n.getAttribute('cy') + 'a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0-5.2 0'; n.parentNode.removeChild(n); });
-            root.insertBefore(svgEl('path', { d: path, 'class': 'px' }), root.firstChild);
-          }, TURN + 1000);
-        }, { threshold: 0.35 });
-        io.observe(box);
-      }
+      box.appendChild(cv); box.appendChild(root);
+      // The places light up one after the other, the oldest first, each with a wave through the dots. Then the map is still:
+      // only an incident of the last 24 hours goes on, a short ring every few seconds.
+      hits.sort(function(a, b){ return b.age - a.age; }).forEach(function(p, i){ p.at = i / Math.max(1, hits.length - 1) * SPREAD; });
+      var born = REDUCED ? -1e9 : 0, seen = false, asked = false, beat = 0, fresh = hits.filter(function(p){ return p.age < 1; });
+      var ask = function(){ if (!asked){ asked = true; requestAnimationFrame(draw); } };
+      var disc = function(p, r, ink){ cx.fillStyle = ink; cx.beginPath(); cx.arc(p.x, p.y, r, 0, 6.284); cx.fill(); };
+      var css = function(c, a){ return 'rgba(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ',' + a + ')'; };
+      var draw = function(t){
+        asked = false;
+        var r = Math.min(2, window.devicePixelRatio || 1), w = Math.round(cv.clientWidth * r), busy = false;
+        if (!w) return;
+        if (cv.width !== w){ cv.width = w; cv.height = Math.round(w * H / W); }
+        cx.setTransform(w / W, 0, 0, w / W, 0, 0); cx.clearRect(0, 0, W, H);
+        var waves = [];
+        hits.forEach(function(p){
+          var k = born ? Math.min(1, Math.max(0, (t - born - p.at) / KINDLE)) : 0, e = emberAt(p.age * k * k);
+          p.col = e.slice(1, 4); p.on = Math.min(1, k * 5); p.heat = e[4] * p.on;
+          if (born > 0 && k > 0 && !p.lit){ p.lit = true; if (k < 1) p.rings.push({ t: t, reach: 118, power: .9 }); }
+          p.rings = p.rings.filter(function(g){ return t - g.t < RING; });
+          p.rings.forEach(function(g){ var q = (t - g.t) / RING; waves.push({ x: p.x, y: p.y, at: 12 + g.reach * (1 - (1 - q) * (1 - q)), power: g.power * (1 - q), col: emberAt(q * 2.4).slice(1, 4) }); });
+          if (born && k < 1) busy = true;
+        });
+        // Dots without light in one stroke, from the top's blue to the foot's; the others in their colour, lifted by a wave.
+        var plain = cx.createLinearGradient(0, 0, 0, H), lit = [];
+        plain.addColorStop(0, '#42588A'); plain.addColorStop(1, '#202E52');
+        cx.fillStyle = plain; cx.beginPath();
+        grid.forEach(function(d){
+          var sum = 0, a = 0, c = [0, 0, 0], up = 0;
+          hits.forEach(function(p){
+            var reach = p.reach * (.75 + .6 * p.heat), o = Math.hypot(d.x - p.x, d.y - p.y);
+            if (o >= reach) return;
+            var v = Math.pow(1 - o / reach, 1.4) * p.heat; sum += v; a += (1 - a) * v;
+            for (var j = 0; j < 3; j++) c[j] += (p.col[j] - c[j]) * v / sum;
+          });
+          waves.forEach(function(q){
+            var v = (1 - Math.abs(Math.hypot(d.x - q.x, d.y - q.y) - q.at) / 15) * q.power;
+            if (v > 0) up = Math.max(up, v);
+            if (v > a){ a = v; c = q.col; }
+          });
+          cx.moveTo(d.x + 3.4, d.y); cx.arc(d.x, d.y, 3.4, 0, 6.284);
+          if (a > .02) lit.push([d.x, d.y, 3.4 * (1 + .35 * up), css(c, a.toFixed(3))]);
+        });
+        cx.fill();
+        lit.forEach(function(d){ cx.fillStyle = d[3]; cx.beginPath(); cx.arc(d[0], d[1], d[2], 0, 6.284); cx.fill(); });
+        hits.forEach(function(p){
+          if (!p.on) return;
+          var ink = css(p.col, 1), size = p.size * (.55 + .45 * p.on);
+          cx.globalAlpha = p.on; disc(p, size + 2.6, ink); disc(p, size + 1.4, '#0E1422'); disc(p, size - .4, ink); cx.globalAlpha = 1;
+        });
+        if (busy || waves.length) ask();
+      };
+      var pulse = function(){
+        clearTimeout(beat);
+        if (REDUCED || !seen || !fresh.length) return;
+        beat = setTimeout(function(){ if (!document.hidden){ fresh.forEach(function(p){ p.rings.push({ t: performance.now(), reach: 52, power: .75 }); }); ask(); } pulse(); }, PULSE);
+      };
+      if ('IntersectionObserver' in window) new IntersectionObserver(function(es){
+        seen = es[es.length - 1].isIntersecting;
+        if (seen && !born){ born = performance.now(); ask(); }
+        pulse();
+      }, { threshold: .35 }).observe(box);
+      else born = -1e9;
+      if (window.ResizeObserver) new ResizeObserver(ask).observe(box);
+      ask();
     };
 
     fetch('https://swisscyberwat.ch/data/latest.json', { cache: 'no-cache', credentials: 'omit', referrerPolicy: 'no-referrer' })
@@ -274,9 +283,9 @@
         var span = week ? '7 days' : '30 days';
         live.hidden = false;  // shown first: the map's labels are sized to its width on screen
 
-        drawMap(sum.map, week ? (week.places || []) : (sum.map.places || []), !!week);
+        drawMap(sum.map, week ? (week.places || []) : (sum.map.places || []));
         if (!week){
-          document.getElementById('wHeatEnd').textContent = '30 days';
+          document.getElementById('wHeatEnd').textContent = '30 days ago';
           document.getElementById('watchMap').setAttribute('aria-label', 'Map of Switzerland: where organisations were hit by reported cyber incidents over the last 30 days');
         }
 

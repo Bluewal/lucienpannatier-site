@@ -25,7 +25,6 @@
     /* As on swisscyberwat.ch: panels lit from above, a soft shadow under them. */
     --panel:linear-gradient(180deg,#111929,#0D1320 240px);
     --lift:0 16px 32px -26px rgba(0,0,0,.9);
-    --org-fg:#F7A493;
     --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
     --display:'Space Mono',var(--mono);
     /* Running text (paragraphs, descriptions, headlines): the reader's own font, nothing downloaded. The terminal
@@ -51,7 +50,6 @@
   /* The light, one recipe for the whole site: a tight halo and a wide faint one, in the element's colour (--c). Lit
      means now: the site is up, the current job, what the hour says, an incident of the last 24 hours. Never decoration. */
   .brand .dot,.now .st,.entry.current.lit::before,.watch-list li.fresh .dot{box-shadow:0 0 4px color-mix(in srgb,var(--c) 70%,transparent),0 0 14px color-mix(in srgb,var(--c) 38%,transparent)}
-  .watch-list li.fresh .org{border-color:color-mix(in srgb,var(--c) 65%,transparent);background:color-mix(in srgb,var(--c) 18%,transparent);box-shadow:0 0 3px color-mix(in srgb,var(--c) 30%,transparent),0 0 17px color-mix(in srgb,var(--c) 25%,transparent)}
   .wstat.lit .v{text-shadow:0 0 6px color-mix(in srgb,currentColor 22%,transparent),0 0 26px color-mix(in srgb,currentColor 38%,transparent)}
   .brand .dot{--c:var(--ok);width:9px;height:9px;border-radius:50%;background:var(--c);animation:pulse 2.4s ease-in-out infinite}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
@@ -340,43 +338,17 @@
   @media(max-width:860px){.watch-grid{grid-template-columns:1fr;padding:18px 16px 14px}}
   .watch-mapbox{min-width:0}
   .watch-map{flex:1;display:flex;align-items:center}
-  .watch-map svg{width:100%;height:auto;display:block}
-  /* The map as on the dashboard: dots pop in behind a radar needle, the grid warms around the places hit
-     (by the age of their latest incident), a sonar ping on those of the last 24 hours. */
-  .watch-map{position:relative;--map-px:#2c3f6b;--lit-max:92%}
-  .watch-map .px{fill:var(--map-px);transform-box:fill-box;transform-origin:center;animation:wpop .5s ease-out both}
-  @keyframes wpop{from{opacity:0;transform:scale(.2)}}
-  .watch-map .px.lit{fill:color-mix(in srgb,var(--crit) calc(var(--lit) * var(--lit-max)),var(--map-px))}
-  .watch-map.sweep-wait .px{animation-play-state:paused}
-  .watch-map.still .px{animation:none}
-  .away *,.away *::after{animation-play-state:paused!important}
-  .watch-map .sweep{display:none;pointer-events:none}
-  .watch-map.sweeping .sweep{display:inline;transform-box:view-box;transform-origin:320px 200px;animation:wradar var(--turn,1.4s) linear both}
-  .watch-map .sweep-trail{fill:var(--blue);opacity:.07}
-  .watch-map .sweep-needle{stroke:var(--blue);stroke-width:1.5;opacity:.8;filter:drop-shadow(0 0 4px var(--blue))}
-  @keyframes wradar{from{transform:rotate(0deg);opacity:0}6%{opacity:1}82%{opacity:1}to{transform:rotate(360deg);opacity:0}}
-  .watch-map.sweeping .sweep-rings{animation:wrings calc(var(--turn,1.4s) + .45s) ease-out both}
-  .watch-map .sweep-rings circle{fill:none;stroke:var(--blue);stroke-width:1;opacity:.16}
-  @keyframes wrings{from{opacity:0;transform:scale(.96)}12%{opacity:1}70%{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.06)}}
-  .watch-map.sweeping .px.lit{fill:var(--map-px);transition:fill .9s ease-out}
-  .watch-map.sweeping.settling .px.lit{fill:color-mix(in srgb,var(--crit) calc(var(--lit) * var(--lit-max)),var(--map-px))}
-  .watch-map .blip{display:none}
-  .watch-map.sweeping .blip{display:block;fill:none;stroke:var(--crit);stroke-width:1.6;opacity:0;pointer-events:none;transform-box:fill-box;transform-origin:center;animation:wblip .9s ease-out both}
-  @keyframes wblip{0%{opacity:.95;transform:scale(.7)}100%{opacity:0;transform:scale(3.4)}}
-  .watch-map .city{fill:color-mix(in srgb,var(--crit) var(--fade,100%),var(--bg-elevated));stroke:var(--bg-elevated);stroke-width:1.6px;paint-order:stroke;filter:drop-shadow(0 0 3px rgba(240,86,58,.9)) drop-shadow(0 0 12px rgba(240,86,58,.55));transform-box:fill-box;transform-origin:center;transition:transform .2s ease-out}
-  .watch-map .ring{fill:none;stroke:var(--crit);stroke-width:1.2;opacity:.7}
-  .watch-map .ping{fill:none;stroke:var(--crit);stroke-width:1.4;opacity:0;transform-box:fill-box;transform-origin:center;animation:wsonar 3.5s ease-out infinite}
-  @keyframes wsonar{0%{opacity:.9;transform:scale(.8)}70%,100%{opacity:0;transform:scale(3.2)}}
-  .watch-map text{fill:color-mix(in srgb,var(--fg) max(var(--fade,100%),62%),var(--bg-elevated));font:var(--label,11px) var(--mono);paint-order:stroke;stroke:var(--bg-elevated);stroke-width:4px;stroke-linejoin:round}
+  /* As on the dashboard: the dots, their light and the places are one picture (site.js); over it, the names and links. */
+  .watch-map{position:relative}
+  .watch-map canvas{position:absolute;left:0;top:50%;width:100%;aspect-ratio:640/400;transform:translateY(-50%)}
+  .watch-map svg{position:relative;width:100%;height:auto;display:block}
+  .watch-map .city{fill:transparent;stroke:var(--fg-strong);stroke-width:1.4;stroke-opacity:0;transition:stroke-opacity .2s ease-out}
+  .watch-map text{fill:var(--fg);font:var(--label,11px) var(--mono);paint-order:stroke;stroke:var(--bg-elevated);stroke-width:4px;stroke-linejoin:round}
   .watch-map .city-a{cursor:pointer;outline:none}
-  .watch-map .city-a:hover,.watch-map .city-a:focus-visible{--fade:100%}
   .watch-map .city-a:hover text,.watch-map .city-a:focus-visible text{fill:var(--fg-strong)}
-  .watch-map .city-a:hover .city,.watch-map .city-a:focus-visible .city{transform:scale(1.5)}
-  .watch-legend{color:var(--fg-dim);font:13px/1.6 var(--read);margin-top:8px;line-height:1.6}
-  .watch-legend .heat{display:inline-block;width:48px;height:5px;border-radius:3px;vertical-align:middle;margin:0 4px;background:linear-gradient(90deg,var(--crit),color-mix(in srgb,var(--crit) 35%,var(--map-px,#1a2640)) 70%,#1a2640)}
-  .ping-dot{display:inline-block;position:relative;width:8px;height:8px;border-radius:50%;background:var(--crit);margin-right:6px}
-  .ping-dot::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.4px solid var(--crit);animation:wlegend 3.5s ease-out infinite}
-  @keyframes wlegend{0%{opacity:.9;transform:scale(1)}70%,100%{opacity:0;transform:scale(2.4)}}
+  .watch-map .city-a:hover .city,.watch-map .city-a:focus-visible .city{stroke-opacity:1}
+  .watch-legend{color:var(--fg-dim);font:13px/1.6 var(--read);margin-top:8px}
+  .watch-legend .heat{display:inline-block;width:64px;height:4px;border-radius:3px;vertical-align:middle;margin:0 6px;background:linear-gradient(90deg,#FFE9DC,#FFB48A 14%,#FF8653 28%,#F0563A 43%,#D0484A 71%,#B04B5E)}
   .watch-caption{color:var(--fg-dim);font:13px/1.6 var(--read);margin-top:14px}
   .watch-side{display:flex;flex-direction:column;gap:14px;min-width:0}
   .watch-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
@@ -411,17 +383,16 @@
   .watch-body{display:flex;flex-direction:column;min-width:0}
   .watch-body a{color:var(--fg-strong);font-family:var(--read);font-size:15px;font-weight:500;line-height:1.4;overflow-wrap:anywhere}
   .watch-list li.inc{gap:10px}
-  .watch-list .dot{--c:var(--crit);flex:none;width:7px;height:7px;border-radius:50%;background:var(--c);opacity:.45;margin-top:9px}
-  .watch-list li.fresh .dot{opacity:1}
+  .watch-list .dot{--c:var(--crit);flex:none;width:7px;height:7px;border-radius:50%;background:var(--c);margin-top:9px}
   .watch-who{color:var(--fg-dim);font:13px/1.6 var(--read);margin-bottom:3px}
-  .watch-who .org{--c:var(--crit);display:inline-block;color:var(--org-fg);border:1px solid color-mix(in srgb,var(--c) 38%,transparent);background:color-mix(in srgb,var(--c) 10%,transparent);border-radius:5px;padding:1px 8px;margin-right:8px;font:12.5px/1.6 var(--mono)}
+  .watch-who .org{color:#EAF1FB;margin-right:8px;font:600 14.5px/1.5 var(--mono)}
   .watch-body a:hover{color:var(--blue)}
   .watch-meta{color:var(--fg-dim);font:13px/1.5 var(--read);margin-top:3px}
   .watch-note{color:var(--fg-dim);font-size:11.5px;margin-top:-4px}
   .watch-note[hidden]{display:none}
   .watch-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-size:13px}
   .watch-links a::before{content:"\2197  "}
-  @media (prefers-reduced-motion:reduce){.watch-map .px,.watch-map .ping,.ping-dot::after,.wstat .spark rect{animation:none}}
+  @media (prefers-reduced-motion:reduce){.wstat .spark rect{animation:none}}
 
   footer{border-top:1px solid var(--border);padding:26px 0 40px;margin-top:40px}
   .foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--fg-dim)}
