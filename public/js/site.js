@@ -418,9 +418,11 @@
       // dark. Never paler than mid-morning: it has to stand out from white text. What is in view follows at once, the rest when
       // the hour rests.
       var dusk = Math.min(1, Math.max(0, (-5.5 - h) / 3));
-      lamp = on(SKY, Math.min(16, h)).slice(1, 4).map(function(v, j){ return Math.round(v + (LAMP[j] - v) * dusk); });
-      // Two lights, as on the mountain: from above the colour of the summit (by day, the one it is leaving), from below the lamps'.
-      above = on(SKY, h > -8 ? Math.max(-8, Math.min(16, h) - 4.5 - Math.max(0, Math.min(16, h)) * .3) : h).slice(1, 4).map(Math.round);
+      var high = Math.min(16, h);
+      lamp = on(SKY, high - Math.max(0, high) * .2).slice(1, 4).map(function(v, j){ return Math.round(v + (LAMP[j] - v) * dusk); });
+      // Two lights, as on the mountain: from above the colour the summit has now, from below a slightly deeper one by day, the
+      // lamps' at night.
+      above = on(SKY, high).slice(1, 4).map(Math.round);
       var give = function(id){ var e = document.getElementById(id); if (e){ e.style.setProperty('--lamp', lamp.join()); e.style.setProperty('--above', above.join()); } };
       ['nav', 'idblock'].forEach(give);
       clearTimeout(late); late = setTimeout(function(){

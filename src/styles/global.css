@@ -121,12 +121,12 @@
   .day i::after{--g:color-mix(in srgb,var(--blue) 50%,transparent),transparent;content:"";position:absolute;right:-8px;top:0;width:56px;height:13px;
     background:radial-gradient(4px 1.5px at 48px 50%,var(--fg-strong),transparent),radial-gradient(48px 5px at 100% 50%,var(--g)) 0 0/48px 100% no-repeat,radial-gradient(8px 5px at 0 50%,var(--g)) 100% 0/8px 100% no-repeat}
   @media (prefers-reduced-motion:reduce){.day i{transition:none}}
-  /* The line is a slider too (site.js): the hour under the finger, and its light on the mountain. */
+  /* The line is a slider too (site.js): the hour under the finger, and its light on the mountain. iPadOS gives its thumb a shadow: none here. */
   .day.held i{transition:none}
   .grip{-webkit-appearance:none;appearance:none;position:absolute;z-index:2;left:-22px;width:calc(100% + 44px);bottom:-20px;height:40px;background:none;cursor:ew-resize;touch-action:pan-y}
   .grip::-webkit-slider-runnable-track{height:40px;background:none}
   .grip::-moz-range-track{height:40px;background:none}
-  .grip::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:40px;border:0;background:radial-gradient(circle,#fff 3px,var(--blue) 4px 5.5px,transparent 6.5px)}
+  .grip::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:40px;border:0;box-shadow:none;background:radial-gradient(circle,#fff 3px,var(--blue) 4px 5.5px,transparent 6.5px)}
   .grip::-moz-range-thumb{width:44px;height:40px;border:0;border-radius:0;background:radial-gradient(circle,#fff 3px,var(--blue) 4px 5.5px,transparent 6.5px)}
   .hint{margin-left:auto;color:var(--blue);opacity:0;transition:opacity .6s ease}
   .hint.on{opacity:1}
